@@ -26,6 +26,7 @@
     "admin:manage": "node scripts/manage-admin.mjs",
     "demo:manage": "node scripts/manage-demo-accounts.mjs",
     "curriculum:audit": "node scripts/audit-academic-programmes.mjs",
+    "curriculum:import": "node scripts/import-curriculum-workbooks.mjs",
     "curriculum:sync": "tsx scripts/sync-academic-programmes.ts",
     "email:prepare": "node scripts/prepare-email.mjs",
     "test:passwords": "node --test scripts/password-security.test.mjs",

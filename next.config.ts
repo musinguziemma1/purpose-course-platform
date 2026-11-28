@@ -29,6 +29,18 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
+  // The Purpose Program for Students became the Purpose Program for Schools; keep old links working.
+  async redirects() {
+    const renamedCourses = ["understanding-purpose", "purpose-discovery-clarity", "purpose-leadership-impact"];
+    return [
+      { source: "/learn/programmes/purpose-program-students", destination: "/learn/programmes/purpose-program-schools", permanent: true },
+      ...renamedCourses.map((course) => ({
+        source: `/learn/courses/students-${course}/:path*`,
+        destination: `/learn/courses/schools-${course}/:path*`,
+        permanent: true,
+      })),
+    ];
+  },
 };
 
 export default nextConfig;
