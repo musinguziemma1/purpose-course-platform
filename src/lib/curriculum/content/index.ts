@@ -2,6 +2,8 @@ import type { ModuleContent } from "../types";
 import { ADULTS_LEVEL_1 } from "./adults-l1";
 import { ADULTS_LEVEL_2 } from "./adults-l2";
 import { ADULTS_LEVEL_3 } from "./adults-l3";
+import { SCHOOLS_LEVEL_1 } from "./schools-l1";
+import { SCHOOLS_LEVEL_2 } from "./schools-l2";
 
 /*
  * Authored teaching content for every module, keyed "<programme slug>/<module code>".
@@ -10,6 +12,7 @@ import { ADULTS_LEVEL_3 } from "./adults-l3";
  */
 const byProgramme: Record<string, Record<string, ModuleContent>[]> = {
   "purpose-program-adults": [ADULTS_LEVEL_1, ADULTS_LEVEL_2, ADULTS_LEVEL_3],
+  "purpose-program-schools": [SCHOOLS_LEVEL_1, SCHOOLS_LEVEL_2],
 };
 
 export const MODULE_CONTENT: Record<string, ModuleContent> = Object.fromEntries(
