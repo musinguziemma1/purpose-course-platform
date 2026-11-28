@@ -62,14 +62,15 @@ export function NewsletterForm({
   }
 
   return (
-    <form onSubmit={onSubmit} className={cn("w-full", className)}>
-      <div className="flex flex-col gap-2.5 sm:flex-row">
+    <form onSubmit={onSubmit} className={cn("@container w-full", className)}>
+      {/* Side by side only when the form itself is wide enough (it also sits in narrow sidebars). */}
+      <div className="flex flex-col gap-2.5 @md:flex-row">
         <Input
           type="text"
           value={name}
           onChange={(event) => setName(event.target.value)}
           placeholder="First name (optional)"
-          className={cn("sm:max-w-40", variant === "dark" && "border-white/20 bg-white/10 text-paper placeholder:text-paper/50")}
+          className={cn("@md:max-w-40", variant === "dark" && "border-white/20 bg-white/10 text-paper placeholder:text-paper/50")}
           aria-label="First name"
         />
         <Input
@@ -78,7 +79,7 @@ export function NewsletterForm({
           value={email}
           onChange={(event) => setEmail(event.target.value)}
           placeholder="Your email address"
-          className={cn("sm:min-w-0 sm:flex-1", variant === "dark" && "border-white/20 bg-white/10 text-paper placeholder:text-paper/50")}
+          className={cn("@md:min-w-0 @md:flex-1", variant === "dark" && "border-white/20 bg-white/10 text-paper placeholder:text-paper/50")}
           aria-label="Email address"
         />
         <button
