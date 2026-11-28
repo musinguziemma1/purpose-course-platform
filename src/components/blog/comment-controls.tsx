@@ -120,7 +120,11 @@ export function CommentActions({
   canReport: boolean;
 }) {
   const [open, setOpen] = useState<"reply" | "delete" | "report" | null>(null);
-  const [deleteState, deleteAction, deleting] = useActionState<State, FormData>(deleteArticleComment, {});
+  const [deleteState, deleteAction, deleting] = useActionState<State, FormData>(async (previous, formData) => {
+    const result = await deleteArticleComment(previous, formData);
+    if (result.ok) setOpen(null);
+    return result;
+  }, {});
   const [restoreState, restoreAction, restoring] = useActionState<State, FormData>(undoArticleCommentRemoval, {});
   const [reportState, reportAction, reporting] = useActionState<State, FormData>(flagArticleComment, {});
   const id = useId();
@@ -156,6 +160,7 @@ export function CommentActions({
         ) : null}
       </div>
       <Feedback state={restoreState} />
+      {open !== "delete" ? <Feedback state={deleteState} /> : null}
 
       {open === "reply" ? (
         <div id={`${id}-reply`}>
