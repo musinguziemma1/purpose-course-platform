@@ -61,6 +61,10 @@ type ModuleOutline = [code: string, title: string, focus: string, output?: strin
 type LevelOutline = Omit<AcademicLevel, "introduction" | "outcomes" | "modules"> & { modules: ModuleOutline[] };
 type ProgrammeOutline = Omit<AcademicProgramme, "levels"> & { levels: LevelOutline[] };
 
+/** Every module teaches five lessons and carries a five-item quiz. */
+export const LESSONS_PER_MODULE = 5;
+export const QUIZ_ITEMS_PER_MODULE = 5;
+
 const comparable = (title: string) =>
   title.toLowerCase().replaceAll("&", "and").replaceAll(/[^a-z0-9]+/g, " ").trim();
 
@@ -81,6 +85,17 @@ function buildProgramme(outline: ProgrammeOutline): AcademicProgramme {
         }
         const content = MODULE_CONTENT[`${outline.slug}/${code}`];
         if (!content) throw new Error(`${outline.slug} ${code}: no authored lesson content`);
+        const examItems = level.modules.length === 5 ? 4 : 5;
+        if (
+          content.lessons.length !== LESSONS_PER_MODULE ||
+          text.keyAreas.length > LESSONS_PER_MODULE ||
+          content.quiz.length !== QUIZ_ITEMS_PER_MODULE ||
+          content.exam.length !== examItems
+        ) {
+          throw new Error(
+            `${outline.slug} ${code}: expected ${LESSONS_PER_MODULE} lessons, ${QUIZ_ITEMS_PER_MODULE} quiz and ${examItems} exam items; found ${content.lessons.length}, ${content.quiz.length} and ${content.exam.length}`,
+          );
+        }
         return { ...text, code, title, focus, output: output ?? null, content };
       });
       return { ...level, introduction: source.overview, outcomes: modules.map((module) => module.focus), modules };

@@ -5,7 +5,7 @@ import { PROGRAMME_CATALOGUE } from "../src/lib/programme-catalogue.ts";
 test("programme catalogue preserves all four distinct outline structures", () => {
   assert.deepEqual(
     PROGRAMME_CATALOGUE.map((programme) => programme.slug),
-    ["purpose-program-adults", "purpose-program-students", "youlead", "purpose-to-peace"],
+    ["purpose-program-adults", "purpose-program-schools", "youlead", "purpose-to-peace"],
   );
   assert.deepEqual(
     PROGRAMME_CATALOGUE.map((programme) => programme.levels.map((level) => level.modules.length)),
