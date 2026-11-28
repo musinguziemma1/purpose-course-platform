@@ -1,9 +1,57 @@
 # Curriculum coverage and review
 
-## Current aligned curriculum — 23 November 2026
+## Workbook curriculum — 28 November 2026
+
+The four programmes now carry the full text of their twelve level workbooks
+(the .docx files under each programme folder). Run
+`node scripts/import-curriculum-workbooks.mjs "<workbook folder>"` to regenerate
+`src/lib/curriculum/workbooks.ts` from them. For every module the importer reads
+the level introduction, module introduction, learning objectives, key learning
+areas, reflections, the five-question module assessment and the bridge to the
+next module. It validates every count and writes nothing if any section is
+missing. It also corrects four inconsistent level names in the workbooks'
+"next module" bridges; the corrections are listed in the importer.
+
+Taught content is authored in `src/lib/curriculum/content/`, one file per level.
+Each of the 51 modules teaches five lessons, one per key learning area. A lesson
+has an opening, two teaching paragraphs, three real-life examples, a key insight
+and a practice exercise. YouLead! modules have four topics each, so their fifth
+lesson is a roundtable integration lesson. The first lesson opens with the
+module introduction and objectives; the last closes with the workbook
+reflections and the bridge.
+
+Assessment follows the workbooks:
+
+- Each module assignment asks the five workbook assessment questions and the two
+  reflections.
+- Each module quiz has five multiple-choice items with explanations.
+- The level examinations contain 20 items, or 15 for the three-module
+  Purpose-to-Peace levels: 480 scored items in all.
+- Levels that end with a capstone portfolio in the workbook have a capstone
+  assignment.
+- Correct answers are spread across the four option positions by a stable hash.
+
+**Purpose Program for Students is now Purpose Program for Schools.** Its slugs and
+session codes are renamed in place, keeping record ids, enrolments and progress:
+
+- `purpose-program-schools`
+- `schools-foundation`, `schools-intermediate` and `schools-advanced`
+- `schools-understanding-purpose`, `schools-purpose-discovery-clarity` and
+  `schools-purpose-leadership-impact`
+- PURP 101–305 replaces STU 101–305
+
+`next.config.ts` redirects the old programme and course URLs.
+
+The Purpose-to-Peace Level 1 curriculum map lists Level 2 as P2P 201–203 and
+Level 3 as P2P 301–303. The level workbooks themselves use P2P 104, 105 and 201
+for Level 2 and P2P 202–204 for Level 3; the platform follows the level workbooks.
+
+Faculty review remains required before enrolment opens (see below).
+
+## Earlier aligned curriculum — 23 November 2026
 
 The attached programme specification is now represented as four linked academic
-and digital pathways: Purpose Program for Adults, Purpose Program for Students,
+and digital pathways: Purpose Program for Adults, Purpose Program for Schools,
 YouLead!, and Purpose-to-Peace. The delivery model contains 12 programme-specific
 levels and 51 modules. Existing adult URLs and rich lessons are retained, while
 each module now also has five aligned teaching-principle lessons, five formative
@@ -30,7 +78,7 @@ record that governance decision separately from automated technical checks.
 ## Historical baseline — superseded by the aligned curriculum above
 
 The attached 2026 programme specification defines four pathways: Purpose
-Program for Adults, Purpose Program for Students, YouLead!, and
+Program for Adults, Purpose Program for Schools (then named for Students), YouLead!, and
 Purpose-to-Peace. The public programme catalogue exposes all four pathways and
 their level/module structure. The Academy stores all four pathways with their
 levels and module titles as editable programme outlines. Academy authors can
