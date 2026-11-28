@@ -47,7 +47,8 @@ test("the flow cookie is tamper-evident, expires and only redirects inside the s
   assert.equal(google.statesMatch(flow.state, flow.state), true);
   assert.equal(google.statesMatch(flow.state, "forged"), false);
   assert.equal(google.statesMatch(flow.state, null), false);
-  for (const bad of ["//evil.example", "/\\evil", "/login", "javascript:alert(1)"]) assert.equal(google.safeNextPath(bad), "", bad);
+  for (const bad of ["//evil.example", "/\\evil", "/login", "javascript:alert(1)", "/blogger", "/blog\\evil"]) assert.equal(google.safeNextPath(bad), "", bad);
+  assert.equal(google.safeNextPath("/blog/what-does-it-mean-to-discover-your-purpose#comments"), "/blog/what-does-it-mean-to-discover-your-purpose#comments");
 });
 
 test("ID tokens are accepted only when signed by Google for this app and this sign-in", async () => {

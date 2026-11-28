@@ -7,6 +7,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Clock, Mail, Share2 } from "lucide-react";
 import { ArticleCard } from "@/components/site/article-card";
+import { ArticleComments } from "@/components/blog/article-comments";
 import { ReadingProgress } from "@/components/site/reading-progress";
 import { NewsletterForm } from "@/components/site/newsletter-form";
 import { accentClasses } from "@/components/site/principle-icon";
@@ -182,6 +183,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               </div>
             </div>
           </div>
+
+          <ArticleComments articleId={article.id} slug={article.slug} />
         </div>
 
         <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">

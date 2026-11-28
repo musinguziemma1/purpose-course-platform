@@ -33,10 +33,13 @@ export function googleConfiguration(env: Environment = process.env): GoogleConfi
 
 export const googleSignInAvailable = () => googleConfiguration() !== null;
 
-/** Same allow-list as password sign-in: only known workspace paths, never another origin. */
+/**
+ * Same allow-list as password sign-in: known workspace paths and Journal articles (so a
+ * reader who signs in to comment returns to the article), never another origin.
+ */
 export function safeNextPath(next: string | null | undefined) {
   const value = String(next ?? "");
-  return /^\/(?:learn|mentor|admin|account|community|events)(?:[/?#]|$)/.test(value) && !/[\\\r\n]/.test(value) ? value : "";
+  return /^\/(?:learn|mentor|admin|account|community|events|blog)(?:[/?#]|$)/.test(value) && !/[\\\r\n]/.test(value) ? value : "";
 }
 
 export function redirectUriFor(origin: string) {
