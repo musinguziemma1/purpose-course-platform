@@ -42,6 +42,16 @@ export function safeNextPath(next: string | null | undefined) {
   return /^\/(?:learn|mentor|admin|account|community|events|blog)(?:[/?#]|$)/.test(value) && !/[\\\r\n]/.test(value) ? value : "";
 }
 
+/**
+ * Where a successful sign-in lands. An incomplete profile goes to /account first, but keeps
+ * the page the person came from so the account page can send them back afterwards.
+ */
+export function signInDestination(home: string, next: string | null | undefined) {
+  const safe = safeNextPath(next);
+  if (!home.startsWith("/account?")) return safe || home;
+  return safe && !safe.startsWith("/account") ? `${home}&next=${encodeURIComponent(safe)}` : home;
+}
+
 export function redirectUriFor(origin: string) {
   return `${new URL(origin).origin}/api/auth/google/callback`;
 }

@@ -173,8 +173,16 @@ export default async function AdminProgrammePage() {
                 <li key={row.report.id} className="px-5 py-3">
                   <p className="flex items-center gap-2 text-[13.5px] font-medium text-navy">
                     <Led tone={row.report.status === "open" ? "red" : "green"} pulse={row.report.status === "open"} />
-                    {row.report.reason} · {row.report.targetType} #{row.report.targetId}
+                    {row.report.reason} · {row.targetLabel}
+                    {row.href ? (
+                      <Link href={row.href} className="ml-auto shrink-0 text-[12.5px] font-semibold text-gold-dark underline underline-offset-4 hover:text-navy">
+                        Open
+                      </Link>
+                    ) : (
+                      <span className="ml-auto text-[12px] text-stone-500">#{row.report.targetId}</span>
+                    )}
                   </p>
+                  {row.report.detail ? <p className="mt-0.5 line-clamp-2 text-[12.5px] text-stone-700">{row.report.detail}</p> : null}
                   <p className="text-[12px] text-stone-600">
                     {row.reporterName ?? "Anonymous"} · {formatDateTime(row.report.createdAt)}
                   </p>

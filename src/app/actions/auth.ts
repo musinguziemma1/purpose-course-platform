@@ -9,7 +9,7 @@ import { ensureDemoAccounts } from "@/db/accounts";
 import { DEMO_ACCOUNTS, homePathForRole } from "@/lib/roles";
 import { isDemoEnabled } from "@/lib/demo";
 import { workspaceHomeForUser } from "@/db/google-sign-in";
-import { safeNextPath } from "@/lib/google-auth";
+import { signInDestination } from "@/lib/google-auth";
 
 export type LoginState = { error?: string };
 
@@ -40,8 +40,7 @@ export async function loginAction(_prev: LoginState, formData: FormData): Promis
   }
 
   await createSession(userId);
-  const home = await workspaceHomeForUser(userId), next = safeNextPath(String(formData.get("next") ?? ""));
-  redirect(home.startsWith("/account?") ? home : next || home);
+  redirect(signInDestination(await workspaceHomeForUser(userId), String(formData.get("next") ?? "")));
 }
 
 /** One-click access to each workspace. Used by the demo panels on /login. */

@@ -64,6 +64,11 @@
     pointer-events: none;
   }
 
+  /* A single article is one long page: no centre fold through the text. */
+  .jr-sheet[data-fold="none"]::after {
+    display: none;
+  }
+
   /* ---------------------------------------------------------------- *
    * Masthead
    * ---------------------------------------------------------------- */
@@ -231,7 +236,8 @@
     column-gap: 1.75rem;
     column-rule: 1px solid rgba(26, 29, 36, 0.18);
   }
-  .jr-dropcap::first-letter {
+  .jr-dropcap::first-letter,
+  .jr-article > p:first-child::first-letter {
     float: left;
     margin: 0.04em 0.1em 0 0;
     font-family: var(--font-serif, "Fraunces", Georgia, serif);

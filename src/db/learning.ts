@@ -4,7 +4,10 @@ import { getSessionUser } from "@/lib/auth";
 import { cohortReadable, liveReadable } from "@/db/learning-access";
 import { communityReadable, threadReadable } from "@/db/community-access";
 import { canOverseeLearners, instrumentReadable, learnerReadable, liveManageable } from "@/db/learner-access";
+import { whenSchemaReady } from "@/db/schema-readiness";
 import {
+  articleComments,
+  articles,
   cohortMembers,
   cohortWeeks,
   cohorts,
@@ -228,8 +231,15 @@ export async function getThread(threadId: number, profileId?: string) {
   return { ...rows[0], posts };
 }
 
+const REPORT_TARGET_LABELS: Record<string, string> = {
+  article_comment: "Journal comment",
+  thread: "Discussion",
+  post: "Discussion reply",
+};
+
+/** Recent moderation reports, each with a readable label and a link to the reported item. */
 export async function getOpenReports() {
-  return db
+  const rows = await db
     .select({
       report: contentReports,
       reporterName: profiles.fullName,
@@ -239,6 +249,38 @@ export async function getOpenReports() {
     .leftJoin(profiles, eq(contentReports.reporterId, profiles.id))
     .orderBy(desc(contentReports.createdAt))
     .limit(40);
+
+  const idsOf = (type: string) => [...new Set(rows.filter((row) => row.report.targetType === type).map((row) => row.report.targetId))];
+  const commentIds = idsOf("article_comment");
+  const postIds = idsOf("post");
+  const [commentSlugs, postThreads] = await Promise.all([
+    commentIds.length
+      ? whenSchemaReady(
+          "Article comments",
+          () =>
+            db
+              .select({ id: articleComments.id, slug: articles.slug })
+              .from(articleComments)
+              .innerJoin(articles, eq(articles.id, articleComments.articleId))
+              .where(inArray(articleComments.id, commentIds)),
+          [] as { id: number; slug: string }[],
+        )
+      : [],
+    postIds.length
+      ? db.select({ id: discussionPosts.id, threadId: discussionPosts.threadId }).from(discussionPosts).where(inArray(discussionPosts.id, postIds))
+      : [],
+  ]);
+  const slugByComment = new Map(commentSlugs.map((row) => [row.id, row.slug]));
+  const threadByPost = new Map(postThreads.map((row) => [row.id, row.threadId]));
+
+  return rows.map((row) => {
+    const { targetType, targetId } = row.report;
+    let href: string | null = null;
+    if (targetType === "article_comment" && slugByComment.has(targetId)) href = `/blog/${slugByComment.get(targetId)}#comment-${targetId}`;
+    if (targetType === "thread") href = `/community/thread/${targetId}`;
+    if (targetType === "post" && threadByPost.has(targetId)) href = `/community/thread/${threadByPost.get(targetId)}`;
+    return { ...row, targetLabel: REPORT_TARGET_LABELS[targetType] ?? targetType, href };
+  });
 }
 
 export async function getCommunityStats() {

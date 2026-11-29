@@ -151,6 +151,8 @@ export async function getArticleBySlug(slug: string) {
       principleQuestion: categories.principleQuestion,
       categoryId: articles.categoryId,
       authorId: articles.authorId,
+      authorBio: profiles.bio,
+      authorHeadline: profiles.headline,
       updatedAt: articles.updatedAt,
     })
     .from(articles)
