@@ -33,10 +33,23 @@ export function googleConfiguration(env: Environment = process.env): GoogleConfi
 
 export const googleSignInAvailable = () => googleConfiguration() !== null;
 
-/** Same allow-list as password sign-in: only known workspace paths, never another origin. */
+/**
+ * Same allow-list as password sign-in: known workspace paths and Journal articles (so a
+ * reader who signs in to comment returns to the article), never another origin.
+ */
 export function safeNextPath(next: string | null | undefined) {
   const value = String(next ?? "");
-  return /^\/(?:learn|mentor|admin|account|community|events)(?:[/?#]|$)/.test(value) && !/[\\\r\n]/.test(value) ? value : "";
+  return /^\/(?:learn|mentor|admin|account|community|events|blog)(?:[/?#]|$)/.test(value) && !/[\\\r\n]/.test(value) ? value : "";
+}
+
+/**
+ * Where a successful sign-in lands. An incomplete profile goes to /account first, but keeps
+ * the page the person came from so the account page can send them back afterwards.
+ */
+export function signInDestination(home: string, next: string | null | undefined) {
+  const safe = safeNextPath(next);
+  if (!home.startsWith("/account?")) return safe || home;
+  return safe && !safe.startsWith("/account") ? `${home}&next=${encodeURIComponent(safe)}` : home;
 }
 
 export function redirectUriFor(origin: string) {

@@ -257,6 +257,30 @@ export const articleReviews = pgTable(
   (table) => [index("article_reviews_article_idx").on(table.articleId)],
 );
 
+/** Reader comments on published Journal articles, with one level of replies. */
+export const articleComments = pgTable(
+  "article_comments",
+  {
+    id: serial("id").primaryKey(),
+    articleId: uuid("article_id")
+      .notNull()
+      .references(() => articles.id, { onDelete: "cascade" }),
+    parentId: integer("parent_id").references((): AnyPgColumn => articleComments.id, { onDelete: "cascade" }),
+    authorId: uuid("author_id").references(() => profiles.id, { onDelete: "set null" }),
+    authorName: varchar("author_name", { length: 140 }).notNull(),
+    body: text("body").notNull(),
+    isRemoved: boolean("is_removed").notNull().default(false),
+    removedBy: uuid("removed_by").references(() => profiles.id, { onDelete: "set null" }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    index("article_comments_article_idx").on(table.articleId, table.createdAt),
+    index("article_comments_author_idx").on(table.authorId, table.createdAt),
+    check("article_comments_body_length", sql`char_length(${table.body}) between 1 and 2000`),
+  ],
+);
+
 /* ------------------------------------------------------------------ *
  * Website — pages, settings, navigation, media, resources
  * ------------------------------------------------------------------ */
