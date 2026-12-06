@@ -5,19 +5,9 @@
   "buildCommand": "npm run build",
   "regions": ["fra1"],
   "schedules": {
-    "email-delivery": {
+    "platform-jobs": {
       "schedule": "*/15 * * * *",
-      "path": "/api/jobs/email",
-      "requestMethod": "GET"
-    },
-    "scheduled-publishing": {
-      "schedule": "*/15 * * * *",
-      "path": "/api/jobs/publishing",
-      "requestMethod": "GET"
-    },
-    "platform-maintenance": {
-      "schedule": "*/15 * * * *",
-      "path": "/api/jobs/maintenance",
+      "path": "/api/jobs/run",
       "requestMethod": "GET"
     }
   }
