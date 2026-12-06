@@ -75,8 +75,8 @@ programme progression, live-room security and scheduled-worker coverage.
 
 Live teaching now fails closed unless the project-controlled authenticated TURN
 relay is configured. External meeting links are rejected and removed from
-scheduling, approval and learner join surfaces. Named email, publishing and
-maintenance schedules are configured at fifteen-minute cadence. The public
+scheduling, approval and learner join surfaces. One combined schedule runs email,
+publishing and maintenance at fifteen-minute cadence. The public
 production health, calendar and sign-in probes all returned HTTP 200 on 23
 November, but this verifies the existing release only.
 
