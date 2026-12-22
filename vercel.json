@@ -3,12 +3,7 @@
   "framework": "nextjs",
   "installCommand": "npm ci",
   "buildCommand": "npm run build",
-  "regions": ["fra1"],
-  "schedules": {
-    "platform-jobs": {
-      "schedule": "*/15 * * * *",
-      "path": "/api/jobs/run",
-      "requestMethod": "GET"
-    }
-  }
+  "regions": [
+    "fra1"
+  ]
 }
