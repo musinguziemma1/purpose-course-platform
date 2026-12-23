@@ -95,6 +95,22 @@ export const TEMPLATES: Record<string, NotificationTemplate> = {
     href: () => "/community",
     defaultChannels: ["in_app"],
   },
+  "journal.comment": {
+    key: "journal.comment",
+    category: "community",
+    title: () => "New comment on your article",
+    body: (vars) => `${vars.author ?? "A reader"} commented on “${vars.title}”.`,
+    href: (vars) => String(vars.href ?? "/blog"),
+    defaultChannels: ["in_app"],
+  },
+  "journal.reply": {
+    key: "journal.reply",
+    category: "community",
+    title: () => "Someone replied to your comment",
+    body: (vars) => `${vars.author ?? "A reader"} replied to your comment on “${vars.title}”.`,
+    href: (vars) => String(vars.href ?? "/blog"),
+    defaultChannels: ["in_app"],
+  },
   "session.reminder": {
     key: "session.reminder",
     category: "sessions",

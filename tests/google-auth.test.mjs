@@ -47,7 +47,14 @@ test("the flow cookie is tamper-evident, expires and only redirects inside the s
   assert.equal(google.statesMatch(flow.state, flow.state), true);
   assert.equal(google.statesMatch(flow.state, "forged"), false);
   assert.equal(google.statesMatch(flow.state, null), false);
-  for (const bad of ["//evil.example", "/\\evil", "/login", "javascript:alert(1)"]) assert.equal(google.safeNextPath(bad), "", bad);
+  for (const bad of ["//evil.example", "/\\evil", "/login", "javascript:alert(1)", "/blogger", "/blog\\evil"]) assert.equal(google.safeNextPath(bad), "", bad);
+  assert.equal(google.safeNextPath("/blog/what-does-it-mean-to-discover-your-purpose#comments"), "/blog/what-does-it-mean-to-discover-your-purpose#comments");
+  // Sign-in lands on the requested page, or on profile completion carrying that page along.
+  assert.equal(google.signInDestination("/learn", "/blog/a-story#comments"), "/blog/a-story#comments");
+  assert.equal(google.signInDestination("/learn", "https://evil.example"), "/learn");
+  assert.equal(google.signInDestination("/account?complete=1", "/blog/a-story#comments"), "/account?complete=1&next=%2Fblog%2Fa-story%23comments");
+  assert.equal(google.signInDestination("/account?complete=1", "//evil.example"), "/account?complete=1");
+  assert.equal(google.signInDestination("/account?complete=1", "/account"), "/account?complete=1");
 });
 
 test("ID tokens are accepted only when signed by Google for this app and this sign-in", async () => {

@@ -39,6 +39,7 @@ export const FEATURE_TABLES = {
   "Purpose Profile and Journey": ["purpose_profiles", "purpose_profile_snapshots", "module_principles", "reflection_principles"],
   Announcements: ["announcements"],
   "Sign-in throttling": ["auth_attempts"],
+  "Article comments": ["article_comments"],
 } as const;
 
 /** Which optional features have their tables in this database (for the operations page). */

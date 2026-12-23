@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createSession } from "@/lib/auth";
-import { APPLICANT_SECONDS, GOOGLE_APPLICANT_COOKIE, GOOGLE_STATE_COOKIE, exchangeCode, googleConfiguration, googleSigningKeys, openFlow, redirectUriFor, sealApplicant, statesMatch, verifyIdToken } from "@/lib/google-auth";
+import { APPLICANT_SECONDS, GOOGLE_APPLICANT_COOKIE, GOOGLE_STATE_COOKIE, exchangeCode, googleConfiguration, googleSigningKeys, openFlow, redirectUriFor, sealApplicant, signInDestination, statesMatch, verifyIdToken } from "@/lib/google-auth";
 import { accountForGoogleEmail, recordGoogleSignIn, workspaceHomeForUser } from "@/db/google-sign-in";
 import { canonicalOrigin } from "@/lib/site-origin";
 
@@ -39,8 +39,7 @@ export async function GET(request: NextRequest) {
     if (account.status === "inactive") return finish("/login?error=google-inactive");
     await createSession(account.userId);
     await recordGoogleSignIn(account.userId);
-    const home = await workspaceHomeForUser(account.userId);
-    return finish(home.startsWith("/account?") ? home : flow.next || home);
+    return finish(signInDestination(await workspaceHomeForUser(account.userId), flow.next));
   } catch (error) {
     console.warn("[google] sign-in could not be completed:", error instanceof Error ? error.message : "unknown error");
     return finish("/login?error=google-failed");

@@ -5,9 +5,14 @@ import { PasswordForm } from "@/components/auth/password-form";
 import { profileIsComplete } from "@/lib/profile";
 import { homePathForRole, type SessionUser } from "@/lib/auth";
 
-/** headerless: the page supplies its own heading (the admin console does). */
-export function AccountSettings({ user, headerless = false }: { user: SessionUser; headerless?: boolean }) {
+/**
+ * headerless: the page supplies its own heading (the admin console does).
+ * continueHref: where the person was going when sign-in sent them here to finish their profile.
+ */
+export function AccountSettings({ user, headerless = false, continueHref }: { user: SessionUser; headerless?: boolean; continueHref?: string }) {
   const complete = profileIsComplete(user);
+  const onwardHref = continueHref ?? homePathForRole(user.roleSlug);
+  const onwardLabel = continueHref ? (continueHref.startsWith("/blog") ? "Back to the article" : "Continue where you left off") : "Continue to workspace";
   return (
     <div className="space-y-6">
       {headerless ? null : <div className="flex flex-wrap items-center justify-between gap-3">
@@ -23,10 +28,10 @@ export function AccountSettings({ user, headerless = false }: { user: SessionUse
           </p>
         </div>
         <Link
-          href={homePathForRole(user.roleSlug)}
+          href={onwardHref}
           className="rounded-full border border-navy/15 px-4 py-2 text-sm font-semibold text-navy"
         >
-          Continue to workspace →
+          {onwardLabel} →
         </Link>
       </div>}
       <div
@@ -49,6 +54,11 @@ export function AccountSettings({ user, headerless = false }: { user: SessionUse
               ? "You can update these details at any time."
               : "Your name, phone, location, time zone and introduction are required. This reminder remains until you save them."}
           </p>
+          {complete && continueHref ? (
+            <Link href={continueHref} className="mt-3 inline-flex min-h-10 items-center rounded-full bg-navy px-4 text-sm font-semibold text-paper">
+              {onwardLabel} →
+            </Link>
+          ) : null}
         </div>
       </div>
       <section className="admin-card p-5 sm:p-7">
