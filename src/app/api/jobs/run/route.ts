@@ -9,8 +9,9 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
-// One Vercel schedule runs every recurring worker. Hobby teams get 5,000 schedule
-// runs per billing period; three separate 15-minute schedules use ~8,640.
+// One scheduler call runs every recurring worker. It is triggered by the GitHub
+// Actions workflow scheduled-jobs.yml rather than a Vercel Schedule, because Hobby
+// teams get only 5,000 schedule firings per billing period across all projects.
 async function attempt<T>(job: () => Promise<T>) {
   try { return { ok: true as const, result: await job() }; }
   catch (error) {

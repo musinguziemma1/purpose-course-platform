@@ -1,0 +1,31 @@
+name: Scheduled jobs
+# Runs publishing, maintenance and email delivery through /api/jobs/run.
+# This replaces the Vercel Schedule so the jobs do not consume the team-wide
+# Hobby allowance of 5,000 schedule firings per billing period.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+permissions: {}
+concurrency:
+  group: scheduled-jobs
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Call the jobs runner
+        env:
+          PRODUCTION_ORIGIN: ${{ vars.PRODUCTION_ORIGIN || 'https://purpose-course-platform.vercel.app' }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$CRON_SECRET" ]; then
+            echo "::error::Add the CRON_SECRET repository secret (same value as in Vercel)."
+            exit 1
+          fi
+          curl --silent --show-error --fail-with-body --max-time 90 \
+            --retry 2 --retry-delay 10 --retry-all-errors \
+            -X POST -H "Authorization: Bearer $CRON_SECRET" \
+            "$PRODUCTION_ORIGIN/api/jobs/run"
+          echo

@@ -1,5 +1,38 @@
 # Curriculum coverage and review
 
+## Lesson depth by programme direction — 23 December 2026
+
+Every one of the 255 lessons now carries a depth layer, authored in
+`src/lib/curriculum/depth/` (one file per level). A layer adds:
+
+- a further teaching paragraph that takes the idea beyond the core lesson
+- a short story or case with named people in a familiar Ugandan or East African
+  setting, ending on a question
+- a named practical tool of three to five steps
+- common mistakes, each with its correction
+- questions for the programme's group session
+
+Each programme's layers are written for its own direction and delivery format,
+and `lessonBody(programmeSlug, module, index)` names the sections to match:
+
+| Programme | Voice | Sections |
+| --- | --- | --- |
+| Adults | Work, family and faith-informed calling | Case study · Tool · Common misreadings · For your group dialogue |
+| Schools | Age-appropriate school and home life; points learners to a trusted adult where safety is involved | Story time · Try it · Watch out! · Peer circle |
+| YouLead! | Leadership in action; the fifth lesson of each module is a roundtable protocol | Leadership case · Leader's toolkit · Leadership traps · Roundtable |
+| Purpose-to-Peace | Community peacebuilding, with referral to authorities for violence, crime and abuse | Case from the community · Peace practice · Do no harm · Dialogue circle |
+
+Lessons average about 580 words, up from about 170, so lesson durations are now
+35 minutes for the first lesson of a module and 30 for the rest. The programme
+build refuses to load if any module lacks a complete layer, and
+`tests/academic-programmes.test.mjs` checks every layer and its rendering.
+Run `npm run curriculum:sync` to write the new lesson bodies; lesson slugs are
+unchanged, so learner progress is kept.
+
+The stories and cases are illustrative composites, not records of real people.
+Faculty review should cover the new material, especially the safeguarding
+guidance in the Schools and Purpose-to-Peace layers.
+
 ## Workbook curriculum — 28 November 2026
 
 The four programmes now carry the full text of their twelve level workbooks

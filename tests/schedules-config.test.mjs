@@ -2,32 +2,27 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 
-// Hobby teams get 5,000 schedule runs per billing period. One 15-minute schedule
-// uses ~2,976 in a 31-day month; each extra 15-minute schedule adds that again.
-const HOBBY_RUNS_PER_PERIOD = 5000;
+// Hobby teams get 5,000 Vercel schedule firings per billing period, counted across
+// every project, environment and Preview branch. Recurring jobs are therefore
+// triggered from GitHub Actions and vercel.json declares no schedules.
 
-function runsPerDay(expression) {
-  const [minute, hour] = expression.split(" ");
-  const perHour = minute.startsWith("*/") ? 60 / Number(minute.slice(2)) : minute === "*" ? 60 : 1;
-  const hours = hour === "*" ? 24 : hour.startsWith("*/") ? 24 / Number(hour.slice(2)) : 1;
-  return perHour * hours;
-}
-
-test("one authenticated schedule runs every production worker", async () => {
+test("vercel.json declares no Vercel schedules or crons", async () => {
   const config = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"));
-  assert.deepEqual(Object.values(config.schedules).map((schedule) => schedule.path), ["/api/jobs/run"]);
-  for (const schedule of Object.values(config.schedules)) {
-    assert.equal(schedule.schedule, "*/15 * * * *");
-    assert.equal(schedule.requestMethod, "GET");
-  }
+  assert.equal(config.schedules, undefined);
+  assert.equal(config.crons, undefined);
+});
+
+test("one authenticated GitHub workflow runs every production worker", async () => {
+  const workflow = await readFile(new URL("../.github/workflows/scheduled-jobs.yml", import.meta.url), "utf8");
+  assert.match(workflow, /^\s+- cron: "[^"]+"$/m);
+  assert.match(workflow, /\/api\/jobs\/run/);
+  assert.match(workflow, /secrets\.CRON_SECRET/);
+  assert.match(workflow, /Authorization: Bearer \$CRON_SECRET/);
+  assert.doesNotMatch(workflow, /jobs\/run\?/, "the secret must not travel in a query string");
+
   const route = await readFile(new URL("../src/app/api/jobs/run/route.ts", import.meta.url), "utf8");
   for (const job of ["publishScheduledArticles", "expireLiveSessions", "purgeLoginAttempts", "deliverQueuedEmails", "authorizeJob"]) {
     assert.match(route, new RegExp(`\\b${job}\\b`), `${job} must run on the shared schedule`);
   }
-});
-
-test("production schedules stay inside the Hobby run allowance", async () => {
-  const config = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"));
-  const monthly = Object.values(config.schedules).reduce((sum, schedule) => sum + runsPerDay(schedule.schedule) * 31, 0);
-  assert.ok(monthly <= HOBBY_RUNS_PER_PERIOD * 0.7, `${monthly} runs per month leaves too little headroom under ${HOBBY_RUNS_PER_PERIOD}`);
+  assert.match(route, /export const POST = GET/);
 });

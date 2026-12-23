@@ -1,8 +1,8 @@
-import type { ModuleContent } from "../types";
+import type { AuthoredModule } from "../types";
 import { lesson, q } from "./helpers";
 
 /** YouLead! · Level 1: Values Index. Four topic lessons and one roundtable integration lesson per module. */
-export const YOULEAD_LEVEL_1: Record<string, ModuleContent> = {
+export const YOULEAD_LEVEL_1: Record<string, AuthoredModule> = {
   "YL 101": {
     lessons: [
       lesson({

@@ -1,4 +1,5 @@
 import "./learn-kit.css";
+import "./neu-kit.css";
 import type { ReactNode } from "react";
 import { redirect } from "next/navigation";
 import { and, count, eq, gte } from "drizzle-orm";

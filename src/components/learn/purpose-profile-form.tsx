@@ -158,13 +158,13 @@ export function PurposeProfileForm({ profileId, initial, version: initialVersion
       <input type="hidden" name="version" value={version} />
 
       {draft ? (
-        <div role="status" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-gold/40 bg-gold/10 px-4 py-3 text-[14px] text-navy">
+        <div role="status" className="nm-well-sm flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-[14px] text-navy">
           <span>You have unsaved changes from {new Date(draft.savedAt).toLocaleString()} on this device.</span>
           <span className="flex gap-2">
-            <button type="button" onClick={() => { setValues({ ...initial, ...draft.values }); setDraftHandled(true); }} className="lk-btn lk-btn-navy lk-btn-sm">
+            <button type="button" onClick={() => { setValues({ ...initial, ...draft.values }); setDraftHandled(true); }} className="nm-btn nm-btn-primary nm-btn-sm">
               <RotateCcw aria-hidden className="h-4 w-4" /> Restore
             </button>
-            <button type="button" onClick={() => { try { window.localStorage.removeItem(draftKey); } catch { /* storage unavailable */ } setDraftHandled(true); }} className="lk-btn lk-btn-paper lk-btn-sm">
+            <button type="button" onClick={() => { try { window.localStorage.removeItem(draftKey); } catch { /* storage unavailable */ } setDraftHandled(true); }} className="nm-btn nm-btn-sm">
               Discard
             </button>
           </span>
@@ -174,13 +174,15 @@ export function PurposeProfileForm({ profileId, initial, version: initialVersion
       {SECTIONS.map((section) => {
         const info = PRINCIPLE_INFO[section.key];
         return (
-          <fieldset key={section.key} id={`principle-${section.key}`} className="lk-paper scroll-mt-24 p-5 sm:p-6">
+          <fieldset key={section.key} id={`principle-${section.key}`} className="nm-card scroll-mt-24 p-5 sm:p-7">
             <legend className="sr-only">{info.name}</legend>
             <div className="flex items-start gap-3">
-              <span aria-hidden className="mt-1.5 h-3.5 w-3.5 shrink-0 rounded-full shadow-[inset_0_-1px_1px_rgba(0,0,0,0.3),0_0_0_2px_rgba(255,255,255,0.9),0_1px_2px_rgba(10,26,48,0.3)]" style={{ backgroundColor: info.color }} />
+              <span aria-hidden className="nm-pebble mt-1">
+                <span className="nm-dot" style={{ color: info.color }} />
+              </span>
               <div>
-                <h2 className="font-serif text-2xl text-navy">{info.name} <span className="text-[15px] font-sans text-stone-600">· {info.question}</span></h2>
-                <p className="mt-1 text-[14px] text-stone-600">{section.intro}</p>
+                <h2 className="font-serif text-2xl text-navy">{info.name} <span className="nm-text-muted font-sans text-[15px]">· {info.question}</span></h2>
+                <p className="nm-text-muted mt-1 text-[14px]">{section.intro}</p>
               </div>
             </div>
             <div className="mt-5 grid gap-5 lg:grid-cols-2">
@@ -201,26 +203,26 @@ export function PurposeProfileForm({ profileId, initial, version: initialVersion
         );
       })}
 
-      <section className="lk-paper p-5 sm:p-6">
-        <label className="flex cursor-pointer items-start gap-3">
-          <input type="checkbox" name="sharedWithMentor" checked={shared} onChange={(event) => setShared(event.target.checked)} className="mt-1 h-5 w-5 shrink-0" />
+      <section className="nm-card p-5 sm:p-7">
+        <label className="flex cursor-pointer items-start gap-4">
+          <input type="checkbox" name="sharedWithMentor" checked={shared} onChange={(event) => setShared(event.target.checked)} className="nm-switch mt-0.5" />
           <span>
             <span className="block text-[15px] font-semibold text-navy">Share my Purpose Profile with my mentor and faculty</span>
-            <span className="mt-0.5 block text-[13px] text-stone-600">Your mentor sees your progress either way. Your written profile stays private unless you share it, and you can stop sharing at any time.</span>
+            <span className="nm-text-muted mt-0.5 block text-[13px]">Your mentor sees your progress either way. Your written profile stays private unless you share it, and you can stop sharing at any time.</span>
           </span>
         </label>
       </section>
 
-      <div className="sticky bottom-0 z-10 -mx-4 flex flex-wrap items-center justify-between gap-3 border-t border-[rgba(120,96,52,0.18)] bg-[#f8f2e4]/95 px-4 py-3 shadow-[0_-10px_22px_-20px_rgba(10,26,48,0.55)] backdrop-blur sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
-        <p ref={statusRef} tabIndex={-1} role="status" aria-live="polite" className={cn("text-[14px] outline-none", state.error ? "font-medium text-rose-700" : "text-stone-600")}>
+      <div className="nm-dock sticky bottom-3 z-10 flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-5">
+        <p ref={statusRef} tabIndex={-1} role="status" aria-live="polite" className={cn("text-[14px] outline-none", state.error ? "font-medium text-rose-800" : "nm-text-muted")}>
           {state.error ? state.error : state.ok ? (
-            <span className="inline-flex items-center gap-1.5 text-source"><CheckCircle2 aria-hidden className="h-4 w-4" /> {state.message} Version {version}.</span>
+            <span className="inline-flex items-center gap-1.5 font-medium text-source"><CheckCircle2 aria-hidden className="h-4 w-4" /> {state.message} Version {version}.</span>
           ) : dirty ? "You have unsaved changes." : version ? `Saved · version ${version}` : "Not saved yet."}
         </p>
         <button
           type="submit"
           disabled={pending}
-          className="lk-btn lk-btn-navy px-6"
+          className="nm-btn nm-btn-primary px-6"
         >
           {pending ? <Loader2 aria-hidden className="h-4 w-4 animate-spin" /> : <Save aria-hidden className="h-4 w-4" />}
           {pending ? "Saving…" : "Save Purpose Profile"}

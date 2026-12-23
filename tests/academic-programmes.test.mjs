@@ -10,6 +10,14 @@ import {
 } from "../src/lib/academic-programmes.ts";
 import { capstoneBrief, lessonArea, lessonBody, moduleAssignmentBrief } from "../src/lib/curriculum/compose.ts";
 
+/** Each programme names its group session after its own delivery format. */
+const GROUP_SESSION = {
+  "purpose-program-adults": "For your group dialogue",
+  "purpose-program-schools": "Peer circle",
+  youlead: "Roundtable",
+  "purpose-to-peace": "Dialogue circle",
+};
+
 const allModules = () =>
   ACADEMIC_PROGRAMMES.flatMap((programme) =>
     programme.levels.flatMap((level) => level.modules.map((curriculumModule) => ({ programme, level, curriculumModule }))),
@@ -79,10 +87,19 @@ test("every module teaches five complete lessons", () => {
       assert.ok(taught.insight.length >= 20, `${label} lesson ${index + 1} insight`);
       assert.ok(taught.practice.length >= 80, `${label} lesson ${index + 1} exercise`);
 
+      const layer = curriculumModule.content.depth[index];
+      assert.ok(layer.deeper.length >= 300, `${label} lesson ${index + 1} deeper teaching`);
+      assert.ok(layer.story.length >= 300 && layer.story.trim().endsWith("?"), `${label} lesson ${index + 1} story ends on a question`);
+      assert.ok(layer.tool.steps.length >= 3 && layer.tool.steps.length <= 5, `${label} lesson ${index + 1} tool steps`);
+      assert.ok(layer.pitfalls.length >= 2, `${label} lesson ${index + 1} pitfalls`);
+      assert.ok(layer.discussion.length >= 2, `${label} lesson ${index + 1} group questions`);
+
       const area = lessonArea(curriculumModule, index);
-      const body = lessonBody(curriculumModule, index);
+      const body = lessonBody(programme.slug, curriculumModule, index);
       assert.ok(body.includes(`## ${area.title}`), `${label} lesson ${index + 1} is titled by its learning area`);
       assert.ok(!body.includes("undefined"), `${label} lesson ${index + 1} renders cleanly`);
+      assert.ok(body.includes(layer.story) && body.includes(`: ${layer.tool.name}`), `${label} lesson ${index + 1} renders its depth layer`);
+      assert.ok(body.includes(`### ${GROUP_SESSION[programme.slug]}`), `${label} lesson ${index + 1} uses its programme's group session`);
       if (index === 0) assert.ok(body.includes(curriculumModule.introduction), `${label} opens with the module introduction`);
       if (index === LESSONS_PER_MODULE - 1) {
         assert.ok(curriculumModule.reflections.every((reflection) => body.includes(reflection)), `${label} closes with reflections`);
