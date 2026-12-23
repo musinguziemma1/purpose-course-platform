@@ -171,6 +171,12 @@
     text-transform: uppercase;
     color: var(--lk-kicker);
   }
+  /* A principle's question, written in brass ink (6:1 on paper, 5:1 on the desk). */
+  .lk-question {
+    font-family: Fraunces, Georgia, serif;
+    font-style: italic;
+    color: var(--lk-kicker);
+  }
   .lk-emboss {
     color: var(--lk-navy);
     text-shadow: 0 1px 0 #ffffff, 0 -1px 0 rgba(10, 26, 48, 0.07);
@@ -896,6 +902,214 @@
   }
   .lk-onair-off::after {
     display: none;
+  }
+
+  /* ---------------------------------------------------------------- *
+   * Binder tabs: index tabs set in a leather tray. The open tab is a
+   * brass plate held by two screws, so it reads by colour and shape,
+   * not by shadow alone. Built for role="tab" buttons (aria-selected).
+   * ---------------------------------------------------------------- */
+  .lk-tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding: 0.3rem;
+    border-radius: 14px;
+    background-color: var(--lk-navy);
+    background-image: var(--lk-grain-light), linear-gradient(180deg, #0c1f3a 0%, #142f57 100%);
+    box-shadow:
+      inset 0 2px 5px rgba(0, 0, 0, 0.5),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.07),
+      0 1px 0 rgba(255, 255, 255, 0.85);
+  }
+  .lk-tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 2.5rem;
+    padding: 0 1.05rem;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    color: rgba(255, 253, 248, 0.82);
+    -webkit-tap-highlight-color: transparent;
+    transition: color 150ms ease, background-color 150ms ease, transform 140ms var(--lk-ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .lk-tab:hover:not([aria-selected="true"], :disabled) {
+      color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.07);
+    }
+  }
+  .lk-tab:active:not([aria-selected="true"], :disabled) {
+    transform: translateY(1px);
+  }
+  .lk-tab:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .lk-tab[aria-selected="true"] {
+    color: var(--lk-bronze);
+    background: linear-gradient(180deg, #f8e8b0 0%, #e9cd74 30%, #d6b33f 62%, #c49f2b 86%, #ddbd58 100%);
+    border-color: #8f6f12;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.65),
+      inset 0 -1px 0 rgba(90, 62, 0, 0.35),
+      0 2px 4px rgba(0, 0, 0, 0.4);
+    text-shadow: 0 1px 0 rgba(255, 240, 190, 0.6);
+  }
+  /* The screws sit in the tab's padding, so selecting a tab never shifts the row. */
+  .lk-tab[aria-selected="true"]::before,
+  .lk-tab[aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 5px;
+    height: 5px;
+    margin-top: -2.5px;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 35% 35%, #fff5cf, #8f6f12 70%);
+    box-shadow: inset 0 0 0 0.5px rgba(60, 40, 0, 0.5);
+  }
+  .lk-tab[aria-selected="true"]::before {
+    left: 5px;
+  }
+  .lk-tab[aria-selected="true"]::after {
+    right: 5px;
+  }
+  @media (pointer: coarse) {
+    .lk-tab {
+      min-height: 2.75rem;
+    }
+  }
+  /* High contrast strips the brass, so the open tab takes the system highlight. */
+  @media (forced-colors: active) {
+    .lk-tab[aria-selected="true"] {
+      forced-color-adjust: none;
+      color: HighlightText;
+      background: Highlight;
+      border-color: Highlight;
+    }
+  }
+
+  /* Focus. The stock gold ring falls just short of 3:1 on the desk; inside
+     .lk-focus a deeper brass holds on desk and paper, a light gold on leather. */
+  .lk-focus :focus-visible {
+    outline-color: #8f6f12;
+  }
+  .lk-focus .lk-leather :focus-visible,
+  .lk-tabs :focus-visible {
+    outline-color: #e6c867;
+  }
+
+  /* ---------------------------------------------------------------- *
+   * Journey: a polished brass rod the stops are threaded on, the
+   * current stop ringed in brass, and a silk bookmark per sheet.
+   * ---------------------------------------------------------------- */
+  .lk-rail {
+    display: block;
+    border-radius: 9999px;
+    background: linear-gradient(180deg, #fff1c0 0%, #e2c15a 28%, #b48e1d 58%, #7a5d0d 84%, #c9a227 100%);
+    box-shadow: 0 1px 2px rgba(10, 26, 48, 0.3);
+  }
+  .lk-rail-v {
+    background: linear-gradient(90deg, #fff1c0 0%, #e2c15a 28%, #b48e1d 58%, #7a5d0d 84%, #c9a227 100%);
+  }
+  .lk-coin-current {
+    box-shadow:
+      inset 0 0 0 2px rgba(255, 244, 200, 0.35),
+      inset 0 -2px 3px rgba(80, 56, 0, 0.4),
+      0 0 0 3px var(--lk-desk),
+      0 0 0 5px #8f6f12,
+      0 4px 10px -2px rgba(10, 26, 48, 0.45);
+  }
+  /* Decorative; set --lk-ribbon to the colour. */
+  .lk-ribbon {
+    --lk-ribbon: #9b2c35;
+    position: absolute;
+    top: -4px;
+    right: 1.15rem;
+    width: 0.8rem;
+    height: 2.2rem;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--lk-ribbon) 72%, black) 0%,
+      var(--lk-ribbon) 30%,
+      color-mix(in srgb, var(--lk-ribbon) 78%, white) 55%,
+      var(--lk-ribbon) 75%,
+      color-mix(in srgb, var(--lk-ribbon) 80%, black) 100%
+    );
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%);
+  }
+
+  /* A brass bezel framing the learner's portrait. */
+  .lk-portrait {
+    display: inline-flex;
+    flex-shrink: 0;
+    padding: 4px;
+    border: 1px solid #7a5d0d;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 32% 28%, #fff4c8 0%, #e8cb6c 26%, #c9a227 58%, #94721a 100%);
+    box-shadow:
+      inset 0 -2px 3px rgba(80, 56, 0, 0.4),
+      0 6px 14px -6px rgba(0, 0, 0, 0.6);
+  }
+  .lk-portrait > * {
+    box-shadow: 0 0 0 1px rgba(60, 40, 0, 0.55);
+  }
+
+  /* ---------------------------------------------------------------- *
+   * Pin board: cork in a wooden frame, with index cards pinned to it.
+   * ---------------------------------------------------------------- */
+  .lk-cork {
+    position: relative;
+    padding: 1.5rem;
+    border: 9px solid transparent;
+    border-radius: 14px;
+    background:
+      var(--lk-grain) padding-box,
+      radial-gradient(circle, rgba(92, 56, 22, 0.34) 0 1.1px, transparent 1.6px) 0 0 / 9px 9px padding-box,
+      radial-gradient(circle, rgba(255, 236, 204, 0.32) 0 0.9px, transparent 1.4px) 4px 6px / 13px 13px padding-box,
+      radial-gradient(circle, rgba(92, 56, 22, 0.24) 0 1.5px, transparent 2px) 7px 3px / 17px 17px padding-box,
+      linear-gradient(160deg, #cfa775, #b98d5c) padding-box,
+      linear-gradient(135deg, #a8703f 0%, #7a4a22 38%, #9a6537 62%, #6b3f1c 100%) border-box;
+    box-shadow:
+      inset 0 3px 10px rgba(45, 22, 0, 0.45),
+      inset 0 0 0 1px rgba(45, 22, 0, 0.35),
+      0 1px 1px rgba(60, 44, 16, 0.18),
+      0 18px 30px -22px rgba(10, 26, 48, 0.55);
+  }
+  /* An index card held by a push pin; set --lk-tilt for a hand-pinned angle. */
+  .lk-pinned {
+    position: relative;
+    padding: 1.6rem 1.15rem 1.15rem;
+    color: #44403c;
+    background: linear-gradient(180deg, #fffdf8 0%, #faf4e6 100%);
+    border-radius: 3px;
+    box-shadow:
+      0 1px 1px rgba(45, 22, 0, 0.3),
+      0 12px 18px -12px rgba(45, 22, 0, 0.7);
+    transform: rotate(var(--lk-tilt, -1deg));
+  }
+  .lk-pinned::before {
+    content: "";
+    position: absolute;
+    top: 0.45rem;
+    left: 50%;
+    width: 0.9rem;
+    height: 0.9rem;
+    margin-left: -0.45rem;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 35% 30%, #f3a1a7 0%, #c43d48 40%, #7d1820 100%);
+    box-shadow:
+      0 2px 2px rgba(40, 0, 0, 0.45),
+      1px 3px 3px -1px rgba(45, 22, 0, 0.35);
   }
 
   /* ---------------------------------------------------------------- *

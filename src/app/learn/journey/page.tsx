@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Award, BookOpen, ChevronRight, ClipboardCheck, PenLine, Target, TrendingUp } from "lucide-react";
+import { ArrowRight, Award, BookOpen, ClipboardCheck, Compass, Flag, NotebookPen, PenLine } from "lucide-react";
 import { JourneyTimeline } from "@/components/journey/journey-timeline";
 import { MilestoneList, type Milestone } from "@/components/journey/milestone-card";
 import { ReflectionTimeline } from "@/components/journey/reflection-timeline";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { FeaturePending } from "@/components/ui/feature-pending";
-import { SOFT_TONES, SoftGroove, SoftStat } from "@/components/learn/soft";
+import { BrassDial, Chip, DeskHeading, EmptyDesk, Groove, LearnHero, Panel, StatPlaque, btn } from "@/components/learn/kit";
 import { getSessionUser } from "@/lib/auth";
 import { getPurposeJourney, type PurposeJourney } from "@/db/purpose-journey";
 import { getOwnLearnerRecords, type LearnerRecords } from "@/db/learner-records";
@@ -27,43 +27,37 @@ export default async function JourneyPage() {
   const [journey, records] = await Promise.all([getPurposeJourney(user.profileId, user), getOwnLearnerRecords(user)]);
   if (!journey || !records) return <FeaturePending feature="Your Purpose Journey" />;
 
-  // Soft-clay (neumorphic) page: styles in app/learn/neu-kit.css.
+  // Scholarly skeuomorphism: the learner kit in app/learn/learn-kit.css.
   return (
-    <div className="nm-canvas mx-auto max-w-7xl space-y-10 pb-12">
-      {/* Hero */}
-      <section aria-labelledby="journey-title" className="nm-raised px-6 py-10 text-center sm:px-10 sm:py-14">
-        <span className="nm-chip">
-          <Target aria-hidden className="nm-text-gold h-4 w-4" />
-          Personal Development Journey
-        </span>
-        <h1 id="journey-title" className="mt-6 font-serif text-4xl font-semibold leading-tight text-navy sm:text-5xl lg:text-6xl">
-          Your Purpose Journey
-        </h1>
-        <ol aria-label="The five principles, in order" className="mx-auto mt-8 flex max-w-3xl flex-wrap items-center justify-center gap-x-1.5 gap-y-3">
-          {journey.principles.map((principle, index) => (
-            <li key={principle.key} className="flex items-center gap-1.5">
-              {index > 0 ? <ChevronRight aria-hidden className="nm-text-muted hidden h-4 w-4 sm:block" /> : null}
-              <span className="nm-pill">
-                <span aria-hidden className="nm-dot" style={{ color: principle.color }} />
+    <div className="lk-focus space-y-7">
+      <LearnHero
+        eyebrow="Personal development journey"
+        title="Your Purpose Journey"
+        description="Your progress through the five principles of purpose, from who you are to where you are going."
+        meta={
+          <ol aria-label="The five principles, in order" className="flex flex-wrap gap-2">
+            {journey.principles.map((principle) => (
+              <li key={principle.key} className="lk-chip-leather">
+                {/* A paper ring keeps the navy Identity mark visible on the leather. */}
+                <span aria-hidden className="h-2.5 w-2.5 rounded-full ring-2 ring-paper/80" style={{ backgroundColor: principle.color }} />
                 {principle.name}
-              </span>
-            </li>
-          ))}
-        </ol>
-      </section>
+              </li>
+            ))}
+          </ol>
+        }
+        aside={<BrassDial value={journey.overall} label="Overall progress" caption="Overall progress" />}
+      />
 
-      {/* Stats Overview */}
       <section aria-label="Journey summary">
         <StatsGrid journey={journey} records={records} />
       </section>
 
-      {/* Main Content */}
       <section aria-labelledby="journey-progress">
-        <Tabs defaultValue="timeline" variant="soft" className="w-full">
-          <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-            <h2 id="journey-progress" className="font-serif text-3xl font-semibold text-navy">
-              Track Your Progress
-            </h2>
+        <Tabs defaultValue="timeline" variant="binder" className="w-full">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+            <div className="min-w-[14rem] flex-1">
+              <DeskHeading id="journey-progress">Track your progress</DeskHeading>
+            </div>
             <TabsList>
               <TabsTrigger value="timeline">Timeline</TabsTrigger>
               <TabsTrigger value="milestones">Milestones</TabsTrigger>
@@ -95,24 +89,23 @@ function StatsGrid({ journey, records }: { journey: PurposeJourney; records: Lea
   const taken = instruments.filter((instrument) => instrument.result).length;
 
   return (
-    <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-      <SoftStat
-        icon={TrendingUp}
-        label="Overall Progress"
-        value={`${journey.overall}%`}
-        detail={lessonsTotal ? `${lessonsDone}/${lessonsTotal} lessons completed` : "Across the five principles"}
-        tone={SOFT_TONES.navy}
-        meter={journey.overall}
+    <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <StatPlaque
+        icon={BookOpen}
+        label="Lessons completed"
+        value={lessonsTotal ? `${lessonsDone}/${lessonsTotal}` : "0"}
+        hint="Across the five principles"
+        href="/learn/courses"
       />
-      <SoftStat
+      <StatPlaque
         icon={ClipboardCheck}
-        label="Assessments Taken"
+        label="Assessments taken"
         value={instruments.length ? `${taken}/${instruments.length}` : "0"}
-        detail="Purpose instruments"
-        tone={SOFT_TONES.bronze}
+        hint="Purpose instruments"
+        href="/learn/instruments"
       />
-      <SoftStat icon={BookOpen} label="Reflections" value={records.reflectionCount} detail="Personal insights" tone={SOFT_TONES.purple} />
-      <SoftStat icon={Award} label="Certificates" value={records.certificates.length} detail="Achievements earned" tone={SOFT_TONES.green} />
+      <StatPlaque icon={PenLine} label="Reflections" value={records.reflectionCount} hint="Personal insights" href="/learn/reflections" />
+      <StatPlaque icon={Award} label="Certificates" value={records.certificates.length} hint="Achievements earned" href="/learn/certificates" />
     </div>
   );
 }
@@ -139,23 +132,30 @@ function JourneyTimelineView({ journey }: { journey: PurposeJourney }) {
     <div>
       <JourneyTimeline stages={stages} currentStageId={current.key} />
 
-      <div className="nm-raised mt-10 grid gap-6 p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center">
-        <div className="min-w-0">
-          <h3 className="font-serif text-2xl font-semibold text-navy">Your Current Focus: {current.name}</h3>
-          <p className="mt-3 leading-relaxed">
-            {current.question} {current.focus}
-          </p>
-          <p className="mt-2 leading-relaxed">
-            {current.score}% of the evidence for {current.name} is in place
-            {current.learning.total ? ` · ${current.learning.done} of ${current.learning.total} lessons complete` : ""}.
-          </p>
-          <SoftGroove value={current.score} label={`${current.name} evidence in place`} color={current.color} className="mt-5 max-w-md" />
+      <Panel title={current.name} kicker="Your current focus" icon={Compass} headingLevel={3} stacked className="mt-8">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+          <div className="min-w-0">
+            <p className="lk-question text-[1.05rem]">{current.question}</p>
+            <p className="mt-2 text-[15px] leading-relaxed text-stone-700">{current.focus}</p>
+            <p className="mt-2 text-[14px] leading-relaxed text-stone-600">
+              {current.score}% of the evidence for {current.name} is in place
+              {current.learning.total ? ` · ${current.learning.done} of ${current.learning.total} lessons complete` : ""}.
+            </p>
+            <div className="mt-4 flex max-w-md items-center gap-3">
+              <Groove value={current.score} label={`${current.name} evidence in place`} color={current.color} className="flex-1" />
+              <span className="w-10 text-right text-[13px] font-semibold tabular-nums text-navy">{current.score}%</span>
+            </div>
+          </div>
+          <Link
+            href={next?.href ?? "/learn/courses"}
+            className={`${btn.brass} min-h-12 justify-self-start whitespace-normal rounded-2xl py-3 text-left leading-snug lg:max-w-xs`}
+          >
+            <BookOpen aria-hidden className="h-5 w-5 shrink-0" />
+            {next?.title ?? "Continue learning"}
+            <ArrowRight aria-hidden className="h-4 w-4 shrink-0" />
+          </Link>
         </div>
-        <Link href={next?.href ?? "/learn/courses"} className="nm-btn nm-btn-primary min-h-12 justify-self-start whitespace-normal px-6 py-3 text-left leading-snug lg:max-w-xs">
-          <BookOpen aria-hidden className="h-5 w-5 shrink-0" />
-          {next?.title ?? "Continue Learning"}
-        </Link>
-      </div>
+      </Panel>
     </div>
   );
 }
@@ -224,19 +224,30 @@ function MilestonesView({ journey, records }: { journey: PurposeJourney; records
   ].sort((a, b) => (b.completedAt?.getTime() ?? 0) - (a.completedAt?.getTime() ?? 0));
   const milestones = [...upcoming, ...completed];
 
+  if (!milestones.length) {
+    return (
+      <EmptyDesk
+        icon={Flag}
+        title="No milestones yet"
+        description="Start your first course or assessment and your milestones will appear here."
+        action={
+          <Link href="/learn/courses" className={btn.navy}>
+            <BookOpen aria-hidden className="h-4 w-4" /> Browse courses
+          </Link>
+        }
+      />
+    );
+  }
+
   return (
     <div>
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <p>Your next steps, and the achievements already behind you.</p>
-        <span className="nm-chip nm-text-muted">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-[15px] text-stone-700">Your next steps, and the achievements already behind you.</p>
+        <Chip tone="gold">
           {completed.length} of {milestones.length} completed
-        </span>
+        </Chip>
       </div>
-      {milestones.length ? (
-        <MilestoneList milestones={milestones} />
-      ) : (
-        <p className="nm-well p-6">No milestones yet. Start your first course or assessment and they will appear here.</p>
-      )}
+      <MilestoneList milestones={milestones} />
     </div>
   );
 }
@@ -250,22 +261,33 @@ function ReflectionsView({ records }: { records: LearnerRecords }) {
     content: reflection.body,
   }));
 
+  if (!reflections.length) {
+    return (
+      <EmptyDesk
+        icon={NotebookPen}
+        title="No reflections yet"
+        description="Your reflections appear here, month by month, as you write them."
+        action={
+          <Link href="/learn/reflections" className={btn.navy}>
+            <PenLine aria-hidden className="h-4 w-4" /> Write your first reflection
+          </Link>
+        }
+      />
+    );
+  }
+
   return (
     <div>
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <p>
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <p className="max-w-2xl text-[15px] text-stone-700">
           Your personal reflections and insights throughout your journey.
           {records.reflectionCount > reflections.length ? ` Showing your latest ${reflections.length} of ${records.reflectionCount}.` : ""}
         </p>
-        <Link href="/learn/reflections" className="nm-btn">
+        <Link href="/learn/reflections" className={btn.paper}>
           <PenLine className="h-4 w-4" aria-hidden /> Write a reflection <ArrowRight className="h-4 w-4" aria-hidden />
         </Link>
       </div>
-      {reflections.length ? (
-        <ReflectionTimeline reflections={reflections} />
-      ) : (
-        <p className="nm-well p-6">You have not written a reflection yet. Your reflections appear here as a timeline.</p>
-      )}
+      <ReflectionTimeline reflections={reflections} />
     </div>
   );
 }

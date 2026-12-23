@@ -3,8 +3,8 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-/** "soft" is the neumorphic look from app/learn/neu-kit.css, for pages inside an `.nm-canvas`. */
-type TabsVariant = "default" | "soft";
+/** "binder" is the learner kit's leather tray of index tabs (lk-tabs in app/learn/learn-kit.css). */
+type TabsVariant = "default" | "binder";
 
 interface TabsContextValue {
   value: string;
@@ -68,7 +68,7 @@ export function TabsList({ children, className }: TabsListProps) {
       role="tablist"
       aria-orientation={orientation}
       className={cn(
-        variant === "soft" ? "nm-tabs" : "inline-flex items-center justify-start gap-1 rounded-xl bg-stone-100 p-1",
+        variant === "binder" ? "lk-tabs" : "inline-flex items-center justify-start gap-1 rounded-xl bg-stone-100 p-1",
         orientation === "vertical" && "flex-col",
         className
       )}
@@ -98,7 +98,7 @@ export function TabsTrigger({ value, children, className, disabled }: TabsTrigge
       aria-controls={`tab-panel-${value}`}
       disabled={disabled}
       onClick={() => onValueChange(value)}
-      className={variant === "soft" ? cn("nm-tab", className) : cn(
+      className={variant === "binder" ? cn("lk-tab", className) : cn(
         "inline-flex items-center justify-center whitespace-nowrap rounded-lg px-4 py-2.5 text-sm font-semibold transition-all",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
         "disabled:pointer-events-none disabled:opacity-50",
@@ -131,8 +131,8 @@ export function TabsContent({ value, children, className }: TabsContentProps) {
       role="tabpanel"
       aria-labelledby={`tab-${value}`}
       className={cn(
-        // The soft variant keeps the global focus outline, redrawn in a colour that holds on clay.
-        variant === "soft" ? "mt-4" : "mt-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
+        // The binder variant keeps the global focus outline (recoloured by the learner kit).
+        variant === "binder" ? "mt-4" : "mt-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
         "animate-in fade-in-0 duration-200",
         className
       )}
