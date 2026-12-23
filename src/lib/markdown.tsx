@@ -196,7 +196,8 @@ export function renderRichText(source: string): JSX.Element[] {
               <tr>
                 {head.map((cell, cellIndex) => (
                   <th key={`${key}-h-${cellIndex}`} scope="col" className="px-4 py-3 align-bottom text-[13px] font-semibold uppercase tracking-[0.08em]">
-                    {renderInline(cell, `${key}-h-${cellIndex}`)}
+                    {/* Header cells are already bold; drop ** so the navy <strong> style cannot hide text on navy. */}
+                    {renderInline(cell.replace(/\*\*/g, ""), `${key}-h-${cellIndex}`)}
                   </th>
                 ))}
               </tr>
