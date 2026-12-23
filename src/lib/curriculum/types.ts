@@ -34,6 +34,24 @@ export type LessonContent = {
   practice: string;
 };
 
+/**
+ * What takes a lesson beyond its core teaching, written in the voice and
+ * session format of its programme: adults' group dialogue, a school peer
+ * circle, a YouLead! roundtable or a Purpose-to-Peace dialogue circle.
+ */
+export type LessonDepth = {
+  /** A further teaching paragraph that takes the idea one level deeper. */
+  deeper: string;
+  /** A short story or case with named people in a familiar setting, ending on a question. */
+  story: string;
+  /** A named, practical tool: three to five steps learners can follow. */
+  tool: { name: string; steps: string[] };
+  /** Common mistakes or misreadings of the idea, each with its correction. */
+  pitfalls: string[];
+  /** Questions for the programme's group session. */
+  discussion: string[];
+};
+
 /** A scored multiple-choice item: four options, one correct, with the reason. */
 export type AssessmentItem = {
   prompt: string;
@@ -42,9 +60,12 @@ export type AssessmentItem = {
   explanation: string;
 };
 
-/** Authored teaching content for one module. */
-export type ModuleContent = {
+/** Authored teaching content for one module, as written in content/<programme>-l<level>.ts. */
+export type AuthoredModule = {
   lessons: LessonContent[];
   quiz: AssessmentItem[];
   exam: AssessmentItem[];
 };
+
+/** A module's full teaching content: its authored lessons and one depth layer per lesson. */
+export type ModuleContent = AuthoredModule & { depth: LessonDepth[] };

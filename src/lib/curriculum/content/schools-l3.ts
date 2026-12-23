@@ -1,8 +1,8 @@
-import type { ModuleContent } from "../types";
+import type { AuthoredModule } from "../types";
 import { lesson, q } from "./helpers";
 
 /** Purpose Program for Schools · Level 3: Advanced – Purpose, Leadership and Impact. */
-export const SCHOOLS_LEVEL_3: Record<string, ModuleContent> = {
+export const SCHOOLS_LEVEL_3: Record<string, AuthoredModule> = {
   "PURP 301": {
     lessons: [
       lesson({

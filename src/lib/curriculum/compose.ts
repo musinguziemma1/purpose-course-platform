@@ -19,8 +19,46 @@ export function lessonArea(module: AcademicModule, lessonIndex: number): Workboo
 
 const paragraphs = (...blocks: (string | false | null | undefined)[]) => blocks.filter(Boolean).join("\n\n");
 
-export function lessonBody(module: AcademicModule, lessonIndex: number): string {
+/** How each programme names the parts of a lesson, following its direction and session format. */
+type LessonVoice = { story: string; tool: string; pitfalls: string; discussion: string; discussionIntro: string };
+
+const VOICES: Record<string, LessonVoice> = {
+  "purpose-program-adults": {
+    story: "Case study",
+    tool: "Tool",
+    pitfalls: "Common misreadings",
+    discussion: "For your group dialogue",
+    discussionIntro: "Discuss these with your cohort, then capture your own answers in your journal:",
+  },
+  "purpose-program-schools": {
+    story: "Story time",
+    tool: "Try it",
+    pitfalls: "Watch out!",
+    discussion: "Peer circle",
+    discussionIntro: "Talk about these with your class or club. Listen to everyone, then write your own answer in your journal:",
+  },
+  youlead: {
+    story: "Leadership case",
+    tool: "Leader's toolkit",
+    pitfalls: "Leadership traps",
+    discussion: "Roundtable",
+    discussionIntro: "Bring these to your peer roundtable, then review your answers with your accountability partner:",
+  },
+  "purpose-to-peace": {
+    story: "Case from the community",
+    tool: "Peace practice",
+    pitfalls: "Do no harm",
+    discussion: "Dialogue circle",
+    discussionIntro: "Explore these in your dialogue circle. Speak from your own experience and keep what others share in confidence:",
+  },
+};
+
+const DEFAULT_VOICE = VOICES["purpose-program-adults"];
+
+export function lessonBody(programmeSlug: string, module: AcademicModule, lessonIndex: number): string {
   const lesson = module.content.lessons[lessonIndex];
+  const layer = module.content.depth[lessonIndex];
+  const voice = VOICES[programmeSlug] ?? DEFAULT_VOICE;
   const area = lessonArea(module, lessonIndex);
   const isFirst = lessonIndex === 0;
   const isLast = lessonIndex === module.content.lessons.length - 1;
@@ -34,9 +72,19 @@ export function lessonBody(module: AcademicModule, lessonIndex: number): string 
     `> ${area.description}`,
     lesson.hook,
     ...lesson.teaching,
+    layer.deeper,
     "### In practice",
     lesson.inPractice.map((item) => `- ${item}`).join("\n"),
+    `### ${voice.story}`,
+    layer.story,
+    `### ${voice.tool}: ${layer.tool.name}`,
+    layer.tool.steps.map((step, index) => `${index + 1}. ${step}`).join("\n"),
     `:::callout ${lesson.insight}`,
+    `### ${voice.pitfalls}`,
+    layer.pitfalls.map((pitfall) => `- ${pitfall}`).join("\n"),
+    `### ${voice.discussion}`,
+    voice.discussionIntro,
+    layer.discussion.map((question) => `- ${question}`).join("\n"),
     isLast && "---",
     isLast && "### Reflect and record",
     isLast && "Take quiet time to answer your workbook reflections in your journal:",

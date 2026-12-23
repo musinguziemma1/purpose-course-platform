@@ -1,8 +1,8 @@
-import type { ModuleContent } from "../types";
+import type { AuthoredModule } from "../types";
 import { lesson, q } from "./helpers";
 
 /** Purpose-to-Peace · Level 3: Advanced – Community Peace Leadership. */
-export const PEACE_LEVEL_3: Record<string, ModuleContent> = {
+export const PEACE_LEVEL_3: Record<string, AuthoredModule> = {
   "P2P 202": {
     lessons: [
       lesson({

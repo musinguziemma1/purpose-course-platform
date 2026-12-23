@@ -1,4 +1,5 @@
-import type { ModuleContent } from "../types";
+import type { AuthoredModule, LessonDepth, ModuleContent } from "../types";
+import { LESSON_DEPTH } from "../depth";
 import { ADULTS_LEVEL_1 } from "./adults-l1";
 import { ADULTS_LEVEL_2 } from "./adults-l2";
 import { ADULTS_LEVEL_3 } from "./adults-l3";
@@ -17,16 +18,42 @@ import { YOULEAD_LEVEL_3 } from "./youlead-l3";
  * Each module has one lesson per key learning area (YouLead! adds a fifth,
  * integrating roundtable lesson), five quiz items and its share of the level
  * examination: four items in five-module levels, five in shorter levels.
+ * Every lesson also carries a depth layer from ../depth (story, tool,
+ * pitfalls and group-session questions in the programme's own voice).
  */
-const byProgramme: Record<string, Record<string, ModuleContent>[]> = {
+const byProgramme: Record<string, Record<string, AuthoredModule>[]> = {
   "purpose-program-adults": [ADULTS_LEVEL_1, ADULTS_LEVEL_2, ADULTS_LEVEL_3],
   "purpose-program-schools": [SCHOOLS_LEVEL_1, SCHOOLS_LEVEL_2, SCHOOLS_LEVEL_3],
   youlead: [YOULEAD_LEVEL_1, YOULEAD_LEVEL_2, YOULEAD_LEVEL_3],
   "purpose-to-peace": [PEACE_LEVEL_1, PEACE_LEVEL_2, PEACE_LEVEL_3],
 };
 
+function withDepth(key: string, authored: AuthoredModule): ModuleContent {
+  const depth: LessonDepth[] | undefined = LESSON_DEPTH[key];
+  if (!depth || depth.length !== authored.lessons.length) {
+    throw new Error(`${key}: expected ${authored.lessons.length} lesson depth layers, found ${depth?.length ?? 0}`);
+  }
+  for (const [index, layer] of depth.entries()) {
+    const complete =
+      layer.deeper.trim() &&
+      layer.story.trim() &&
+      layer.tool.name.trim() &&
+      layer.tool.steps.length >= 3 &&
+      layer.tool.steps.length <= 5 &&
+      layer.pitfalls.length >= 2 &&
+      layer.discussion.length >= 2;
+    if (!complete) throw new Error(`${key}: lesson ${index + 1} depth layer is incomplete`);
+  }
+  return { ...authored, depth };
+}
+
 export const MODULE_CONTENT: Record<string, ModuleContent> = Object.fromEntries(
   Object.entries(byProgramme).flatMap(([programme, levels]) =>
-    levels.flatMap((level) => Object.entries(level).map(([code, content]) => [`${programme}/${code}`, content])),
+    levels.flatMap((level) =>
+      Object.entries(level).map(([code, content]) => {
+        const key = `${programme}/${code}`;
+        return [key, withDepth(key, content)];
+      }),
+    ),
   ),
 );

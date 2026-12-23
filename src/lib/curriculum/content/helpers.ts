@@ -1,4 +1,4 @@
-import type { AssessmentItem, LessonContent } from "../types";
+import type { AssessmentItem, LessonContent, LessonDepth } from "../types";
 
 /** FNV-1a: a small, stable string hash, so an item's answer position never changes between syncs. */
 function stableHash(text: string): number {
@@ -35,3 +35,6 @@ export const q = (
 
 /** A taught lesson for one key learning area. */
 export const lesson = (content: LessonContent): LessonContent => content;
+
+/** The depth layer for one lesson: deeper teaching, a story, a tool, pitfalls and group questions. */
+export const depth = (layer: LessonDepth): LessonDepth => layer;
