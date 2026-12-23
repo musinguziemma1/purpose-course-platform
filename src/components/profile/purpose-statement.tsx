@@ -56,37 +56,19 @@ export function PurposeStatement({
 
   const isEmpty = !statement && !isEditing;
 
+  /* Soft-clay panel: render inside an `.nm-canvas` (app/learn/neu-kit.css). */
   return (
-    <div
-      className={cn(
-        "relative overflow-hidden rounded-2xl border-2 bg-gradient-to-br from-gold/5 via-white to-transparent p-8",
-        isEditing ? "border-gold" : "border-gold/20",
-        className
-      )}
-    >
-      {/* Decorative Elements */}
-      <div className="absolute right-0 top-0 h-32 w-32 opacity-10">
-        <div className="h-full w-full rounded-full bg-gradient-to-br from-gold to-gold-dark" style={{ transform: "translate(25%, -25%)" }} />
-      </div>
-      
+    <div className={cn("nm-raised relative p-6 sm:p-8", className)}>
       {/* Header */}
-      <div className="relative mb-6 flex items-start justify-between gap-4">
+      <div className="mb-6 flex items-start justify-between gap-4">
         <div>
-          <h3 className="font-serif text-2xl font-semibold text-navy">
-            My Purpose Statement
-          </h3>
-          <p className="mt-1 text-sm text-stone-600">
-            Your unique contribution to the world
-          </p>
+          <h3 className="font-serif text-2xl font-semibold text-navy">My Purpose Statement</h3>
+          <p className="nm-text-muted mt-1 text-sm">Your unique contribution to the world</p>
         </div>
-        
+
         {editable && !isEditing && (
-          <button
-            onClick={() => setIsEditing(true)}
-            className="rounded-lg p-2 text-gold-dark transition-colors hover:bg-gold/10"
-            aria-label="Edit purpose statement"
-          >
-            <Edit2 className="h-5 w-5" />
+          <button type="button" onClick={() => setIsEditing(true)} className="nm-btn nm-btn-icon" aria-label="Edit purpose statement">
+            <Edit2 aria-hidden className="h-5 w-5" />
           </button>
         )}
       </div>
@@ -107,26 +89,19 @@ export function PurposeStatement({
                 value={draftStatement}
                 onChange={(e) => setDraftStatement(e.target.value)}
                 placeholder="I exist to..."
+                aria-label="Purpose statement"
                 rows={6}
-                className="w-full rounded-xl border-2 border-gold/30 bg-white p-4 font-serif text-lg leading-relaxed text-navy outline-none transition-colors focus:border-gold"
+                className="nm-well w-full resize-y border-0 p-4 font-serif text-lg leading-relaxed text-navy"
               />
-              
-              <div className="flex items-center gap-3">
-                <button
-                  onClick={handleSave}
-                  disabled={saving || !draftStatement.trim()}
-                  className="inline-flex items-center gap-2 rounded-xl bg-navy px-6 py-3 font-semibold text-white transition-all hover:bg-navy/90 disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                  <Save className="h-4 w-4" />
+
+              <div className="flex flex-wrap items-center gap-3">
+                <button type="button" onClick={handleSave} disabled={saving || !draftStatement.trim()} className="nm-btn nm-btn-primary px-6">
+                  <Save aria-hidden className="h-4 w-4" />
                   {saving ? "Saving..." : "Save Statement"}
                 </button>
-                
-                <button
-                  onClick={handleCancel}
-                  disabled={saving}
-                  className="inline-flex items-center gap-2 rounded-xl border-2 border-stone-300 px-6 py-3 font-semibold text-stone-700 transition-all hover:border-stone-400 hover:bg-stone-50 disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                  <X className="h-4 w-4" />
+
+                <button type="button" onClick={handleCancel} disabled={saving} className="nm-btn px-6">
+                  <X aria-hidden className="h-4 w-4" />
                   Cancel
                 </button>
               </div>
@@ -134,43 +109,31 @@ export function PurposeStatement({
           ) : isEmpty ? (
             <motion.button
               key="empty"
+              type="button"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsEditing(true)}
-              className="group w-full rounded-xl border-2 border-dashed border-stone-300 p-12 text-center transition-all hover:border-gold hover:bg-gold/5"
+              className="nm-well w-full p-10 text-center sm:p-12"
             >
-              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-stone-100 transition-colors group-hover:bg-gold/20">
-                <Edit2 className="h-8 w-8 text-stone-400 transition-colors group-hover:text-gold" />
-              </div>
-              <p className="mt-4 font-serif text-xl font-semibold text-stone-600 group-hover:text-gold-dark">
-                Write Your Purpose Statement
-              </p>
-              <p className="mt-2 text-sm text-stone-500">
-                Define your unique contribution and calling
-              </p>
+              <span className="nm-knob mx-auto h-16 w-16">
+                <Edit2 aria-hidden className="nm-text-gold h-7 w-7" />
+              </span>
+              <span className="mt-4 block font-serif text-xl font-semibold text-navy">Write Your Purpose Statement</span>
+              <span className="nm-text-muted mt-2 block text-sm">Define your unique contribution and calling</span>
             </motion.button>
           ) : (
-            <motion.div
-              key="display"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="relative"
-            >
-              {/* Quote Marks */}
-              <div aria-hidden className="absolute -left-2 -top-2 font-serif text-6xl leading-none text-gold/20">
+            <motion.div key="display" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="nm-well relative px-8 py-7 sm:px-12 sm:py-9">
+              {/* Quote marks pressed into the well */}
+              <span aria-hidden className="nm-text-mark absolute left-4 top-1 font-serif text-6xl leading-none opacity-40 sm:left-5">
                 &ldquo;
-              </div>
-              <div aria-hidden className="absolute -bottom-6 -right-2 font-serif text-6xl leading-none text-gold/20">
+              </span>
+              <span aria-hidden className="nm-text-mark absolute -bottom-3.5 right-4 font-serif text-6xl leading-none opacity-40 sm:right-5">
                 &rdquo;
-              </div>
-              
-              {/* Statement */}
-              <blockquote className="relative px-8 py-4">
-                <p className="font-serif text-xl leading-relaxed text-navy sm:text-2xl">
-                  {statement}
-                </p>
+              </span>
+
+              <blockquote className="relative">
+                <p className="font-serif text-xl leading-relaxed text-navy sm:text-2xl">{statement}</p>
               </blockquote>
             </motion.div>
           )}
@@ -179,13 +142,9 @@ export function PurposeStatement({
 
       {/* Guidelines (shown when empty or editing) */}
       {(isEmpty || isEditing) && (
-        <motion.div
-          initial={{ opacity: 0, height: 0 }}
-          animate={{ opacity: 1, height: "auto" }}
-          className="mt-6 space-y-2 rounded-lg bg-blue-50 p-4 text-sm text-blue-900"
-        >
-          <p className="font-semibold">Tips for writing your purpose statement:</p>
-          <ul className="ml-5 list-disc space-y-1 text-blue-800">
+        <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} className="nm-well-sm mt-6 space-y-2 p-4 text-sm">
+          <p className="font-semibold text-navy">Tips for writing your purpose statement:</p>
+          <ul className="ml-5 list-disc space-y-1">
             <li>Start with &ldquo;I exist to...&rdquo; or &ldquo;My purpose is to...&rdquo;</li>
             <li>Focus on impact and contribution, not just skills</li>
             <li>Be specific about who you serve and how</li>

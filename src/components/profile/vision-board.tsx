@@ -5,6 +5,7 @@ import { Plus, X, Edit2, Trash2, Image as ImageIcon } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogBody, DialogFooter } from "@/components/ui/dialog";
+import { SOFT_TONES } from "@/components/learn/soft";
 
 interface VisionItem {
   id: string;
@@ -25,12 +26,13 @@ interface VisionBoardProps {
   className?: string;
 }
 
-const categoryColors = {
-  career: { bg: "bg-blue-500/10", border: "border-blue-500/30", text: "text-blue-700" },
-  personal: { bg: "bg-purple-500/10", border: "border-purple-500/30", text: "text-purple-700" },
-  impact: { bg: "bg-green-500/10", border: "border-green-500/30", text: "text-green-700" },
-  lifestyle: { bg: "bg-amber-500/10", border: "border-amber-500/30", text: "text-amber-700" },
-  relationships: { bg: "bg-pink-500/10", border: "border-pink-500/30", text: "text-pink-700" },
+/* Soft-clay board: render inside an `.nm-canvas` (app/learn/neu-kit.css). Tones are text-safe on clay. */
+const categoryTones = {
+  career: SOFT_TONES.blue,
+  personal: SOFT_TONES.purple,
+  impact: SOFT_TONES.green,
+  lifestyle: SOFT_TONES.amber,
+  relationships: SOFT_TONES.rose,
 };
 
 export function VisionBoard({
@@ -47,22 +49,15 @@ export function VisionBoard({
   return (
     <div className={cn("space-y-6", className)}>
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h3 className="font-serif text-2xl font-semibold text-navy">
-            Vision Board
-          </h3>
-          <p className="mt-1 text-sm text-stone-600">
-            Visualize your goals and aspirations
-          </p>
+          <h3 className="font-serif text-2xl font-semibold text-navy">Vision Board</h3>
+          <p className="nm-text-muted mt-1 text-sm">Visualize your goals and aspirations</p>
         </div>
-        
+
         {editable && (
-          <button
-            onClick={() => setShowAddDialog(true)}
-            className="inline-flex items-center gap-2 rounded-xl bg-navy px-4 py-2.5 text-sm font-semibold text-white transition-all hover:bg-navy/90"
-          >
-            <Plus className="h-4 w-4" />
+          <button type="button" onClick={() => setShowAddDialog(true)} className="nm-btn nm-btn-primary">
+            <Plus aria-hidden className="h-4 w-4" />
             Add Vision
           </button>
         )}
@@ -70,7 +65,7 @@ export function VisionBoard({
 
       {/* Vision Items Grid */}
       {items.length > 0 ? (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {items.map((item, index) => (
               <VisionCard
@@ -123,45 +118,40 @@ function VisionCard({
   onEdit: () => void;
   onDelete: () => void;
 }) {
-  const colors = categoryColors[item.category];
+  const tone = categoryTones[item.category];
 
   return (
     <motion.div
       layout
-      initial={{ opacity: 0, scale: 0.9 }}
+      initial={{ opacity: 0, scale: 0.96 }}
       animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.9 }}
-      transition={{ delay: index * 0.05 }}
-      className={cn(
-        "group relative overflow-hidden rounded-xl border-2 bg-white transition-all hover:shadow-lg",
-        colors.border
-      )}
+      exit={{ opacity: 0, scale: 0.96 }}
+      transition={{ delay: index * 0.05, duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
+      className="nm-card group relative p-3"
     >
-      {/* Image or Placeholder */}
+      {/* Image, or a well holding the category mark */}
       {item.imageUrl ? (
-        <div className="relative aspect-video overflow-hidden bg-stone-100">
+        <div className="nm-well relative aspect-video overflow-hidden p-1.5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={item.imageUrl}
-            alt={item.title}
-            className="h-full w-full object-cover transition-transform group-hover:scale-105"
-          />
+          <img src={item.imageUrl} alt={item.title} className="h-full w-full rounded-[13px] object-cover" />
         </div>
       ) : (
-        <div className={cn("relative flex aspect-video items-center justify-center", colors.bg)}>
-          <ImageIcon className={cn("h-12 w-12", colors.text)} />
+        <div className="nm-well relative flex aspect-video items-center justify-center">
+          <span className="nm-knob h-16 w-16">
+            <ImageIcon aria-hidden className="h-7 w-7" style={{ color: tone }} />
+          </span>
         </div>
       )}
 
       {/* Priority Badge (only when the item has a priority) */}
       {item.priority ? (
-        <div className="absolute left-3 top-3">
+        <div className="absolute left-6 top-6">
           <span
             className={cn(
-              "inline-block rounded-full px-2.5 py-1 text-xs font-bold uppercase",
-              item.priority === "high" && "bg-red-500 text-white",
-              item.priority === "medium" && "bg-amber-500 text-white",
-              item.priority === "low" && "bg-green-500 text-white"
+              "inline-block rounded-full px-2.5 py-1 text-xs font-bold uppercase text-white",
+              item.priority === "high" && "bg-red-700",
+              item.priority === "medium" && "bg-amber-800",
+              item.priority === "low" && "bg-green-800"
             )}
           >
             {item.priority}
@@ -169,51 +159,35 @@ function VisionCard({
         </div>
       ) : null}
 
-      {/* Edit/Delete Actions */}
+      {/* Edit/Delete Actions: shown on hover, and whenever one of them has keyboard focus */}
       {editable && (
-        <div className="absolute right-3 top-3 flex gap-2 opacity-0 transition-opacity group-hover:opacity-100">
-          <button
-            onClick={onEdit}
-            className="rounded-full bg-white p-2 shadow-lg transition-transform hover:scale-110"
-            aria-label="Edit vision"
-          >
-            <Edit2 className="h-4 w-4 text-navy" />
+        <div className="absolute right-6 top-6 flex gap-2 opacity-0 transition-opacity focus-within:opacity-100 group-hover:opacity-100">
+          <button type="button" onClick={onEdit} className="nm-btn nm-btn-icon" aria-label="Edit vision">
+            <Edit2 aria-hidden className="h-4 w-4" />
           </button>
-          <button
-            onClick={onDelete}
-            className="rounded-full bg-white p-2 shadow-lg transition-transform hover:scale-110"
-            aria-label="Delete vision"
-          >
-            <Trash2 className="h-4 w-4 text-red-600" />
+          <button type="button" onClick={onDelete} className="nm-btn nm-btn-icon" aria-label="Delete vision">
+            <Trash2 aria-hidden className="h-4 w-4" style={{ color: SOFT_TONES.rose }} />
           </button>
         </div>
       )}
 
       {/* Content */}
-      <div className="p-4">
+      <div className="px-2 pb-2 pt-4">
         <div className="mb-2 flex items-center gap-2">
-          <span className={cn("text-xs font-semibold uppercase", colors.text)}>
+          <span className="text-xs font-semibold uppercase tracking-[0.08em]" style={{ color: tone }}>
             {item.category}
           </span>
           {item.targetDate && (
             <>
-              <span className="text-stone-300">·</span>
-              <span className="text-xs text-stone-500">
-                {new Date(item.targetDate).getFullYear()}
-              </span>
+              <span aria-hidden className="nm-text-muted">·</span>
+              <span className="nm-text-muted text-xs">{new Date(item.targetDate).getFullYear()}</span>
             </>
           )}
         </div>
-        
-        <h4 className="font-serif text-lg font-semibold text-navy">
-          {item.title}
-        </h4>
-        
-        {item.description && (
-          <p className="mt-2 line-clamp-2 text-sm text-stone-600">
-            {item.description}
-          </p>
-        )}
+
+        <h4 className="font-serif text-lg font-semibold text-navy">{item.title}</h4>
+
+        {item.description && <p className="mt-2 line-clamp-2 text-sm leading-relaxed">{item.description}</p>}
       </div>
     </motion.div>
   );
@@ -221,26 +195,15 @@ function VisionCard({
 
 function EmptyState({ onAdd, editable }: { onAdd: () => void; editable: boolean }) {
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      className="rounded-2xl border-2 border-dashed border-stone-300 p-12 text-center"
-    >
-      <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-stone-100">
-        <ImageIcon className="h-10 w-10 text-stone-400" />
-      </div>
-      <h4 className="mt-4 font-serif text-xl font-semibold text-stone-600">
-        Your Vision Board is Empty
-      </h4>
-      <p className="mt-2 text-sm text-stone-500">
-        Start adding your goals, dreams, and aspirations to visualize your future.
-      </p>
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="nm-well p-10 text-center sm:p-12">
+      <span className="nm-knob mx-auto h-20 w-20">
+        <ImageIcon aria-hidden className="nm-text-muted h-9 w-9" />
+      </span>
+      <h4 className="mt-5 font-serif text-xl font-semibold text-navy">Your Vision Board is Empty</h4>
+      <p className="nm-text-muted mt-2 text-sm">Start adding your goals, dreams, and aspirations to visualize your future.</p>
       {editable && (
-        <button
-          onClick={onAdd}
-          className="mt-6 inline-flex items-center gap-2 rounded-xl bg-navy px-6 py-3 font-semibold text-white transition-all hover:bg-navy/90"
-        >
-          <Plus className="h-5 w-5" />
+        <button type="button" onClick={onAdd} className="nm-btn nm-btn-primary mt-6 px-6">
+          <Plus aria-hidden className="h-5 w-5" />
           Add Your First Vision
         </button>
       )}
