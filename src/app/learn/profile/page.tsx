@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Award, Briefcase, CheckCircle2, Compass, Heart, History, Lightbulb, Lock, PenLine, Shield, Target, TrendingUp, User, Users, type LucideIcon } from "lucide-react";
+import { Award, Briefcase, Compass, Heart, History, Lightbulb, Lock, PenLine, Shield, Sparkles, Target, TrendingUp, User, Users, type LucideIcon } from "lucide-react";
 import { VisionBoard } from "@/components/profile/vision-board";
 import { PurposeStatement } from "@/components/profile/purpose-statement";
 import { PurposeProfileForm } from "@/components/learn/purpose-profile-form";
@@ -8,7 +8,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Avatar } from "@/components/ui/avatar";
 import { ToastProvider } from "@/components/ui/toast";
 import { FeaturePending } from "@/components/ui/feature-pending";
-import { SOFT_MARK, SOFT_TONES, SoftGroove, SoftStat } from "@/components/learn/soft";
+import { Chip, DeskHeading, EmptyDesk, Groove, LeatherChip, Panel, StatPlaque, Stamp, btn, statusTone } from "@/components/learn/kit";
 import { getSessionUser } from "@/lib/auth";
 import { getOwnPurposeProfile, getPurposeJourney, getPurposeProfileHistory, type PurposeProfileRecord } from "@/db/purpose-journey";
 import { getOwnLearnerRecords, type LearnerRecords } from "@/db/learner-records";
@@ -51,57 +51,53 @@ export default async function ProfilePage() {
   const statements = history.filter((entry) => entry.purposeStatement);
   const certificateCount = records.certificates.length;
 
-  // Soft-clay (neumorphic) page: styles in app/learn/neu-kit.css.
+  // Scholarly skeuomorphism: the learner kit in app/learn/learn-kit.css.
   return (
     <ToastProvider>
-      <div className="nm-canvas mx-auto max-w-7xl space-y-10 pb-12">
-        {/* Profile Header */}
-        <section aria-labelledby="profile-title" className="nm-raised p-6 sm:p-8 lg:p-10">
+      <div className="lk-focus space-y-7">
+        {/* The leather cover, with the learner's portrait in a brass bezel. */}
+        <header className="lk-leather px-6 py-8 sm:px-9 sm:py-10">
           <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
-            {/* The portrait sits in a dimple pressed into a raised knob. Navy, not the default gold, keeps white initials legible. */}
-            <div className="nm-knob p-2">
-              <div className="nm-dimple p-1.5">
-                <Avatar src={user.avatarUrl} fallback={user.fullName || user.email} size="xl" className="bg-none bg-navy" />
-              </div>
-            </div>
+            {/* Navy, not the default gold, keeps white initials legible. */}
+            <span className="lk-portrait">
+              <Avatar src={user.avatarUrl} fallback={user.fullName || user.email} size="xl" className="h-20 w-20 bg-none bg-navy text-2xl" />
+            </span>
 
             <div className="min-w-0 flex-1">
-              <h1 id="profile-title" className="font-serif text-3xl font-semibold text-navy sm:text-4xl">{user.fullName || "Your Profile"}</h1>
-              <p className="nm-text-muted mt-1.5 break-words">{user.email}</p>
+              <p className="lk-eyebrow">Purpose profile</p>
+              <h1 className="lk-foil mt-3 font-serif text-[2.1rem] leading-[1.06] tracking-tight sm:text-[2.65rem]">{user.fullName || "Your profile"}</h1>
+              <p className="mt-2 break-words text-[15px] text-paper/80">{user.email}</p>
 
-              <ul aria-label="Profile summary" className="mt-5 flex flex-wrap gap-3">
-                <li className="nm-chip">
-                  <User aria-hidden className="h-4 w-4" style={{ color: SOFT_TONES.navy }} />
-                  {user.roleName || "Learner"}
+              <ul aria-label="Profile summary" className="mt-4 flex flex-wrap gap-2">
+                <li>
+                  <LeatherChip icon={User}>{user.roleName || "Learner"}</LeatherChip>
                 </li>
-                <li className="nm-chip">
-                  <Award aria-hidden className="h-4 w-4" style={{ color: SOFT_TONES.green }} />
-                  {certificateCount} {certificateCount === 1 ? "Certificate" : "Certificates"}
+                <li>
+                  <LeatherChip icon={Award}>
+                    {certificateCount} {certificateCount === 1 ? "certificate" : "certificates"}
+                  </LeatherChip>
                 </li>
                 {journey ? (
-                  <li className="nm-chip">
-                    <TrendingUp aria-hidden className="h-4 w-4" style={{ color: SOFT_TONES.bronze }} />
-                    {journey.overall}% Complete
+                  <li>
+                    <LeatherChip icon={TrendingUp}>{journey.overall}% complete</LeatherChip>
                   </li>
                 ) : null}
-                <li className="nm-chip">
-                  {profile.sharedWithMentor ? (
-                    <Users aria-hidden className="h-4 w-4" style={{ color: SOFT_TONES.teal }} />
-                  ) : (
-                    <Lock aria-hidden className="nm-text-muted h-4 w-4" />
-                  )}
-                  Version {profile.version} · {profile.sharedWithMentor ? "Shared with your mentor" : "Private to you"}
+                <li>
+                  <LeatherChip icon={profile.sharedWithMentor ? Users : Lock}>
+                    Version {profile.version} · {profile.sharedWithMentor ? "Shared with your mentor" : "Private to you"}
+                  </LeatherChip>
                 </li>
               </ul>
             </div>
           </div>
-        </section>
+        </header>
 
-        {/* Profile Content */}
         <section aria-labelledby="profile-sections">
-          <Tabs defaultValue="overview" variant="soft" className="w-full">
-            <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-              <h2 id="profile-sections" className="font-serif text-3xl font-semibold text-navy">Your Purpose Profile</h2>
+          <Tabs defaultValue="overview" variant="binder" className="w-full">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+              <div className="min-w-[14rem] flex-1">
+                <DeskHeading id="profile-sections">Your purpose profile</DeskHeading>
+              </div>
               <TabsList>
                 <TabsTrigger value="overview">Overview</TabsTrigger>
                 <TabsTrigger value="values">Values</TabsTrigger>
@@ -111,97 +107,85 @@ export default async function ProfilePage() {
               </TabsList>
             </div>
 
-            <TabsContent value="overview" className="space-y-10">
+            <TabsContent value="overview" className="mt-6 space-y-6">
               {profile.purposeStatement ? (
                 <PurposeStatement initialStatement={profile.purposeStatement} editable={false} />
               ) : (
-                <EmptyCard
+                <EmptyDesk
+                  icon={PenLine}
                   title="Write your purpose statement"
-                  body="Define your unique contribution and calling. Open Edit profile to draft it; every saved version is kept."
+                  description="Define your unique contribution and calling. Open Edit profile to draft it; every saved version is kept."
                 />
               )}
 
-              <div className="grid gap-8 lg:grid-cols-2">
-                <ListCard title="Core Values" items={profile.coreValues} withIcons emptyText="Name at least three core values in Edit profile." />
-                <ListCard title="Key Strengths" items={profile.strengths} emptyText="Name at least three strengths in Edit profile." />
+              <div className="grid gap-6 lg:grid-cols-2">
+                <Panel title="Core values" icon={Heart} headingLevel={3}>
+                  <TagList items={profile.coreValues} withIcons emptyText="Name at least three core values in Edit profile." />
+                </Panel>
+                <Panel title="Key strengths" icon={Sparkles} headingLevel={3}>
+                  <TagList items={profile.strengths} emptyText="Name at least three strengths in Edit profile." />
+                </Panel>
               </div>
 
               <ProfileStats profile={profile} records={records} />
             </TabsContent>
 
-            <TabsContent value="values" className="space-y-6">
-              <div className="nm-raised p-6 sm:p-8">
-                <div className="mb-8">
-                  <h3 className="font-serif text-2xl font-semibold text-navy">Values in Detail</h3>
-                  <p className="nm-text-muted mt-2">Who you are, in your own words: the identity, values and gifts you have named.</p>
-                </div>
+            <TabsContent value="values" className="mt-6">
+              <Panel title="Values in detail" kicker="In your own words" icon={Heart} headingLevel={3} stacked>
+                <p className="text-[14px] text-stone-600">The identity, values and gifts you have named.</p>
                 {profile.identityStatement ? (
-                  <blockquote className="nm-well relative mb-10 py-5 pl-8 pr-6 font-serif text-lg italic leading-relaxed text-navy">
-                    <span aria-hidden className="absolute inset-y-5 left-4 w-1 rounded-full" style={{ backgroundColor: SOFT_MARK }} />
+                  <blockquote className="lk-well mt-5 border-l-4 border-l-gold px-5 py-4 font-serif text-[1.1rem] italic leading-relaxed text-navy">
                     {profile.identityStatement}
                   </blockquote>
                 ) : null}
-                <div className="grid gap-6 md:grid-cols-2">
-                  <ListCard title="Core Values" items={profile.coreValues} withIcons emptyText="No core values yet." bare />
-                  <ListCard title="Strengths" items={profile.strengths} emptyText="No strengths yet." bare />
-                  <ListCard title="Interests" items={profile.interests} emptyText="No interests yet." bare />
-                  <ListCard title="Skills" items={profile.skills} emptyText="No skills yet." bare />
-                  <ListCard title="Areas to develop" items={profile.developmentAreas} emptyText="No development areas yet." bare />
+                <div className="mt-6 grid gap-x-8 gap-y-6 md:grid-cols-2">
+                  <TagGroup title="Core values" items={profile.coreValues} withIcons emptyText="No core values yet." />
+                  <TagGroup title="Strengths" items={profile.strengths} emptyText="No strengths yet." />
+                  <TagGroup title="Interests" items={profile.interests} emptyText="No interests yet." />
+                  <TagGroup title="Skills" items={profile.skills} emptyText="No skills yet." />
+                  <TagGroup title="Areas to develop" items={profile.developmentAreas} emptyText="No development areas yet." />
                 </div>
-              </div>
+              </Panel>
             </TabsContent>
 
-            <TabsContent value="vision" className="space-y-6">
-              <div className="nm-raised p-6 sm:p-8">
+            <TabsContent value="vision" className="mt-6">
+              <Panel>
                 <VisionBoard items={visionItems(profile, records)} editable={false} />
-                <p className="nm-text-muted mt-8 text-sm">
-                  Your vision comes from your Purpose Profile and active goals. Update it in{" "}
-                  <span className="font-semibold text-navy">Edit profile</span> or on{" "}
+                <p className="mt-6 text-[14px] text-stone-600">
+                  Your vision comes from your Purpose Profile and active goals. Update it in <span className="font-semibold text-navy">Edit profile</span> or on{" "}
                   <Link href="/learn/goals" className="font-semibold text-navy underline decoration-gold decoration-2 underline-offset-2">
                     your goals
                   </Link>
                   .
                 </p>
-              </div>
+              </Panel>
             </TabsContent>
 
-            <TabsContent value="goals" className="space-y-6">
+            <TabsContent value="goals" className="mt-6">
               <GoalsSection records={records} />
             </TabsContent>
 
-            <TabsContent value="edit" className="space-y-8">
-              <div className="grid gap-8 xl:grid-cols-[1fr_19rem] xl:items-start">
+            <TabsContent value="edit" className="mt-6 space-y-6">
+              <div className="grid gap-6 xl:grid-cols-[1fr_19rem] xl:items-start">
                 <PurposeProfileForm profileId={user.profileId} initial={initial} version={profile.version} sharedWithMentor={profile.sharedWithMentor} />
-                <section aria-labelledby="purpose-history" className="nm-card p-5 sm:p-6 xl:sticky xl:top-24">
-                  <div className="flex items-center gap-3">
-                    <span className="nm-knob h-10 w-10">
-                      <History aria-hidden className="nm-text-gold h-4 w-4" />
-                    </span>
-                    <h2 id="purpose-history" className="font-serif text-[1.2rem] leading-snug text-navy">How your purpose has evolved</h2>
-                  </div>
-                  <div className="mt-5">
-                    {statements.length ? (
-                      <ol className="relative space-y-5 pl-8">
-                        <span aria-hidden className="nm-rail absolute bottom-2 left-[9px] top-2 w-1.5" />
-                        {statements.slice(0, 6).map((entry) => (
-                          <li key={entry.version} className="relative">
-                            <span aria-hidden className="nm-pebble absolute -left-8 top-0">
-                              <span className="nm-dot" style={{ color: SOFT_MARK }} />
-                            </span>
-                            <p className="nm-text-muted text-[12px] font-semibold uppercase tracking-[0.1em]">
-                              Version {entry.version} · {formatDate(entry.createdAt)}
-                            </p>
-                            <p className="mt-1 font-serif text-[15px] italic leading-relaxed text-navy">“{entry.purposeStatement}”</p>
-                          </li>
-                        ))}
-                      </ol>
-                    ) : (
-                      <p className="nm-well-sm p-4 text-[14px]">Once you save a purpose statement, each version appears here so you can see how your clarity grows.</p>
-                    )}
-                  </div>
-                </section>
+                <Panel title="How your purpose has evolved" icon={History} headingLevel={3} className="xl:sticky xl:top-24" bodyClassName="px-5 pb-4 pt-2 sm:px-6">
+                  {statements.length ? (
+                    <ol className="lk-ledger">
+                      {statements.slice(0, 6).map((entry) => (
+                        <li key={entry.version} className="py-3.5">
+                          <p className="lk-kicker">
+                            Version {entry.version} · {formatDate(entry.createdAt)}
+                          </p>
+                          <p className="mt-1 font-serif text-[15px] italic leading-relaxed text-navy">“{entry.purposeStatement}”</p>
+                        </li>
+                      ))}
+                    </ol>
+                  ) : (
+                    <p className="lk-well mt-2 p-4 text-[14px] text-stone-600">Once you save a purpose statement, each version appears here so you can see how your clarity grows.</p>
+                  )}
+                </Panel>
               </div>
-              <Link href="/learn/journey" className="nm-btn">
+              <Link href="/learn/journey" className={btn.paper}>
                 <Compass className="h-4 w-4" aria-hidden /> View my journey
               </Link>
             </TabsContent>
@@ -212,41 +196,36 @@ export default async function ProfilePage() {
   );
 }
 
-function EmptyCard({ title, body }: { title: string; body: string }) {
+/** A named list from the Purpose Profile as embossed paper labels. Values get the matching icon; no invented scores. */
+function TagList({ items, emptyText, withIcons = false }: { items: string[]; emptyText: string; withIcons?: boolean }) {
+  const named = items.map((item) => item.trim()).filter(Boolean);
+  if (!named.length) return <p className="text-[14px] text-stone-600">{emptyText}</p>;
   return (
-    <div className="nm-well p-10 text-center">
-      <span className="nm-knob mx-auto h-14 w-14">
-        <PenLine className="nm-text-gold h-6 w-6" aria-hidden />
-      </span>
-      <p className="mt-5 font-serif text-xl font-semibold text-navy">{title}</p>
-      <p className="nm-text-muted mx-auto mt-2 max-w-md text-sm">{body}</p>
-    </div>
+    <ul className="flex flex-wrap gap-2.5">
+      {named.map((item, index) => {
+        const Icon = withIcons ? valueIcon(item) : null;
+        // The principle colour marks the label; the text stays navy so it always reads.
+        const color = VALUE_COLORS[index % VALUE_COLORS.length];
+        return (
+          <li key={`${item}-${index}`} className="lk-chip min-h-9 whitespace-normal px-3.5 py-1.5 text-[14px] text-navy">
+            {Icon ? (
+              <Icon aria-hidden className="h-4 w-4 shrink-0" style={{ color }} />
+            ) : (
+              <span aria-hidden className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: color }} />
+            )}
+            {item}
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
-/** A named list from the Purpose Profile. Values get the matching icon; no invented scores. */
-function ListCard({ title, items, emptyText, withIcons = false, bare = false }: { title: string; items: string[]; emptyText: string; withIcons?: boolean; bare?: boolean }) {
-  const named = items.map((item) => item.trim()).filter(Boolean);
+function TagGroup({ title, ...list }: { title: string; items: string[]; emptyText: string; withIcons?: boolean }) {
   return (
-    <div className={bare ? "" : "nm-card p-6 sm:p-7"}>
-      <h3 className={bare ? "mb-4 font-serif text-xl font-semibold text-navy" : "mb-6 font-serif text-2xl font-semibold text-navy"}>{title}</h3>
-      {named.length ? (
-        <ul className="flex flex-wrap gap-3">
-          {named.map((item, index) => {
-            const Icon = withIcons ? valueIcon(item) : null;
-            // Principle colour marks the pill; the text stays ink so it reads on clay.
-            const color = VALUE_COLORS[index % VALUE_COLORS.length];
-            return (
-              <li key={`${item}-${index}`} className="nm-pill">
-                {Icon ? <Icon className="h-4 w-4" aria-hidden style={{ color }} /> : <span aria-hidden className="nm-dot h-2 w-2" style={{ color }} />}
-                {item}
-              </li>
-            );
-          })}
-        </ul>
-      ) : (
-        <p className="nm-text-muted text-sm">{emptyText}</p>
-      )}
+    <div>
+      <h4 className="mb-3 font-serif text-[1.1rem] text-navy">{title}</h4>
+      <TagList {...list} />
     </div>
   );
 }
@@ -254,11 +233,11 @@ function ListCard({ title, items, emptyText, withIcons = false, bare = false }: 
 function ProfileStats({ profile, records }: { profile: PurposeProfileRecord; records: LearnerRecords }) {
   const activeGoals = records.goals.filter((goal) => goal.status === "active" && !goalIsDone(goal)).length;
   return (
-    <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-      <SoftStat icon={Target} label="Active Goals" value={activeGoals} tone={SOFT_TONES.navy} />
-      <SoftStat icon={Heart} label="Reflections" value={records.reflectionCount} tone={SOFT_TONES.rose} />
-      <SoftStat icon={Briefcase} label="Skills Named" value={profile.skills.filter((skill) => skill.trim()).length} tone={SOFT_TONES.purple} />
-      <SoftStat icon={Award} label="Certificates" value={records.certificates.length} tone={SOFT_TONES.green} />
+    <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <StatPlaque icon={Target} label="Active goals" value={activeGoals} href="/learn/goals" />
+      <StatPlaque icon={PenLine} label="Reflections" value={records.reflectionCount} href="/learn/reflections" />
+      <StatPlaque icon={Briefcase} label="Skills named" value={profile.skills.filter((skill) => skill.trim()).length} />
+      <StatPlaque icon={Award} label="Certificates" value={records.certificates.length} href="/learn/certificates" />
     </div>
   );
 }
@@ -277,40 +256,53 @@ function visionItems(profile: PurposeProfileRecord, records: LearnerRecords) {
 
 function GoalsSection({ records }: { records: LearnerRecords }) {
   return (
-    <div className="nm-raised p-6 sm:p-8">
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <h3 className="font-serif text-2xl font-semibold text-navy">Personal Goals</h3>
-        <Link href="/learn/goals" className="nm-btn">
+    <Panel
+      title="Personal goals"
+      icon={Target}
+      headingLevel={3}
+      stacked
+      action={
+        <Link href="/learn/goals" className={`${btn.paper} ${btn.sm}`}>
           <Target className="h-4 w-4" aria-hidden /> Manage goals
         </Link>
-      </div>
+      }
+    >
       {records.goals.length ? (
-        <ul className="space-y-5">
-          {records.goals.map((goal) => {
+        <ul className="space-y-4">
+          {records.goals.map((goal, index) => {
             const done = goalIsDone(goal);
             return (
-              <li key={goal.id} className="nm-well p-5">
+              <li key={goal.id} className="lk-well p-4 sm:p-5">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="font-semibold text-navy">{goal.title}</p>
-                    {goal.description ? <p className="mt-1 text-sm">{goal.description}</p> : null}
+                    <p className="text-[15px] font-semibold text-navy">{goal.title}</p>
+                    {goal.description ? <p className="mt-1 text-[14px] leading-relaxed text-stone-600">{goal.description}</p> : null}
                   </div>
-                  <span className="nm-pill nm-chip-sm capitalize" style={done ? { color: SOFT_TONES.green } : undefined}>
-                    {done ? <CheckCircle2 aria-hidden className="h-3.5 w-3.5" /> : null}
-                    {done ? "achieved" : goal.status}
-                  </span>
+                  {done ? (
+                    <Stamp>Achieved</Stamp>
+                  ) : (
+                    <Chip tone={goal.status === "active" ? "gold" : statusTone(goal.status)} className="capitalize">
+                      {goal.status}
+                    </Chip>
+                  )}
                 </div>
-                <div className="mt-4 flex items-center gap-3">
-                  <SoftGroove value={goal.progress} label={`${goal.title} progress`} color={done ? SOFT_TONES.green : SOFT_MARK} className="flex-1" />
-                  <span className="w-12 text-right text-sm font-semibold tabular-nums text-navy">{goal.progress}%</span>
+                <div className="mt-3 flex items-center gap-3">
+                  <Groove
+                    value={goal.progress}
+                    label={`${goal.title} progress`}
+                    color={done ? PRINCIPLE_INFO.source.color : undefined}
+                    index={Math.min(index, 6)}
+                    className="flex-1"
+                  />
+                  <span className="w-10 text-right text-[13px] font-semibold tabular-nums text-navy">{goal.progress}%</span>
                 </div>
-                {goal.dueAt ? <p className="nm-text-muted mt-2 text-xs">Review by {formatDate(goal.dueAt)}</p> : null}
+                {goal.dueAt ? <p className="mt-2 text-[12px] uppercase tracking-[0.08em] text-stone-600">Review by {formatDate(goal.dueAt)}</p> : null}
               </li>
             );
           })}
         </ul>
       ) : (
-        <p className="nm-well p-6">
+        <p className="lk-well p-5 text-[14px] text-stone-700">
           No goals yet. Set your first goal with your mentor on{" "}
           <Link href="/learn/goals" className="font-semibold text-navy underline decoration-gold decoration-2 underline-offset-2">
             the goals page
@@ -318,6 +310,6 @@ function GoalsSection({ records }: { records: LearnerRecords }) {
           .
         </p>
       )}
-    </div>
+    </Panel>
   );
 }

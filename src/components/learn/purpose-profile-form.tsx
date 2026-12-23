@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore, useTransition, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, useTransition, type CSSProperties, type FormEvent } from "react";
 import { CheckCircle2, Loader2, RotateCcw, Save } from "lucide-react";
 import { savePurposeProfileAction } from "@/app/actions/purpose";
 import { Field, Textarea } from "@/components/ui/field";
@@ -158,31 +158,32 @@ export function PurposeProfileForm({ profileId, initial, version: initialVersion
       <input type="hidden" name="version" value={version} />
 
       {draft ? (
-        <div role="status" className="nm-well-sm flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-[14px] text-navy">
+        <div role="status" className="lk-well flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-[14px] text-navy">
           <span>You have unsaved changes from {new Date(draft.savedAt).toLocaleString()} on this device.</span>
           <span className="flex gap-2">
-            <button type="button" onClick={() => { setValues({ ...initial, ...draft.values }); setDraftHandled(true); }} className="nm-btn nm-btn-primary nm-btn-sm">
+            <button type="button" onClick={() => { setValues({ ...initial, ...draft.values }); setDraftHandled(true); }} className="lk-btn lk-btn-navy lk-btn-sm">
               <RotateCcw aria-hidden className="h-4 w-4" /> Restore
             </button>
-            <button type="button" onClick={() => { try { window.localStorage.removeItem(draftKey); } catch { /* storage unavailable */ } setDraftHandled(true); }} className="nm-btn nm-btn-sm">
+            <button type="button" onClick={() => { try { window.localStorage.removeItem(draftKey); } catch { /* storage unavailable */ } setDraftHandled(true); }} className="lk-btn lk-btn-paper lk-btn-sm">
               Discard
             </button>
           </span>
         </div>
       ) : null}
 
-      {SECTIONS.map((section) => {
+      {SECTIONS.map((section, index) => {
         const info = PRINCIPLE_INFO[section.key];
         return (
-          <fieldset key={section.key} id={`principle-${section.key}`} className="nm-card scroll-mt-24 p-5 sm:p-7">
+          <fieldset key={section.key} id={`principle-${section.key}`} className="lk-paper relative scroll-mt-24 p-5 sm:p-7">
             <legend className="sr-only">{info.name}</legend>
-            <div className="flex items-start gap-3">
-              <span aria-hidden className="nm-pebble mt-1">
-                <span className="nm-dot" style={{ color: info.color }} />
-              </span>
+            {/* A bookmark in the principle's colour; the coin carries its place in the journey. */}
+            <span aria-hidden className="lk-ribbon" style={{ "--lk-ribbon": info.color } as CSSProperties} />
+            <div className="flex items-start gap-3.5 pr-6">
+              <span aria-hidden className="lk-coin mt-0.5">{index + 1}</span>
               <div>
-                <h2 className="font-serif text-2xl text-navy">{info.name} <span className="nm-text-muted font-sans text-[15px]">· {info.question}</span></h2>
-                <p className="nm-text-muted mt-1 text-[14px]">{section.intro}</p>
+                <h3 className="font-serif text-2xl leading-tight text-navy">{info.name}</h3>
+                <p className="lk-question mt-1 text-[15px]">{info.question}</p>
+                <p className="mt-1.5 text-[14px] text-stone-600">{section.intro}</p>
               </div>
             </div>
             <div className="mt-5 grid gap-5 lg:grid-cols-2">
@@ -203,18 +204,18 @@ export function PurposeProfileForm({ profileId, initial, version: initialVersion
         );
       })}
 
-      <section className="nm-card p-5 sm:p-7">
+      <section className="lk-paper p-5 sm:p-7">
         <label className="flex cursor-pointer items-start gap-4">
-          <input type="checkbox" name="sharedWithMentor" checked={shared} onChange={(event) => setShared(event.target.checked)} className="nm-switch mt-0.5" />
+          <input type="checkbox" name="sharedWithMentor" checked={shared} onChange={(event) => setShared(event.target.checked)} className="lk-switch mt-0.5" />
           <span>
             <span className="block text-[15px] font-semibold text-navy">Share my Purpose Profile with my mentor and faculty</span>
-            <span className="nm-text-muted mt-0.5 block text-[13px]">Your mentor sees your progress either way. Your written profile stays private unless you share it, and you can stop sharing at any time.</span>
+            <span className="mt-0.5 block text-[13px] text-stone-600">Your mentor sees your progress either way. Your written profile stays private unless you share it, and you can stop sharing at any time.</span>
           </span>
         </label>
       </section>
 
-      <div className="nm-dock sticky bottom-3 z-10 flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-5">
-        <p ref={statusRef} tabIndex={-1} role="status" aria-live="polite" className={cn("text-[14px] outline-none", state.error ? "font-medium text-rose-800" : "nm-text-muted")}>
+      <div className="lk-paper sticky bottom-3 z-10 flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-5">
+        <p ref={statusRef} tabIndex={-1} role="status" aria-live="polite" className={cn("text-[14px] outline-none", state.error ? "font-medium text-rose-800" : "text-stone-600")}>
           {state.error ? state.error : state.ok ? (
             <span className="inline-flex items-center gap-1.5 font-medium text-source"><CheckCircle2 aria-hidden className="h-4 w-4" /> {state.message} Version {version}.</span>
           ) : dirty ? "You have unsaved changes." : version ? `Saved · version ${version}` : "Not saved yet."}
@@ -222,7 +223,7 @@ export function PurposeProfileForm({ profileId, initial, version: initialVersion
         <button
           type="submit"
           disabled={pending}
-          className="nm-btn nm-btn-primary px-6"
+          className="lk-btn lk-btn-navy px-6"
         >
           {pending ? <Loader2 aria-hidden className="h-4 w-4 animate-spin" /> : <Save aria-hidden className="h-4 w-4" />}
           {pending ? "Saving…" : "Save Purpose Profile"}

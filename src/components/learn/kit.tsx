@@ -97,6 +97,7 @@ export function Panel({
   bodyClassName,
   stacked = false,
   id,
+  headingLevel = 2,
 }: {
   title?: ReactNode;
   kicker?: ReactNode;
@@ -107,7 +108,10 @@ export function Panel({
   bodyClassName?: string;
   stacked?: boolean;
   id?: string;
+  /** 3 when the sheet sits beneath a section that already has an h2. */
+  headingLevel?: 2 | 3;
 }) {
+  const Heading = headingLevel === 3 ? "h3" : "h2";
   return (
     <section id={id} className={cn("lk-paper", stacked && "lk-stack", className)}>
       {title ? (
@@ -120,7 +124,7 @@ export function Panel({
             ) : null}
             <div className="min-w-0">
               {kicker ? <p className="lk-kicker">{kicker}</p> : null}
-              <h2 className="font-serif text-[1.2rem] leading-snug text-navy">{title}</h2>
+              <Heading className="font-serif text-[1.2rem] leading-snug text-navy">{title}</Heading>
             </div>
           </div>
           {action ? <div className="flex shrink-0 flex-wrap items-center gap-2">{action}</div> : null}

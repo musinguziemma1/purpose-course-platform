@@ -1,11 +1,11 @@
 "use client";
 
 import * as React from "react";
-import { Plus, X, Edit2, Trash2, Image as ImageIcon } from "lucide-react";
+import { Calendar, Edit2, Plus, Trash2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogBody, DialogFooter } from "@/components/ui/dialog";
-import { SOFT_TONES } from "@/components/learn/soft";
+import { Chip, type ChipTone } from "@/components/learn/kit";
 
 interface VisionItem {
   id: string;
@@ -26,14 +26,17 @@ interface VisionBoardProps {
   className?: string;
 }
 
-/* Soft-clay board: render inside an `.nm-canvas` (app/learn/neu-kit.css). Tones are text-safe on clay. */
-const categoryTones = {
-  career: SOFT_TONES.blue,
-  personal: SOFT_TONES.purple,
-  impact: SOFT_TONES.green,
-  lifestyle: SOFT_TONES.amber,
-  relationships: SOFT_TONES.rose,
+/* Index cards pinned to a cork board (lk-cork and lk-pinned in app/learn/learn-kit.css). */
+const categoryTones: Record<VisionItem["category"], ChipTone> = {
+  career: "teal",
+  personal: "purple",
+  impact: "green",
+  lifestyle: "amber",
+  relationships: "rose",
 };
+const priorityTones: Record<NonNullable<VisionItem["priority"]>, ChipTone> = { high: "rose", medium: "amber", low: "green" };
+/** Hand-pinned angles, repeating across the board. */
+const TILTS = ["-1.2deg", "0.9deg", "-0.4deg", "1.3deg", "-0.8deg"];
 
 export function VisionBoard({
   items,
@@ -47,41 +50,42 @@ export function VisionBoard({
   const [editingItem, setEditingItem] = React.useState<VisionItem | null>(null);
 
   return (
-    <div className={cn("space-y-6", className)}>
+    <div className={cn("space-y-5", className)}>
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h3 className="font-serif text-2xl font-semibold text-navy">Vision Board</h3>
-          <p className="nm-text-muted mt-1 text-sm">Visualize your goals and aspirations</p>
+          <h3 className="font-serif text-[1.35rem] leading-snug text-navy">Vision board</h3>
+          <p className="mt-1 text-[14px] text-stone-600">Your goals and aspirations, pinned where you can see them</p>
         </div>
 
         {editable && (
-          <button type="button" onClick={() => setShowAddDialog(true)} className="nm-btn nm-btn-primary">
+          <button type="button" onClick={() => setShowAddDialog(true)} className="lk-btn lk-btn-navy">
             <Plus aria-hidden className="h-4 w-4" />
-            Add Vision
+            Add vision
           </button>
         )}
       </div>
 
-      {/* Vision Items Grid */}
-      {items.length > 0 ? (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <AnimatePresence mode="popLayout">
-            {items.map((item, index) => (
-              <VisionCard
-                key={item.id}
-                item={item}
-                index={index}
-                editable={editable}
-                onEdit={() => setEditingItem(item)}
-                onDelete={() => onDelete?.(item.id)}
-              />
-            ))}
-          </AnimatePresence>
-        </div>
-      ) : (
-        <EmptyState onAdd={() => setShowAddDialog(true)} editable={editable} />
-      )}
+      <div className="lk-cork p-4 sm:p-6">
+        {items.length > 0 ? (
+          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <AnimatePresence mode="popLayout">
+              {items.map((item, index) => (
+                <VisionCard
+                  key={item.id}
+                  item={item}
+                  index={index}
+                  editable={editable}
+                  onEdit={() => setEditingItem(item)}
+                  onDelete={() => onDelete?.(item.id)}
+                />
+              ))}
+            </AnimatePresence>
+          </ul>
+        ) : (
+          <EmptyState onAdd={() => setShowAddDialog(true)} editable={editable} />
+        )}
+      </div>
 
       {/* Add/Edit Dialog */}
       <VisionDialog
@@ -118,96 +122,71 @@ function VisionCard({
   onEdit: () => void;
   onDelete: () => void;
 }) {
-  const tone = categoryTones[item.category];
-
   return (
-    <motion.div
+    <motion.li
       layout
-      initial={{ opacity: 0, scale: 0.96 }}
-      animate={{ opacity: 1, scale: 1 }}
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.96 }}
-      transition={{ delay: index * 0.05, duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
-      className="nm-card group relative p-3"
+      transition={{ delay: index * 0.05, duration: 0.32, ease: [0.23, 1, 0.32, 1] }}
     >
-      {/* Image, or a well holding the category mark */}
-      {item.imageUrl ? (
-        <div className="nm-well relative aspect-video overflow-hidden p-1.5">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={item.imageUrl} alt={item.title} className="h-full w-full rounded-[13px] object-cover" />
-        </div>
-      ) : (
-        <div className="nm-well relative flex aspect-video items-center justify-center">
-          <span className="nm-knob h-16 w-16">
-            <ImageIcon aria-hidden className="h-7 w-7" style={{ color: tone }} />
-          </span>
-        </div>
-      )}
+      {/* The tilt lives on the card, not the list item, so it survives the entrance animation. */}
+      <article className="lk-pinned flex h-full flex-col" style={{ "--lk-tilt": TILTS[index % TILTS.length] } as React.CSSProperties}>
+        {item.imageUrl ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={item.imageUrl} alt={item.title} className="mb-3 aspect-video w-full rounded-[2px] object-cover" />
+        ) : null}
 
-      {/* Priority Badge (only when the item has a priority) */}
-      {item.priority ? (
-        <div className="absolute left-6 top-6">
-          <span
-            className={cn(
-              "inline-block rounded-full px-2.5 py-1 text-xs font-bold uppercase text-white",
-              item.priority === "high" && "bg-red-700",
-              item.priority === "medium" && "bg-amber-800",
-              item.priority === "low" && "bg-green-800"
-            )}
-          >
-            {item.priority}
-          </span>
-        </div>
-      ) : null}
-
-      {/* Edit/Delete Actions: shown on hover, and whenever one of them has keyboard focus */}
-      {editable && (
-        <div className="absolute right-6 top-6 flex gap-2 opacity-0 transition-opacity focus-within:opacity-100 group-hover:opacity-100">
-          <button type="button" onClick={onEdit} className="nm-btn nm-btn-icon" aria-label="Edit vision">
-            <Edit2 aria-hidden className="h-4 w-4" />
-          </button>
-          <button type="button" onClick={onDelete} className="nm-btn nm-btn-icon" aria-label="Delete vision">
-            <Trash2 aria-hidden className="h-4 w-4" style={{ color: SOFT_TONES.rose }} />
-          </button>
-        </div>
-      )}
-
-      {/* Content */}
-      <div className="px-2 pb-2 pt-4">
-        <div className="mb-2 flex items-center gap-2">
-          <span className="text-xs font-semibold uppercase tracking-[0.08em]" style={{ color: tone }}>
+        <div className="flex flex-wrap items-center gap-2">
+          <Chip tone={categoryTones[item.category]} className="capitalize">
             {item.category}
-          </span>
-          {item.targetDate && (
-            <>
-              <span aria-hidden className="nm-text-muted">·</span>
-              <span className="nm-text-muted text-xs">{new Date(item.targetDate).getFullYear()}</span>
-            </>
-          )}
+          </Chip>
+          {item.priority ? (
+            <Chip tone={priorityTones[item.priority]} className="capitalize">
+              {item.priority} priority
+            </Chip>
+          ) : null}
+          {item.targetDate ? (
+            <span className="ml-auto inline-flex items-center gap-1 text-[12px] text-stone-600">
+              <Calendar aria-hidden className="h-3.5 w-3.5" />
+              {new Date(item.targetDate).getFullYear()}
+            </span>
+          ) : null}
         </div>
 
-        <h4 className="font-serif text-lg font-semibold text-navy">{item.title}</h4>
+        {/* An index card: a red rule under the title, blue lines beneath. */}
+        <h4 className="mt-3 border-b border-rose-300 pb-1.5 font-serif text-[1.1rem] leading-snug text-navy">{item.title}</h4>
+        {item.description ? <p className="lk-lined mt-1 whitespace-pre-line text-[14px] text-stone-700">{item.description}</p> : null}
 
-        {item.description && <p className="mt-2 line-clamp-2 text-sm leading-relaxed">{item.description}</p>}
-      </div>
-    </motion.div>
+        {editable && (
+          <div className="mt-auto flex justify-end gap-2 pt-3">
+            <button type="button" onClick={onEdit} className="lk-btn lk-btn-paper lk-btn-sm w-9 px-0 pointer-coarse:w-11" aria-label={`Edit ${item.title}`}>
+              <Edit2 aria-hidden className="h-4 w-4" />
+            </button>
+            <button type="button" onClick={onDelete} className="lk-btn lk-btn-paper lk-btn-sm w-9 px-0 text-rose-800 pointer-coarse:w-11" aria-label={`Delete ${item.title}`}>
+              <Trash2 aria-hidden className="h-4 w-4" />
+            </button>
+          </div>
+        )}
+      </article>
+    </motion.li>
   );
 }
 
 function EmptyState({ onAdd, editable }: { onAdd: () => void; editable: boolean }) {
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="nm-well p-10 text-center sm:p-12">
-      <span className="nm-knob mx-auto h-20 w-20">
-        <ImageIcon aria-hidden className="nm-text-muted h-9 w-9" />
-      </span>
-      <h4 className="mt-5 font-serif text-xl font-semibold text-navy">Your Vision Board is Empty</h4>
-      <p className="nm-text-muted mt-2 text-sm">Start adding your goals, dreams, and aspirations to visualize your future.</p>
-      {editable && (
-        <button type="button" onClick={onAdd} className="nm-btn nm-btn-primary mt-6 px-6">
-          <Plus aria-hidden className="h-5 w-5" />
-          Add Your First Vision
-        </button>
-      )}
-    </motion.div>
+    <div className="flex justify-center py-4">
+      <div className="lk-pinned max-w-sm text-center">
+        <h4 className="font-serif text-[1.15rem] text-navy">Your vision board is empty</h4>
+        <p className="mt-2 text-[14px] leading-relaxed text-stone-600">Add your goals, dreams and aspirations to see your future take shape.</p>
+        {editable && (
+          <button type="button" onClick={onAdd} className="lk-btn lk-btn-navy mt-5">
+            <Plus aria-hidden className="h-4 w-4" />
+            Add your first vision
+          </button>
+        )}
+      </div>
+    </div>
   );
 }
 
