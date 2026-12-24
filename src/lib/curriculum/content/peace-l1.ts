@@ -6,73 +6,43 @@ export const PEACE_LEVEL_1: Record<string, AuthoredModule> = {
   "P2P 101": {
     lessons: [
       lesson({
-        hook: "Many conflicts we blame on others begin quietly inside us: a trigger we did not notice, an assumption we did not question or a reaction we did not choose.",
-        teaching: [
-          "Self-awareness is the ability to understand your own thoughts, emotional triggers, biases and habitual conflict styles. A trigger is something that provokes a strong emotional reaction, such as being interrupted, criticised or ignored. A bias is a tendency to favour or judge people or ideas unfairly. A conflict style is your usual way of responding to disagreement: avoiding, giving in, competing, compromising or collaborating.",
-          "Self-awareness is the foundation of personal peace leadership. You cannot manage what you do not notice. When you know your triggers, you can prepare for them. When you recognise your biases, you can correct them. When you understand your conflict style, you can choose a more constructive response instead of reacting automatically.",
-        ],
         inPractice: [
           "Noticing that you become defensive whenever someone questions your decisions.",
           "Recognising that you tend to avoid conflict until it explodes.",
           "Becoming aware that you judge people from a certain background before you know them.",
         ],
-        insight: "Peace with others begins with honest awareness of yourself.",
         practice: "Write down three situations that trigger strong reactions in you, one bias you have noticed in yourself and your usual conflict style. Bring these to your next peer dialogue for discussion.",
       }),
       lesson({
-        hook: "Two people witness the same event and tell completely different stories about it. Often, the difference lies not in what happened, but in who they are.",
-        teaching: [
-          "Our identity, beliefs and lived experience shape how we interpret others' actions. Family upbringing teaches us what is normal, respectful or threatening. Culture shapes our expectations about roles, communication and conflict. Trauma can make us hyper-alert to danger or rejection. Core beliefs, such as \"People cannot be trusted\" or \"I must always win\", colour every interaction.",
-          "These influences are not wrong in themselves; they are part of who we are. But when we are unaware of them, we may misread others' intentions, react to old wounds instead of present realities and escalate conflicts unnecessarily. Understanding our own lens helps us see others more clearly and fairly.",
-        ],
         inPractice: [
           "Realising that you interpret silence as anger because of how conflict was handled in your family.",
           "Recognising that a cultural belief about age affects how you treat younger colleagues.",
           "Understanding that a past betrayal makes you suspicious of new friendships.",
         ],
-        insight: "We do not see others as they are; we often see them as we are.",
         practice: "Reflect on one belief from your upbringing or culture that affects how you respond to conflict. Write where it came from, how it helps you and how it may sometimes lead you to misread others.",
       }),
       lesson({
-        hook: "Between what happens to you and how you respond, there is a space. In that space lies your power to choose peace.",
-        teaching: [
-          "Emotional regulation is the ability to manage your emotions so that they inform your decisions without controlling them. Under pressure, many people react defensively by shouting, withdrawing, blaming or saying things they later regret. Emotional regulation creates a pause between stimulus and response.",
-          "Practical tools help: breathing slowly, counting to ten, naming the emotion (\"I feel angry\"), stepping away briefly or asking a question instead of making an accusation. These moments of pause allow you to move from defensive reaction to calm, constructive choice. Over time, this skill can transform relationships at home, at work and in the community.",
-        ],
         inPractice: [
           "Taking three slow breaths before responding to a provocative comment.",
           "Saying, \"I need a few minutes to think,\" during a heated discussion.",
           "Naming your emotion silently: \"I'm feeling disrespected right now.\"",
         ],
-        insight: "The pause between reaction and response is where peace is chosen.",
         practice: "Choose one regulation tool (breathing, counting, naming the emotion or stepping away). Practise it every time you feel a strong emotion this week, and record what happened when you used it.",
       }),
       lesson({
-        hook: "Pride hides weaknesses and exaggerates strengths. Insecurity hides strengths and exaggerates weaknesses. Peace leaders see both honestly.",
-        teaching: [
-          "Every person has strengths, such as patience, listening, courage or organisation, and limitations, such as impatience, quick temper or difficulty with criticism. Balance means using your strengths without pride and owning your limitations without defensiveness.",
-          "This balance contributes to responsible behaviour. Leaders who know their strengths can offer them confidently in service of peace. Leaders who own their limitations can ask for help, accept correction and avoid situations where their weaknesses could cause harm. Neither boasting nor denial builds trust; honest self-knowledge does.",
-        ],
         inPractice: [
           "Offering your gift of listening to help two colleagues resolve a misunderstanding.",
           "Admitting, \"I can be impatient, so please tell me if I interrupt.\"",
           "Asking a calmer colleague to lead a tense meeting where your temper might be tested.",
         ],
-        insight: "Knowing your strengths makes you useful; owning your limits makes you trustworthy.",
         practice: "List three strengths and three limitations that affect how you handle relationships and conflict. For one limitation, write a practical step you will take to manage it responsibly.",
       }),
       lesson({
-        hook: "A person at war with themselves often brings that war into every room they enter. A person at peace creates safety for others.",
-        teaching: [
-          "Inner peace and outer peace are connected. Personal wellbeing, including rest, emotional health and a sense of purpose, makes it easier to respond calmly. Self-acceptance reduces the need to prove yourself through conflict. Accountability, owning your mistakes and making amends, builds trust in relationships.",
-          "When you cultivate inner peace, others feel safer around you. They are more willing to share honestly, disagree respectfully and resolve conflicts. Peace leaders understand that their own wellbeing is not selfish; it is part of their contribution to a peaceful family, workplace and community.",
-        ],
         inPractice: [
           "Taking regular rest so that exhaustion does not turn into irritability.",
           "Apologising sincerely when your words have hurt someone.",
           "Creating space in conversations for others to speak without fear of attack.",
         ],
-        insight: "Peace flows outward from a settled heart.",
         practice: "Identify one personal attitude or behaviour that could affect your relationships. Write how greater self-awareness could help you address it, and create your Personal Self-Awareness & Conflict-Trigger Management Plan with your triggers, early warning signs and chosen responses. This forms your module output.",
       }),
     ],
@@ -185,73 +155,43 @@ export const PEACE_LEVEL_1: Record<string, AuthoredModule> = {
   "P2P 102": {
     lessons: [
       lesson({
-        hook: "Almost everyone wishes for peace. Far fewer decide to build it. Purpose turns a wish into a direction.",
-        teaching: [
-          "Purpose acts as a peace compass. Without purpose, people may wish for peace while waiting for others to create it. With purpose, they move from passive wishing to intentional, purpose-led peacebuilding: understanding that they have a role to play and choosing to act on it.",
-          "Discovering your purpose for peace means identifying how your life can contribute to harmony, justice and reconciliation in your relationships and community. It gives meaning to everyday choices: how you speak, how you treat people who differ from you and how you respond to division.",
-        ],
         inPractice: [
           "A teacher who sees her purpose as forming young people who resolve disagreements respectfully.",
           "A trader who uses his position in the market to calm disputes between vendors.",
           "A youth who commits to countering hate speech among friends online.",
         ],
-        insight: "Peace is not only something we wish for; it is something we are called to build.",
         practice: "Write one paragraph describing what peace would look like in your family, workplace or community, and one sentence describing the role you believe you are called to play in building it.",
       }),
       lesson({
-        hook: "Peacebuilding does not need everyone to have the same gifts. It needs everyone to bring the gifts they have.",
-        teaching: [
-          "An inventory for peace maps how your natural gifts, values and experiences can serve peace. Gifts such as listening, organising, mediating, teaching and encouraging all contribute differently. A good listener helps people feel heard. An organiser brings people together. A mediator helps parties find agreement. A teacher spreads understanding. An encourager gives hope.",
-          "Your values, such as fairness, compassion and respect, shape why you care about peace. Your experiences, including conflicts you have lived through, can give you empathy and insight. Together, these form your unique contribution to peace.",
-        ],
         inPractice: [
           "Using your gift of listening to support a friend in a family dispute.",
           "Using organising skills to bring rival youth groups together for a sports event.",
           "Drawing on your experience of displacement to support refugees in your community.",
         ],
-        insight: "Your gifts, values and experiences are the tools you bring to peace.",
         practice: "Create your peace inventory with three lists: my gifts, my values and my experiences relevant to peace. Circle the items that connect, and write one sentence describing your unique contribution.",
       }),
       lesson({
-        hook: "Courts, governments and peace agreements matter, but they cannot create peace in a home, a classroom or a market. That work belongs to ordinary people.",
-        teaching: [
-          "Formal institutions such as courts, police, government offices and international bodies play an important role in maintaining peace and justice. But sustainable peace also begins in everyday places: homes, schools, markets, places of worship and neighbourhoods. Everyday peacebuilders are the people who prevent, calm and resolve conflict in daily life.",
-          "Peacebuilding is a personal responsibility, not only the work of institutions. When ordinary people refuse to spread rumours, mediate small disputes, include those who are excluded and model respect, they prevent many conflicts from growing. Institutions are strongest when communities are already committed to peace.",
-        ],
         inPractice: [
           "A mother teaching her children to resolve quarrels with words rather than fists.",
           "A neighbour helping two families settle a boundary dispute before it reaches the courts.",
           "A school prefect stopping bullying before it becomes violence.",
         ],
-        insight: "Sustainable peace is built first where people live, not only where laws are made.",
         practice: "List three everyday places where you spend time. For each, write one way conflict could arise there and one way you could act as an everyday peacebuilder.",
       }),
       lesson({
-        hook: "In times of tension, rumours spread faster than facts and anger spreads faster than understanding. Purpose helps you stand firm.",
-        teaching: [
-          "Social challenges such as political tension, ethnic division, land disputes, unemployment and misinformation can easily inflame conflict. Rumour-mongering spreads unverified and often harmful stories. Retaliation, responding to harm with harm, creates cycles of violence.",
-          "Purpose clarity helps you resist these forces. When you know you are called to build peace, you are more likely to verify information before sharing it, to refuse to join divisive talk and to respond to harm with constructive action rather than revenge. Purpose gives you a reason to choose differently from the crowd.",
-        ],
         inPractice: [
           "Checking a shocking message before forwarding it to others.",
           "Changing the subject or speaking up when friends use divisive language about another group.",
           "Encouraging dialogue rather than revenge after a community incident.",
         ],
-        insight: "Purpose gives you the strength to resist division when it is easier to join it.",
         practice: "Think of a recent rumour, divisive comment or call for retaliation you encountered. Write how you responded and how your purpose for peace could guide a better response next time.",
       }),
       lesson({
-        hook: "You do not need to travel far to make peace. Your sphere of influence, the people and places you already reach, is your first field of service.",
-        teaching: [
-          "Your sphere of influence includes the people you interact with regularly: family, friends, colleagues, neighbours, community groups and online networks. Within it are concrete opportunities to promote harmony, such as mediating a dispute, welcoming a newcomer, organising a dialogue or simply modelling respect.",
-          "Stepping into your sphere of influence means moving from awareness to action. Identify specific opportunities, choose one and act. Small, consistent acts of peacebuilding, repeated across many people, transform communities.",
-        ],
         inPractice: [
           "Organising a conversation between neighbours who have stopped speaking.",
           "Starting a peace club at your school or place of worship.",
           "Using your social media to share messages of unity and accurate information.",
         ],
-        insight: "Start where you are; your sphere of influence is your peace assignment.",
         practice: "Describe how you could use your abilities and influence to address a peace-related challenge in your community. Write your Personal Peacebuilding Purpose Statement and one Community Action Idea you will begin within the next month. This forms your module output.",
       }),
     ],
@@ -369,73 +309,43 @@ export const PEACE_LEVEL_1: Record<string, AuthoredModule> = {
   "P2P 103": {
     lessons: [
       lesson({
-        hook: "When people trust their leaders, disagreements can be managed peacefully. When trust collapses, even small disputes can become violent.",
-        teaching: [
-          "Ethical leadership is leading according to moral principles: doing what is right, fair and honest, especially when it is difficult. Trust is the currency of peace: communities with high trust resolve conflicts through dialogue, while communities with low trust are prone to suspicion, division and violence.",
-          "Integrity is the foundation of trust. When leaders consistently act with honesty and fairness, people believe their words and accept their decisions, even when they disagree. When leaders act unethically, they spend trust they may never regain, and the community pays the price in conflict.",
-        ],
         inPractice: [
           "A local council chair who publishes how community funds are spent.",
           "A religious leader who treats members from all backgrounds equally.",
           "A youth leader who keeps promises made to the group.",
         ],
-        insight: "Trust is the currency of peace, and integrity is how it is earned.",
         practice: "Think of a leader you trust and one you do not. Write what each has done to build or lose trust, and what this teaches you about ethical leadership and peace.",
       }),
       lesson({
-        hook: "Peace-building character is not a single quality. It rests on several pillars that hold each other up.",
-        teaching: [
-          "This module identifies five pillars of peace-building character. Honesty means telling the truth and refusing deception. Fairness and impartiality mean treating everyone equally, without favouring friends, family or tribe. Transparency means being open about decisions and resources. Humility means recognising that you do not have all the answers and serving rather than dominating. Accountability means answering for your actions and accepting correction.",
-          "Each pillar strengthens peace. Honesty builds trust. Fairness prevents resentment. Transparency reduces suspicion. Humility opens space for dialogue. Accountability ensures mistakes are corrected. When any pillar is missing, conflict finds an opening.",
-        ],
         inPractice: [
           "Honesty: admitting a mistake in how relief items were distributed.",
           "Impartiality: hiring the most qualified candidate, not a relative.",
           "Transparency: explaining publicly how a difficult decision was made.",
         ],
-        insight: "Character built on five strong pillars can hold a community together under pressure.",
         practice: "Rate yourself from 1 to 5 on each pillar: honesty, fairness, transparency, humility and accountability. Choose the weakest pillar and write one action you will take this week to strengthen it.",
       }),
       lesson({
-        hook: "Many conflicts that look like ethnic, political or religious disputes are, at their root, about unfairness, broken trust or abuse of power.",
-        teaching: [
-          "Unethical conduct fuels conflict. Prejudice, judging people negatively because of their group, creates division and hostility. Nepotism, favouring relatives or friends in jobs, contracts or opportunities, breeds resentment among those excluded. Broken trust, through lies, broken promises or corruption, makes people suspicious of leaders and institutions. Abuse of power, using authority to harm, exploit or silence others, can provoke resistance and violence.",
-          "Understanding these patterns helps peace leaders recognise warning signs early. Leaders who refuse prejudice, avoid nepotism, keep their word and use power responsibly remove many of the sparks that ignite conflict.",
-        ],
         inPractice: [
           "A community erupts in protest after jobs at a new project go only to the leader's clan.",
           "Residents refuse to cooperate with a leader who has repeatedly broken promises.",
           "Prejudiced comments by an official deepen tension between two groups.",
         ],
-        insight: "Unfairness is one of the most reliable seeds of conflict.",
         practice: "Identify a conflict you know about, local or national. Write which forms of unethical conduct, such as prejudice, nepotism, broken trust or abuse of power, may have contributed to it, and what ethical leadership could have done differently.",
       }),
       lesson({
-        hook: "Some leaders speak beautifully about justice in public but treat people unfairly in private. Eventually, the private story becomes public.",
-        teaching: [
-          "Values-to-action consistency means practising the same ethical standards in private dealings as in public leadership. It means being honest in personal business, fair to family members and staff, and respectful to people with no power to reward you.",
-          "Consistency matters because character is tested most in private. People watch how leaders behave when they think no one important is looking. Leaders whose private conduct contradicts their public message lose credibility, and their peace efforts lose power.",
-        ],
         inPractice: [
           "Paying workers fairly and on time, even when no one is checking.",
           "Treating your domestic worker with the same respect you show visitors.",
           "Refusing a private bribe while publicly campaigning against corruption.",
         ],
-        insight: "What you do in private gives power, or emptiness, to what you say in public.",
         practice: "Identify one area where your private conduct may not match your public values. Write a specific change you will make to bring them into alignment, and share it with an accountability partner.",
       }),
       lesson({
-        hook: "The hardest ethical decisions are not between right and wrong, but between what is right and what is convenient, popular or personally rewarding.",
-        teaching: [
-          "Ethical dilemmas arise when interests collide: when doing the right thing conflicts with convenience, loyalty to your tribe or friends, or personal gain. For example, a leader may be pressured to favour a relative, cover up a friend's wrongdoing or accept a gift that compromises their independence.",
-          "Navigating dilemmas requires choosing principle over convenience. Helpful questions include: What is fair to everyone involved? What would I do if this were made public? What do my values require? Who could advise me? Leaders who make principled decisions in dilemmas build lasting trust, even if those decisions are costly in the short term.",
-        ],
         inPractice: [
           "Declining to give a contract to a friend's company when another bid is better.",
           "Reporting a colleague's corruption despite friendship.",
           "Refusing a gift from a party involved in a dispute you are mediating.",
         ],
-        insight: "Principle chosen over convenience is the moment leadership earns its trust.",
         practice: "Describe a situation in which a leader must make a difficult ethical decision, and explain how you would respond using the questions from this lesson. Write your Personal Ethical Leadership Covenant: five commitments you will keep when interests collide. This forms your module output.",
       }),
     ],

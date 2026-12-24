@@ -5,8 +5,6 @@ import { depth } from "../content/helpers";
 export const PEACE_DEPTH_2: Record<string, LessonDepth[]> = {
   "P2P 104": [
     depth({
-      deeper:
-        "Strong emotions narrow our thinking to the immediate fight. That is why values must be decided before the storm, not during it. A non-negotiable value is one you have already resolved not to trade, whatever the pressure. Writing your values down, telling trusted people about them and rehearsing how you will act when they are tested turns them from good intentions into anchors. When anger rises, you do not have to decide who you are; you only have to remember.",
       story:
         "During a heated family meeting about their late father's land, Kenneth's brother called him a thief in front of the elders. Kenneth felt the old urge to shout back. Months earlier he had written \"respect\" as one of his three non-negotiables and shared it with his wife. He said, \"Brother, I will not insult you, even now. Let us look at the documents together.\" The elders noted his calm, and the meeting moved from accusation to evidence. Which value would hold you steady in a moment like that?",
       tool: {
@@ -30,8 +28,6 @@ export const PEACE_DEPTH_2: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "The six pillars are practised in small, repeated choices rather than grand gestures. Respect shows in tone and attention. Honesty shows in admitting what you do not know. Fairness shows in how you share resources and credit. Empathy shows in asking before assuming. Tolerance shows in working peacefully with people whose beliefs differ from yours. Accountability shows in apologising without excuses. A relationship built on daily practice of these pillars can survive serious disagreements, because both people have evidence of good faith.",
       story:
         "Two teachers at a secondary school in Gulu, one Catholic and one Muslim, were assigned to co-lead the debate club. At first each worried the other would favour students from their own faith. They agreed to meet every Friday to plan, take turns choosing topics and give each other honest feedback. When a student complained about a decision, they responded together. By the end of the year, students described them as the fairest team in the school. Which pillars did they practise most deliberately?",
       tool: {
@@ -55,8 +51,6 @@ export const PEACE_DEPTH_2: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Hypocrisy damages peace because it teaches people that the rules are for some and not for others. Children learn from it that values are for show. Staff learn that speaking up is pointless. Communities learn that leaders cannot be trusted. Everyone falls short of their values sometimes; that is not hypocrisy. Hypocrisy is demanding standards of others that you excuse in yourself, or hiding the gap rather than owning it. The remedy is not perfection but honesty: admitting the gap and working to close it.",
       story:
         "A headteacher in Masaka suspended students for arriving late but often arrived late herself. Resentment grew until a student leader raised it at a school assembly. She could have punished him. Instead, she thanked him, admitted the double standard and committed to arriving before the first bell, inviting staff to hold her to it. She also introduced a fairer lateness policy with warnings before suspensions. Respect for her rose rather than fell. Why did admitting her failure increase her authority?",
       tool: {
@@ -80,8 +74,6 @@ export const PEACE_DEPTH_2: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Respectful disagreement depends on separating three things: the person, their position and the problem. The person always deserves dignity. Their position can be questioned. The problem is what you are both trying to solve. When we attack the person, they defend themselves, and the problem gets lost. When we question the position respectfully, they may reconsider. When we focus on the shared problem, we often find solutions neither side had imagined. Tone, words and timing matter as much as arguments.",
       story:
         "At a parish council meeting, a young member, Brenda, proposed moving the youth service to a later time. An elder, Mzee Lubega, responded, \"Young people only want to sleep late.\" Brenda felt insulted but replied, \"I understand you value discipline, and so do I. Many of us work late on Saturdays. Could we try the later time for two months and review attendance?\" Mzee Lubega agreed to the trial. Attendance doubled, and he became the proposal's strongest supporter. What did Brenda do that made agreement possible?",
       tool: {
@@ -105,8 +97,6 @@ export const PEACE_DEPTH_2: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Values become visible when they are translated into habits: specific, repeated behaviours that others can see. \"I value respect\" becomes \"I greet everyone in the house by name each morning and never shout at the children.\" \"I value fairness\" becomes \"I rotate who speaks first in our meetings.\" Habits are powerful because they do not depend on how you feel each day. They also shape culture: when a leader's habits are consistent, others begin to copy them, and the whole group's way of relating begins to change.",
       story:
         "Agnes, a chairperson of a women's savings group, valued every member's voice but noticed that the same three women dominated meetings. She introduced one habit: before any decision, each member would speak once, briefly, before anyone spoke twice. At first it felt slow. Within months, quieter members were contributing ideas that improved the group's lending decisions. Members began using the same habit in their homes. How could one habit carry one of your values into daily life?",
       tool: {
@@ -132,8 +122,6 @@ export const PEACE_DEPTH_2: Record<string, LessonDepth[]> = {
   ],
   "P2P 105": [
     depth({
-      deeper:
-        "Negative peace is often maintained by fear: people stay quiet because speaking up is dangerous or useless. It can look calm for a long time, but the grievances underneath keep growing. Positive peace is built by fair systems: ways of raising concerns, sharing resources and holding leaders accountable. It is noisier, because people feel free to complain, but it is far more stable. A peace leader is not frightened by complaints; they see them as information about what needs fixing.",
       story:
         "In one tea estate, workers stopped raising complaints after two were dismissed for doing so. Managers reported that the estate was peaceful. A year later, workers staged a sudden strike that shut down production for weeks. A new manager introduced a monthly workers' forum with elected representatives and a written response to every concern. Complaints increased at first; strikes stopped entirely. Which estate was really more peaceful, the silent one or the noisy one?",
       tool: {
@@ -157,8 +145,6 @@ export const PEACE_DEPTH_2: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Conflict is a normal part of any relationship or community where people have different needs, roles and perspectives. What makes conflict destructive is not its presence but how it is handled. Understanding the source helps choose the right response. A conflict caused by miscommunication needs clarification. A conflict over scarce resources needs a fair sharing arrangement. A conflict rooted in a power imbalance needs voice for the less powerful. Treating every conflict the same way, by avoiding it or by fighting it, misses what it is trying to tell us.",
       story:
         "In a cooperative of coffee farmers, younger members accused elders of blocking new ideas, and elders accused youth of disrespect. It looked like a generational clash. A facilitator asked both groups to list what decisions had upset them. Almost every item traced back to one thing: the committee met during working hours, when younger farmers were in their fields. Moving meetings to evenings gave youth a voice, and most of the \"disrespect\" disappeared. What was the conflict really about?",
       tool: {
@@ -182,8 +168,6 @@ export const PEACE_DEPTH_2: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Most conflicts have more than one root, and the roots feed each other. A dispute over a water point (scarce resources) worsens when rumours spread (poor communication), becomes sharper when it is framed as one tribe against another (clashing identities), and hardens when one side feels the council has favoured the other (perceived injustice). Underneath it all may be unmet emotional needs: dignity, safety and recognition. Lasting solutions address several roots at once, starting with the one that feeds the others most.",
       story:
         "Two villages in Karamoja argued over a borehole. Each blamed the other for breaking the pump. A peace committee mapped the roots together: the borehole was the only one for two parishes (scarcity), rumours blamed outsiders (communication), past cattle raids made each suspicious of the other (history), and the water user committee had members from one village only (exclusion). The solution addressed all four: a joint committee, a repair schedule, a monthly meeting and an appeal for a second borehole. Which root do you think mattered most?",
       tool: {
@@ -207,8 +191,6 @@ export const PEACE_DEPTH_2: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Unresolved conflict has costs that grow over time. Relationships cool, information stops flowing, cooperation fails and new disputes attach themselves to old ones. Children inherit their parents' quarrels. Communities lose the trust needed for shared projects. The emotional cost is also heavy: carrying resentment drains energy and affects health. Facing a conflict is uncomfortable, but avoiding it usually costs more. The question is not whether to address it, but how to do so safely and wisely.",
       story:
         "Two brothers in Mukono stopped speaking after a dispute over their mother's house. For twelve years their children grew up in the same village without knowing each other. When one brother fell ill, his family had no one nearby to help, and the other brother only learned of it at the hospital. Sitting at the bedside, they finally talked. Both said they could no longer remember exactly what the original argument had been. What had twelve years of silence cost them and their children?",
       tool: {
@@ -232,8 +214,6 @@ export const PEACE_DEPTH_2: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Under threat, people tend to fight, flee or freeze. Collaborative problem-solving requires a different stance: \"You and I against the problem.\" This shift happens when people feel safe enough to stop defending and start exploring. Leaders can create that safety by setting ground rules, acknowledging feelings, and framing the issue as a shared challenge. When conflict is handled this way, people often leave with better solutions, clearer agreements and deeper respect for one another than they had before the conflict began.",
       story:
         "A primary school's parents and teachers clashed over school fees and declining results. Parents accused teachers of laziness; teachers blamed parents for not paying. The head invited both to a meeting framed around one question: \"How can we help our children pass P7?\" Parents learned teachers had not been paid for two months; teachers learned many parents had lost income after a drought. Together they agreed on a flexible payment plan and parent volunteers for reading support. Results improved the following year. What changed when the question changed?",
       tool: {
@@ -259,8 +239,6 @@ export const PEACE_DEPTH_2: Record<string, LessonDepth[]> = {
   ],
   "P2P 201": [
     depth({
-      deeper:
-        "Debate has its place, in courts, elections and classrooms, where the aim is to test arguments and reach a decision. But in relationships and communities divided by conflict, debate often hardens positions: each side listens only for weaknesses to attack. Dialogue has a different aim: to understand the other side's experience and to discover what both can live with. In dialogue, changing your mind is not losing; it is learning. Peace leaders know which conversation they are in and steer debates towards dialogue when relationships are at stake.",
       story:
         "Two clans in Busoga had argued for years over a church boundary. Every meeting became a debate: each clan brought maps, witnesses and speeches. A new facilitator changed the format. She asked each clan to share what the land meant to them. One spoke of graves of ancestors; the other of a school their grandparents had built. No one had heard these stories before. The discussion moved from \"whose land\" to \"how can both the graves and the school be honoured.\" Why did stories achieve what arguments had not?",
       tool: {
@@ -284,8 +262,6 @@ export const PEACE_DEPTH_2: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Active listening has four parts: attention, suspension of judgement, reflection and validation. Attention means putting away distractions and focusing on the speaker. Suspending judgement means not deciding whether they are right until you understand them. Reflection means summarising what you heard, so they can correct you. Validation means acknowledging that their feelings make sense from their point of view, even if you see things differently. These four together tell the speaker: \"You matter, and I am trying to understand you.\"",
       story:
         "A youth worker, Isaac, met with a young man, Ronald, who had been expelled from a vocational school after a fight. Ronald arrived angry and defensive. Isaac put his phone away, listened for twenty minutes without interrupting and then said, \"So you felt humiliated in front of the class, and you thought no one would take your side.\" Ronald's shoulders dropped, and he said, \"Yes. Nobody ever asked me what happened.\" From there, they could talk about what to do next. What did Isaac's listening give Ronald?",
       tool: {
@@ -309,8 +285,6 @@ export const PEACE_DEPTH_2: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "NVC, developed by the psychologist Marshall Rosenberg, works in two directions. Speaking honestly is only half of it; the other half is listening empathically. When someone attacks you, you can silently translate their words into the same four steps: \"What did they observe? What are they feeling? What do they need? What are they asking for?\" An angry \"You never help!\" may really mean \"I feel exhausted and need support.\" Responding to the need rather than the attack often calms a conflict in seconds. The method feels awkward at first, but with practice it becomes a natural way of speaking.",
       story:
         "Florence was furious that her husband had again spent school fee money on a friend's wedding contribution. Her first words would usually have been, \"You never think about our children!\" This time she said, \"When I saw the fee money had been spent, I felt scared and hurt, because I need to know our children's education is secure. Would you be willing to sit with me tonight and plan how we will pay the fees?\" He was surprised by her calm, apologised and agreed. Why did he respond differently?",
       tool: {
@@ -334,8 +308,6 @@ export const PEACE_DEPTH_2: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Deep differences, such as political views, faith, ethnic identity or experiences of injustice, touch who people are, not just what they think. Conversations across them can feel threatening, and people often protect themselves by avoiding the topic or attacking. Communicating across differences requires curiosity (wanting to know how someone came to their view), humility (accepting that you might not have the full picture) and respect (honouring the person even when you reject their view). Personal stories often open doors that arguments keep closed.",
       story:
         "During a tense election period, a youth dialogue in Arua brought together supporters of rival candidates. The facilitator asked each participant to share one experience that shaped their political views. One young woman spoke of a brother who could not find work; a young man spoke of a road his candidate had built to his village. Both realised the other cared about the same thing: a better future for their families. They still disagreed about candidates but agreed to campaign peacefully. What made respect possible across the divide?",
       tool: {
@@ -359,8 +331,6 @@ export const PEACE_DEPTH_2: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "A facilitator's role is to make the conversation safe and productive, not to decide the outcome. Good facilitators prepare: they meet each side beforehand, choose a neutral venue and agree an agenda. During the dialogue, they set ground rules, balance speaking time, reflect common ground and gently interrupt attacks. They also know their limits. Where there are threats of violence, serious crimes or deep trauma, they involve trained mediators, counsellors or the authorities. Facilitation is a service of trust; it must be impartial and seen to be impartial.",
       story:
         "When youth from two neighbouring estates fought after a football match, a community worker, Juliet, was asked to bring them together. She met each group separately first, listened to their grievances and agreed ground rules with them. At the joint meeting, she opened with the rules, gave each side equal time and summarised: \"Both of you want to play without fear of attack.\" The groups agreed to a joint tournament with mixed teams. Juliet later said the separate meetings had done most of the work. Why?",
       tool: {

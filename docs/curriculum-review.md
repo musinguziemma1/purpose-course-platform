@@ -1,11 +1,47 @@
 # Curriculum coverage and review
 
+## Core teaching rewritten by topic direction — 24 December 2026
+
+The core teaching of all 255 lessons has been rewritten, authored in
+`src/lib/curriculum/core/` (one file per level). Each workbook topic's
+description names the strands it covers, for example "Overcoming fear,
+comparison, societal pressure, and limiting mindsets". Each lesson now teaches
+every one of those strands under its own heading, instead of two general
+paragraphs. A lesson core has:
+
+- two to four objectives, shown as "In this lesson you will:"
+- a new opening scene for the programme's audience
+- two to six sections, one per strand of the topic; YouLead! integration
+  lessons take one section per quality the module brings together, ending in
+  the roundtable
+- two to four "Check your understanding" questions or short tasks
+- the lesson's key insight, shown as the callout
+
+The core replaces the former opening, two teaching paragraphs, insight and the
+depth layer's "further teaching" paragraph. The real-life examples, the
+practice exercise and the depth layer's story, tool, pitfalls and group
+questions are unchanged, as are all quizzes and examinations. Every correct
+answer is still taught in the rendered lessons; the one exception is a
+"which is NOT…" item, by design. Lesson pages now average about 700 words,
+up from about 580.
+
+The safeguarding guidance carries over: Schools lessons point learners to a
+trusted adult, YouLead! lessons point to trusted leaders or professionals,
+and Purpose-to-Peace lessons refer violence, crime, abuse and threats to the
+authorities. The programme build refuses to load if any lesson's core is
+incomplete, and `tests/academic-programmes.test.mjs` checks every core and that
+each section, objective and check renders. Run `npm run curriculum:sync` to
+write the new lesson bodies. Lesson slugs are unchanged, so learner progress
+is kept. Faculty review of the new teaching is still required before
+enrolment.
+
 ## Lesson depth by programme direction — 23 December 2026
 
 Every one of the 255 lessons now carries a depth layer, authored in
 `src/lib/curriculum/depth/` (one file per level). A layer adds:
 
 - a further teaching paragraph that takes the idea beyond the core lesson
+  (replaced by the lesson core on 24 December 2026)
 - a short story or case with named people in a familiar Ugandan or East African
   setting, ending on a question
 - a named practical tool of three to five steps

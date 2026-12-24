@@ -55,8 +55,12 @@ const VOICES: Record<string, LessonVoice> = {
 
 const DEFAULT_VOICE = VOICES["purpose-program-adults"];
 
+/** Every lesson closes its teaching with questions learners answer for themselves. */
+export const CHECK_HEADING = "Check your understanding";
+
 export function lessonBody(programmeSlug: string, module: AcademicModule, lessonIndex: number): string {
   const lesson = module.content.lessons[lessonIndex];
+  const core = module.content.core[lessonIndex];
   const layer = module.content.depth[lessonIndex];
   const voice = VOICES[programmeSlug] ?? DEFAULT_VOICE;
   const area = lessonArea(module, lessonIndex);
@@ -70,18 +74,21 @@ export function lessonBody(programmeSlug: string, module: AcademicModule, lesson
     isFirst && "---",
     `## ${area.title}`,
     `> ${area.description}`,
-    lesson.hook,
-    ...lesson.teaching,
-    layer.deeper,
+    "**In this lesson you will:**",
+    core.objectives.map((objective) => `- ${objective}`).join("\n"),
+    core.hook,
+    ...core.sections.flatMap((section) => [`### ${section.heading}`, section.body]),
     "### In practice",
     lesson.inPractice.map((item) => `- ${item}`).join("\n"),
     `### ${voice.story}`,
     layer.story,
     `### ${voice.tool}: ${layer.tool.name}`,
     layer.tool.steps.map((step, index) => `${index + 1}. ${step}`).join("\n"),
-    `:::callout ${lesson.insight}`,
+    `:::callout ${core.insight}`,
     `### ${voice.pitfalls}`,
     layer.pitfalls.map((pitfall) => `- ${pitfall}`).join("\n"),
+    `### ${CHECK_HEADING}`,
+    core.check.map((question, index) => `${index + 1}. ${question}`).join("\n"),
     `### ${voice.discussion}`,
     voice.discussionIntro,
     layer.discussion.map((question) => `- ${question}`).join("\n"),

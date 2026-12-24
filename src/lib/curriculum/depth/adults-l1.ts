@@ -5,8 +5,6 @@ import { depth } from "../content/helpers";
 export const ADULTS_DEPTH_1: Record<string, LessonDepth[]> = {
   "PURP 101": [
     depth({
-      deeper:
-        "Purpose operates at more than one level. There is a broad purpose shared by all people: to love, to grow, to contribute and, for people of faith, to honour the One who made them. There is also a particular purpose: the specific contribution your combination of gifts, story and convictions equips you to make. Most adults sense the first and struggle with the second. This programme works on both. The broad purpose gives every day dignity; the particular purpose gives your life its shape and focus.",
       story:
         "At 45, Robert had a good job as a bank manager, a family and a respected position in his church. Yet he felt a growing emptiness. When a colleague asked, \"What would you do if money were not a concern?\", Robert answered without thinking: \"Teach young people how to manage money.\" He began a monthly financial literacy class at his church. Within a year, he was teaching in three schools on weekends. He kept his job but found his work at the bank more meaningful too, because he now saw it as part of a larger purpose. What would your unhesitating answer be?",
       tool: {
@@ -30,8 +28,6 @@ export const ADULTS_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Passive existence often begins with good intentions. We take a job to pay the bills, accept responsibilities out of duty and say yes to requests out of kindness. Over years, these choices accumulate into a life that feels full but not chosen. Intentional living does not require abandoning responsibilities. It begins with small acts of deliberate choice: deciding the day's priorities before the day decides them, pausing before automatic yeses and regularly asking whether your time reflects your values.",
       story:
         "Margaret, a secondary school teacher and mother of four, felt her life was a blur of lesson plans, marking, cooking and church duties. She tracked one week in half-hour blocks and was shocked to find almost no time for the things she said mattered: reading, her own health and real conversations with her teenage children. She made three changes: a twenty-minute walk with one child each evening, a Saturday morning reading hour and declining one church committee. Six months later, she said, \"My week is just as busy, but now it feels like mine.\" What would your tracked week reveal?",
       tool: {
@@ -55,8 +51,6 @@ export const ADULTS_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Many adults define themselves by roles: parent, spouse, manager, pastor, provider. Roles are important, but they are not identity. When identity rests on a role, losing that role through retirement, divorce, redundancy or children leaving home can feel like losing yourself. A secure identity rests on deeper things: your values, your gifts, your convictions and, for many, your relationship with God. From that secure place, roles become expressions of who you are rather than definitions of it.",
       story:
         "When Joseph retired after thirty years as a headteacher, he felt lost. People had called him \"Headmaster\" for decades, and now he was simply \"Mzee\". He sank into depression for months. A friend helped him reflect on what had made him a good headteacher: his love of learning, his patience with young people and his belief in education. These were his, not the school's. Joseph began tutoring children in his village and advising the parish school committee. He said, \"I lost a title, but I found myself.\" What would remain if your main role were taken away?",
       tool: {
@@ -80,8 +74,6 @@ export const ADULTS_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Barriers to purpose often feel like facts, but many are stories we have absorbed. \"It's too late for me\", \"People like us don't do that\" and \"I'm not qualified\" may have been spoken over us by others or formed through past disappointments. Naming these stories and testing them against evidence loosens their grip. It also helps to remember that barriers are not unique to you: every person who has lived with purpose has faced fear, comparison, pressure and doubt. They moved forward anyway, one step at a time.",
       story:
         "At 38, Florence felt called to study counselling, but she heard three voices: her mother saying women her age should focus on family, her own fear of failing exams after twenty years out of school, and the comparison with younger classmates. She wrote each voice down and tested it. Her husband supported her; she had passed difficult exams before; and age brought life experience younger students lacked. She enrolled in an evening diploma, passed with distinction and now counsels couples in her community. What voices are holding you back?",
       tool: {
@@ -105,8 +97,6 @@ export const ADULTS_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Routines are how a decision becomes a lifestyle. Without routines, purpose depends on mood and memory, both unreliable. Three routines are especially powerful: a daily anchor (a quiet time each morning for prayer or reflection and choosing priorities), a weekly review (looking back, giving thanks and planning ahead) and a monthly or quarterly check (assessing progress on bigger goals). These routines need not be long; consistency matters far more than duration. They create space for purpose to shape ordinary days.",
       story:
         "Charles, a businessman in Kampala, began each day by checking his phone, and by 7 a.m. he was reacting to messages. He decided to try a daily anchor: ten minutes before touching his phone, he prayed, read a short passage and wrote his three priorities. On Sunday evenings, he spent thirty minutes reviewing his week. Within two months, his staff noticed he was calmer and more focused. His wife noticed he was more present at dinner. He said, \"Those ten minutes give the rest of my day its direction.\" What routine would anchor your days?",
       tool: {
@@ -132,8 +122,6 @@ export const ADULTS_DEPTH_1: Record<string, LessonDepth[]> = {
   ],
   "PURP 102": [
     depth({
-      deeper:
-        "Society often measures worth by visible markers: wealth, titles, cars, houses, connections. These markers can be lost overnight through illness, economic crisis or scandal. True worth is rooted in what cannot be taken away: human dignity, character and the value you add to others. People of faith often find their worth in being created and loved by God. When your sense of worth is secure, you are free to treat everyone with respect, regardless of their status, and free from the exhausting need to impress.",
       story:
         "When Peter's business collapsed during an economic downturn, he lost his house, car and many friends who had admired his wealth. He felt worthless and ashamed. Yet some people stayed: those he had treated well when he had money, the workers he had paid fairly and the neighbours he had helped. They supported him as he rebuilt. Peter said, \"I learned who valued me and who valued my money. I also learned that my worth was never in my bank account.\" Where does your sense of worth come from?",
       tool: {
@@ -157,8 +145,6 @@ export const ADULTS_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Integrity, reliability, empathy, accountability and competence are the pillars that make a person someone others can depend on. Each one is built through repeated choices. Integrity is tested when no one is watching. Reliability is tested when keeping a promise is inconvenient. Empathy is tested when someone's struggle is unfamiliar to you. Accountability is tested when you make a mistake. Competence is tested when excellence requires extra effort. A person strong in all five becomes a trusted presence in family, work and community.",
       story:
         "A shopkeeper in Masaka, Mrs. Nalwoga, was known throughout the market for her honest scales, fair prices and willingness to give credit to struggling customers. When she fell ill, customers and neighbours took turns running her shop and visiting her. When she recovered, her business grew because the community trusted her. Asked about her success, she said, \"I sold goods, but people bought my character.\" Which pillar do people most rely on in you?",
       tool: {
@@ -182,8 +168,6 @@ export const ADULTS_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Trust is built or eroded through daily conduct: how you speak, how you work and how you respond to challenges. Speech is especially powerful. Gossip, harsh words and complaints erode trust, while encouragement, honesty and respect build it. Work ethic shows whether you can be depended on. Your response to criticism shows maturity. Over time, these daily behaviours form a reputation, a reference others give about you when you are not present.",
       story:
         "In a government office, two officers applied for the same promotion. Both were competent. But colleagues described one as someone who complained constantly and spoke badly of others, while the other, Grace, was known for encouraging colleagues, finishing tasks without reminders and responding to criticism with grace. When the panel called referees, the difference was clear. Grace was promoted. She had not been campaigning; her daily conduct had been writing her reference for years. What reference is your conduct writing?",
       tool: {
@@ -207,8 +191,6 @@ export const ADULTS_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Many adults hit a growth plateau in midlife, often because of what could be called the competence trap: once you are good at your job, there is little pressure to keep learning. Warning signs include not having read a book in a year, solving every problem the same way you did a decade ago and feeling irritated by new ideas. The remedy is to put yourself deliberately in beginner situations, such as a new skill, a new subject or learning from someone younger. Emotional maturity grows differently: mainly through honest reflection after conflict, asking \"What was my part, and what would a wiser response have been?\"",
       story:
         "At 50, Moses was a respected supervisor but had a quick temper that damaged relationships with his team. After a difficult incident, he asked a mentor for help. He began practising pausing before responding, naming his emotions and asking questions before judging. He also read books on leadership and attended a short course on emotional intelligence. Within a year, his team's morale improved, and he was asked to train other supervisors. He said, \"I thought I was too old to change. I was wrong.\" What area of growth would most increase your value?",
       tool: {
@@ -232,8 +214,6 @@ export const ADULTS_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Becoming valuable internally, through character, competence and maturity, creates opportunities to serve externally. People trust those with proven character, so they give them responsibility. People seek out those with expertise, so they ask them for help. People follow those with maturity, so they give them influence. This is not about seeking opportunities for personal gain; it is about preparing yourself so that when opportunities to serve arise, you are ready and trusted.",
       story:
         "Esther worked as a nurse for fifteen years, always learning, mentoring junior nurses and treating patients with exceptional care. When the district needed someone to lead a new maternal health programme, several people recommended her. She had not applied or campaigned; her value had been noticed. Under her leadership, maternal deaths in the district fell significantly. She said, \"I spent years becoming someone who could be trusted with this. I didn't know it was preparation until the opportunity came.\" How are you preparing to serve?",
       tool: {
@@ -259,8 +239,6 @@ export const ADULTS_DEPTH_1: Record<string, LessonDepth[]> = {
   ],
   "PURP 103": [
     depth({
-      deeper:
-        "Many traditions teach that work is part of human dignity: people were made to cultivate, build, serve and create. Work provides income, but it also provides contribution, community and growth. When work is seen only as survival, it becomes a burden to be endured. When it is seen as contribution, even ordinary tasks gain meaning. This does not mean every job is fulfilling or fair; injustice in the workplace must be addressed. But it does mean that your attitude towards work can transform how you experience it.",
       story:
         "Two cleaners worked at the same hospital in Mbarara. One saw her job as mopping floors for low pay. The other, Agnes, saw herself as protecting patients from infection. She learned which cleaning products worked best, paid special attention to the maternity ward and greeted patients warmly. When the hospital faced an infection outbreak, Agnes's ward had the fewest cases. The hospital administrator asked her to train all cleaning staff. Same job, different meaning. How do you see your work?",
       tool: {
@@ -284,8 +262,6 @@ export const ADULTS_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Alignment between purpose and career is rarely achieved in one leap. For most people, it happens gradually: taking on projects that use your gifts, developing skills in areas you care about, building networks in fields that interest you and making career moves when opportunities arise. Practical realities, such as family responsibilities, economic conditions and limited opportunities, matter. Wise alignment respects these realities while steadily moving towards work that integrates your gifts, values, interests and real-world needs.",
       story:
         "Daniel worked as an accountant in a large company but felt called to support small businesses. He could not afford to quit, so he began volunteering on weekends to help market vendors keep simple records. Over three years, he built a reputation, trained vendors in two markets and developed a simple bookkeeping system. When a microfinance institution needed someone to lead its business support unit, Daniel was the obvious choice. His alignment came through steady steps, not a sudden leap. What step could move you towards greater alignment?",
       tool: {
@@ -309,8 +285,6 @@ export const ADULTS_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Purpose can be expressed through many avenues of work: formal employment, business and entrepreneurship, household stewardship, volunteering and social enterprise. Many adults express purpose through several avenues at once, such as a civil servant who runs a small farm and mentors youth at church. Household work, often unpaid and undervalued, is a profound expression of purpose, shaping the next generation. Recognising all honest avenues frees people from the idea that purpose belongs only to certain careers.",
       story:
         "Rose spent fifteen years as a full-time mother and felt she had \"done nothing\" with her life compared with friends who had careers. A mentor helped her see what she had built: four children who were honest, hardworking and educated, a household budget that had carried the family through hard times and a network of mothers she had supported. Rose began teaching household financial management at her church. She realised her years at home had been rich in purpose. Which avenues of work express your purpose?",
       tool: {
@@ -334,8 +308,6 @@ export const ADULTS_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Career transitions, such as retrenchment, retirement, relocation, industry change or new opportunities, are often stressful and uncertain. Fear can push people towards hasty decisions or paralysis. Value-driven decisions consider not only income but also alignment with purpose, family wellbeing, integrity and long-term growth. Seeking wise counsel, praying or reflecting, analysing options carefully and taking measured steps help navigate transitions well. Many people later recognise that difficult transitions led them to more purposeful work.",
       story:
         "When Paul was retrenched from a telecommunications company at 48, he panicked. His first instinct was to take any job, even one that conflicted with his values. Instead, he took a month to reflect, pray and consult mentors. He realised his strengths in training and customer service and his passion for young people. He started a small business training young people for customer service roles. It was hard at first, but within two years, it was thriving. He said, \"Losing my job forced me to find my work.\" What transition are you facing or anticipating?",
       tool: {
@@ -359,8 +331,6 @@ export const ADULTS_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Excellence is doing your best work consistently, not for applause but because others rely on it. Every task, however ordinary, can become a form of service when done with excellence and care. Excellence also builds reputation, opens opportunities and brings personal satisfaction. It is different from perfectionism, which is driven by fear and often leads to paralysis. Excellence is driven by purpose and care for those you serve, and it includes learning from mistakes.",
       story:
         "A clerk at a land registry office, Mr. Ssemakula, noticed that many families waited months for land documents because files were disorganised. Though not asked, he spent extra time organising files, creating a simple tracking system and explaining procedures patiently to confused citizens. Waiting times in his section fell dramatically. Families began asking specifically for him. He was eventually promoted to head the records unit. He said, \"Every file is a family's future.\" How could excellence transform your ordinary tasks?",
       tool: {
@@ -386,8 +356,6 @@ export const ADULTS_DEPTH_1: Record<string, LessonDepth[]> = {
   ],
   "PURP 104": [
     depth({
-      deeper:
-        "Different traditions understand destiny differently. Many Christians and Muslims believe God has a purpose and plan for each life. Some philosophical traditions speak of potential that seeks fulfilment. Many African cultures speak of a person's path or calling, sometimes recognised by elders. These views share a conviction that life is meaningful and not random. They differ on how much the future is fixed and how much human choices shape it. This module invites you to explore your own beliefs honestly and respectfully, and to notice how they shape your actions.",
       story:
         "Two sisters grew up hearing their grandmother say each child was born with a destiny. Mary understood this as encouragement: her life mattered, so she worked hard to prepare. Joyce understood it as fate: whatever would happen would happen, so she did little. When Mary became a nurse and Joyce struggled with unemployment, Joyce said, \"It wasn't my destiny.\" Mary gently replied, \"Maybe destiny was waiting for you to walk towards it.\" Joyce began a tailoring course the next month. How does your view of destiny shape your actions?",
       tool: {
@@ -411,8 +379,6 @@ export const ADULTS_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Many people of faith speak of waiting on God. Waiting can be passive, doing nothing until something happens, or active, preparing faithfully while trusting for the outcome. A farmer waiting for harvest is not idle; he weeds, guards and tends the crop. Agency is exercised most often in four ordinary areas: how you use your time, your money, your words and your relationships. Purpose is rarely derailed by one big wrong choice. It is more often delayed by thousands of small passive ones, and advanced by thousands of small faithful ones.",
       story:
         "A pastor in Gulu felt called to build a school for children orphaned by the war. He prayed for years but did nothing practical, waiting for a donor to appear. A friend challenged him: \"God may provide, but have you started?\" The pastor began teaching a few children under a tree, organised volunteers and wrote proposals. Local businesses donated materials, and parents contributed labour. Within five years, the school had three classrooms. He said, \"Faith started when I started.\" Where are you waiting when you should be building?",
       tool: {
@@ -436,8 +402,6 @@ export const ADULTS_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "None of us chose our starting point: our family, country, economic situation, health or the events of our childhood. Some starting points are much harder than others, and injustice is real. Yet in every circumstance, there remains some freedom to choose a response. Many people have turned painful beginnings into sources of compassion and purpose. Ownership of response does not mean blaming people for their circumstances; it means recognising and using the freedom that remains.",
       story:
         "Esther lost both parents to illness when she was ten and was raised by an aunt who could barely feed her. She dropped out of school at fourteen. At twenty-five, she started selling vegetables and saving in a village savings group. At thirty, she returned to adult education and learned to read. Today, she runs a successful farm and pays school fees for six orphans in her village. She says, \"My beginning was not my choice. My response was.\" What response is your circumstance inviting?",
       tool: {
@@ -461,8 +425,6 @@ export const ADULTS_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Fatalism, the belief that outcomes are fixed regardless of our actions, can masquerade as faith. Phrases like \"It was not meant to be\" or \"God's will be done\" may express genuine trust, but they can also excuse lack of effort or avoid painful lessons. The test is whether a belief leads to action or passivity. Faith says the future is held in good hands and invites us to act boldly. Fatalism says the future is fixed and invites us to stop trying.",
       story:
         "When Samuel's poultry business failed after disease killed his flock, his first response was, \"It was not meant to be.\" A friend asked, \"What did you learn?\" Samuel reflected and realised he had not vaccinated the birds or sought advice from veterinary officers. He took a course, restarted with a smaller flock and followed proper procedures. His second attempt succeeded. He said, \"I almost let 'not meant to be' stop me from learning what I needed to learn.\" Where might fatalism be blocking your growth?",
       tool: {
@@ -486,8 +448,6 @@ export const ADULTS_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Co-creating your path means holding together trust in a higher purpose and responsible planning. Trust without planning becomes wishful thinking; planning without trust becomes exhausting striving. Purposeful people plan carefully, act courageously and hold outcomes with humility, accepting that closed doors may redirect them. Regular times of reflection or prayer help them review plans, discern direction and adjust. This balance brings both energy and peace.",
       story:
         "Grace felt called to start a counselling centre for women. She wrote a five-year plan, saved money, took courses and built partnerships. She also prayed regularly about her plans. When her first application for land was rejected, she was disappointed but did not give up. A month later, a church offered her space in its compound at a low rent, a better location than she had planned. She said, \"I made my plans, but I held them loosely. The door that closed led me to a better one.\" How are you balancing planning and trust?",
       tool: {
@@ -513,8 +473,6 @@ export const ADULTS_DEPTH_1: Record<string, LessonDepth[]> = {
   ],
   "PURP 105": [
     depth({
-      deeper:
-        "Purpose is your overarching reason for existence, the river that runs through your life. Callings are specific assignments for particular seasons: raising children, leading an organisation, caring for ageing parents or starting a business. Ministry is the practical service that flows from purpose and calling, reaching people's real needs. Understanding these distinctions helps adults navigate life changes: when a season ends, the purpose remains, even as the calling shifts.",
       story:
         "Margaret's purpose was to nurture growth in others. In her twenties, her calling was teaching primary school. In her forties, it was raising her own teenagers and caring for her mother. In her sixties, it was mentoring young mothers in her church. Each season looked different, but the same purpose ran through all of them. When her mother died, Margaret grieved deeply but recognised that her purpose was not over; a new calling was emerging. What season of calling are you in now?",
       tool: {
@@ -538,8 +496,6 @@ export const ADULTS_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Many people associate ministry with churches, mosques or formal religious roles. But service can happen anywhere: in homes, marketplaces, classrooms, clinics, offices and neighbourhoods. A doctor who listens compassionately, a shopkeeper who treats customers fairly, a teacher who believes in struggling students and a neighbour who checks on the elderly are all ministering. Recognising every sphere as a platform for service transforms daily life and multiplies the good done in communities.",
       story:
         "A boda boda rider in Kampala, Kato, decided to treat his work as ministry. He drove safely, charged fair prices and gave free rides to pregnant women going to hospital at night. He kept a small first-aid kit and learned basic first aid. Over the years, he took dozens of women safely to hospital and once saved an accident victim's life. Customers called him \"the good rider\". He said, \"My motorcycle is my pulpit.\" What is your platform for service?",
       tool: {
@@ -563,8 +519,6 @@ export const ADULTS_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "A genuine calling tends to be confirmed in four ways. It persists: it keeps returning over months and years, unlike a passing excitement. Others affirm it: people who know you well recognise it and often name it before you do. It bears fruit: when you try small acts of service in that direction, something good happens. And it brings a deep conviction or peace, even when the cost is real. Be cautious of false signals: guilt, pressure from others, or a desire for recognition can feel like a calling without being one.",
       story:
         "John struggled with alcohol addiction for ten years before recovering through a church programme. He had a gift for speaking, a conviction that everyone deserves a second chance and a deep empathy for people struggling with addiction. These converged into a calling: he began volunteering with a recovery group, then trained as a counsellor and eventually started a rehabilitation programme for young men. He said, \"My worst years became the foundation of my calling.\" Where do your gifts, convictions, empathy and experience meet?",
       tool: {
@@ -588,8 +542,6 @@ export const ADULTS_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Many adults pursue self-fulfilment through career success, wealth or personal achievement, only to find it leaves them empty. Research and wisdom traditions agree that meaning deepens when we serve others. Social impact, contributing to the wellbeing of others and the community, validates and enriches purpose. It also builds connection, as service brings people together. Moving from self-fulfilment to social impact does not mean neglecting your own needs; it means expanding your focus to include others.",
       story:
         "After achieving financial success in real estate, Patrick felt strangely empty. A friend invited him to mentor young entrepreneurs in a youth programme. He began spending two Saturdays a month helping young people develop business plans. Seeing them succeed brought him deeper joy than his own achievements. He later funded a small business incubator. He said, \"I spent twenty years building my business. Now I'm building people, and it's the best work I've ever done.\" How could you move from self-fulfilment to social impact?",
       tool: {
@@ -613,8 +565,6 @@ export const ADULTS_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Compassion is a feeling; stewardship turns it into consistent, sustainable action. Many people volunteer \"whenever I can\", which often becomes rarely or never. Stewardship involves committing specific time, money and skills regularly, building them into your schedule and budget. It also involves sustainability: choosing commitments you can keep long-term, avoiding burnout and growing your capacity gradually. Faithfulness in small, regular service builds trust and prepares you for larger callings.",
       story:
         "Esther wanted to help children in her community but felt overwhelmed by the need. She decided to commit two hours every Saturday to a reading programme at her local primary school and to give five percent of her income to a children's education fund. She kept these commitments for three years. Her consistency earned the trust of the school, which asked her to coordinate the reading programme across the district. She said, \"Small, faithful steps opened bigger doors.\" What regular commitment could you make?",
       tool: {

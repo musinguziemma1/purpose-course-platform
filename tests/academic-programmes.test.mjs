@@ -8,7 +8,7 @@ import {
   academicModuleKey,
   academicSessionDesign,
 } from "../src/lib/academic-programmes.ts";
-import { capstoneBrief, lessonArea, lessonBody, moduleAssignmentBrief } from "../src/lib/curriculum/compose.ts";
+import { CHECK_HEADING, capstoneBrief, lessonArea, lessonBody, moduleAssignmentBrief } from "../src/lib/curriculum/compose.ts";
 
 /** Each programme names its group session after its own delivery format. */
 const GROUP_SESSION = {
@@ -80,15 +80,19 @@ test("every module teaches five complete lessons", () => {
     assert.equal(curriculumModule.content.lessons.length, LESSONS_PER_MODULE, label);
     for (const [index, taught] of curriculumModule.content.lessons.entries()) {
       lessonCount += 1;
-      assert.ok(taught.hook.length >= 60, `${label} lesson ${index + 1} hook`);
-      assert.equal(taught.teaching.length, 2, `${label} lesson ${index + 1} teaching`);
-      assert.ok(taught.teaching.every((paragraph) => paragraph.length >= 200), `${label} lesson ${index + 1} teaching depth`);
       assert.equal(taught.inPractice.length, 3, `${label} lesson ${index + 1} practice examples`);
-      assert.ok(taught.insight.length >= 20, `${label} lesson ${index + 1} insight`);
       assert.ok(taught.practice.length >= 80, `${label} lesson ${index + 1} exercise`);
 
+      const core = curriculumModule.content.core[index];
+      assert.ok(core.objectives.length >= 2 && core.objectives.length <= 4, `${label} lesson ${index + 1} objectives`);
+      assert.ok(core.hook.length >= 120, `${label} lesson ${index + 1} hook`);
+      assert.ok(core.sections.length >= 2 && core.sections.length <= 6, `${label} lesson ${index + 1} sections`);
+      assert.ok(core.sections.every((section) => section.heading.trim() && section.body.length >= 250), `${label} lesson ${index + 1} section depth`);
+      assert.equal(new Set(core.sections.map((section) => section.heading)).size, core.sections.length, `${label} lesson ${index + 1} distinct sections`);
+      assert.ok(core.check.length >= 2 && core.check.length <= 4 && core.check.every((question) => /[?.]"?$/.test(question.trim())), `${label} lesson ${index + 1} checks`);
+      assert.ok(core.insight.length >= 20, `${label} lesson ${index + 1} insight`);
+
       const layer = curriculumModule.content.depth[index];
-      assert.ok(layer.deeper.length >= 300, `${label} lesson ${index + 1} deeper teaching`);
       assert.ok(layer.story.length >= 300 && layer.story.trim().endsWith("?"), `${label} lesson ${index + 1} story ends on a question`);
       assert.ok(layer.tool.steps.length >= 3 && layer.tool.steps.length <= 5, `${label} lesson ${index + 1} tool steps`);
       assert.ok(layer.pitfalls.length >= 2, `${label} lesson ${index + 1} pitfalls`);
@@ -98,6 +102,9 @@ test("every module teaches five complete lessons", () => {
       const body = lessonBody(programme.slug, curriculumModule, index);
       assert.ok(body.includes(`## ${area.title}`), `${label} lesson ${index + 1} is titled by its learning area`);
       assert.ok(!body.includes("undefined"), `${label} lesson ${index + 1} renders cleanly`);
+      assert.ok(core.sections.every((section) => body.includes(`### ${section.heading}\n\n${section.body}`)), `${label} lesson ${index + 1} teaches each strand under its heading`);
+      assert.ok(body.includes(`### ${CHECK_HEADING}`) && core.check.every((question) => body.includes(question)), `${label} lesson ${index + 1} checks understanding`);
+      assert.ok(core.objectives.every((objective) => body.includes(`- ${objective}`)), `${label} lesson ${index + 1} states its objectives`);
       assert.ok(body.includes(layer.story) && body.includes(`: ${layer.tool.name}`), `${label} lesson ${index + 1} renders its depth layer`);
       assert.ok(body.includes(`### ${GROUP_SESSION[programme.slug]}`), `${label} lesson ${index + 1} uses its programme's group session`);
       if (index === 0) assert.ok(body.includes(curriculumModule.introduction), `${label} opens with the module introduction`);

@@ -5,8 +5,6 @@ import { depth } from "../content/helpers";
 export const PEACE_DEPTH_1: Record<string, LessonDepth[]> = {
   "P2P 101": [
     depth({
-      deeper:
-        "Conflict styles are not fixed personality types. Most people lean on one style by habit but can learn the others. Avoiding is wise when a matter is trivial or when safety requires stepping back. Accommodating can protect a relationship over a small issue. Competing is sometimes needed to stop harm. Compromising helps when time is short. Collaborating takes the most effort and usually produces the most lasting peace. Self-awareness means knowing your default and asking, each time, \"Is my usual style the right one for this situation?\"",
       story:
         "Grace chairs her village savings group. Whenever a member questions her records, she raises her voice and reminds everyone how long she has served. After one meeting, a member quietly left the group. That evening Grace wrote down what had happened and noticed a pattern: questions about money made her feel accused of theft, because her late father had once been falsely accused. At the next meeting she said, \"I react strongly to questions about money, and I am working on it. Please keep asking.\" Trust in the group rose. What might change in your own circle if you named one trigger aloud?",
       tool: {
@@ -30,8 +28,6 @@ export const PEACE_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Some lenses come from deep pain. People who have lived through violence, displacement or betrayal may react to small signs of threat as if the old danger had returned. This is a normal human response, not a weakness. A peace leader treats their own wounds and others' with respect: they do not force anyone to relive painful stories, and they know when to point someone towards a counsellor, a health worker or a trusted faith leader. Understanding your lens is personal work, and it is safest done gently and at your own pace.",
       story:
         "Okello and Amina work in the same district office. Okello grew up in a home where silence meant someone was about to be punished. When Amina goes quiet in meetings, he assumes she is angry with him and becomes cold towards her. Amina, raised in a family where people stayed quiet out of respect while they thought, cannot understand why Okello has turned distant. A colleague suggested they each explain what silence meant in their homes. Both laughed with relief. How many conflicts in your life might be two lenses misreading each other?",
       tool: {
@@ -55,8 +51,6 @@ export const PEACE_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Under threat, the body prepares to fight, flee or freeze. The heart races, breathing becomes shallow and clear thinking narrows. This happens in seconds and is not a decision. Regulation works with the body first: slowing the breath tells the nervous system that the danger has passed, and naming the emotion engages the thinking part of the brain. That is why \"calm down\" rarely works as an instruction, but a slow breath, a sip of water or a short walk often does. Peace leaders practise these tools when calm, so they are available when it matters.",
       story:
         "At a burial in Lira, a relative accused Daniel's mother of hiding land titles. Daniel felt his face burn and his fists close. He remembered his practice: he breathed out slowly three times and said to himself, \"I am angry, and I want to protect my mother.\" Then he said aloud, \"This is a day for mourning. Let us sit together next week with the clan elders and the documents.\" The crowd settled. The meeting the following week resolved the matter. What would have happened if Daniel had responded in the first ten seconds?",
       tool: {
@@ -80,8 +74,6 @@ export const PEACE_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Every strength has a shadow when it is overused. Confidence can become domination; patience can become passivity; loyalty can become favouritism; honesty can become harshness. Likewise, many limitations hide a strength: the person who is \"too sensitive\" often notices harm others miss. Mature peace leaders look for this balance in themselves and in teams, placing people where their strengths serve and pairing them with others whose strengths cover their gaps. Peace work is rarely done alone; it is done by teams who know each other well.",
       story:
         "Sarah is a gifted speaker and was asked to mediate between two church committees. Her confidence helped her open the meeting well, but she began to answer for people before they had finished speaking. A quieter member, Peter, noticed and asked if he could summarise each side's view. Afterwards Sarah thanked him and said, \"My strength is speaking. Yours is listening. Let us lead the next session together.\" The committees reached agreement in two meetings. Where could your strength become a weakness if no one balances it?",
       tool: {
@@ -105,8 +97,6 @@ export const PEACE_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Inner peace is not a feeling you wait for; it is built through daily practices. Rest, healthy relationships, prayer or quiet reflection, time outdoors, and limits on news and social media all reduce the background stress that makes people quick to anger. Accountability matters just as much: unresolved guilt and unmade apologies weigh on a person and leak into how they treat others. A peace leader who looks after their wellbeing and keeps short accounts with people becomes a steady presence, and steadiness spreads.",
       story:
         "Moses was a respected youth leader but often snapped at volunteers. A mentor asked him how he was sleeping. Moses admitted he worked two jobs, slept four hours and had not spoken to his brother in a year after a quarrel. Over three months he reduced one job, began walking each morning and visited his brother to apologise for his part. The volunteers noticed first: Moses listened more and shouted less. Nothing in his leadership training had changed; his inner life had. What is your inner life currently giving to the people around you?",
       tool: {
@@ -132,8 +122,6 @@ export const PEACE_DEPTH_1: Record<string, LessonDepth[]> = {
   ],
   "P2P 102": [
     depth({
-      deeper:
-        "Wishing for peace waits for others to act: the government, the elders, the other side. Purpose-led peacebuilding asks a different question: \"What is mine to do?\" This shift is powerful because it turns spectators into participants. It also protects against burnout and despair, because you are not responsible for solving every conflict, only for faithfully doing your part. A clear peace purpose works like a compass: when tension rises, it reminds you which way to move, even when the path is not yet clear.",
       story:
         "After clashes between boda boda riders from two stages in a town in Western Uganda, most residents blamed the police for doing too little. Joseph, a mechanic who repaired motorcycles for both groups, decided his purpose was \"to be a bridge where people already trust me.\" He invited two stage chairmen to sit in his workshop over tea. It took four meetings, but they agreed a shared parking rota. Joseph did not become a politician or an official; he used the place he already stood. Where do people already trust you?",
       tool: {
@@ -157,8 +145,6 @@ export const PEACE_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Painful experiences can become some of the strongest tools for peace, but only when they have been processed. A person who has healed from a loss can sit with others in grief with unusual compassion. A person still raw with anger may unintentionally reopen wounds or take sides. A wise inventory therefore includes not only gifts and values, but also honest attention to what still needs healing. Your wounds are not disqualifications; they are part of the story, and they deserve care before they are put to work.",
       story:
         "Esther fled her home district as a teenager during the insurgency. For years she avoided talking about it. In her forties, after counselling through her church, she began volunteering at a settlement where newly arrived families were struggling with tension between groups. Because she had lived it, families trusted her quickly. She combined her experience with her gift for organising to start a mothers' circle that now meets weekly. What part of your story, already healed or still healing, could one day become a gift to others?",
       tool: {
@@ -182,8 +168,6 @@ export const PEACE_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Formal institutions such as courts, local councils and the police are essential. They enforce rights and settle disputes that communities cannot. But they are slow, costly and often reached only after a conflict has hardened. Everyday peacebuilders work earlier and closer: they notice tension while it is still small, and they rely on relationships rather than authority. The two work best together. A community that resolves most disputes at home and in the neighbourhood leaves institutions free to handle serious cases, and refers serious cases to them without delay.",
       story:
         "In a market in Mbale, two traders, Wanyama and Nasimiyu, quarrelled over a shared stall boundary. Each threatened to go to the council. The market chairlady, Rose, invited both to her stall after closing time and asked each to explain what they needed. Wanyama needed space for his sacks; Nasimiyu needed customers to reach her front. They agreed to move the sacks behind the stall. The council never heard of it. A week later, when a theft occurred, Rose reported it straight to the police. Why did Rose handle the two problems so differently?",
       tool: {
@@ -207,8 +191,6 @@ export const PEACE_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Division often spreads through three channels: rumours that travel faster than facts, language that turns neighbours into \"them\", and the pull to avenge a wrong. Each offers something tempting: belonging, excitement or a sense of justice. Purpose clarity gives you a reason to step out of the current. When you know what you are building, you can afford to pause, check the facts and refuse to pass on harm. In times of tension, especially around elections, land disputes or after a crime, one calm voice can slow a crowd enough for wiser heads to act.",
       story:
         "Before local elections, a voice note spread on a WhatsApp group claiming that supporters of one candidate planned to attack a village. Brian, a teacher, felt fear rise as he listened. Instead of forwarding it, he called the parish chief, who confirmed that no such threat had been reported, and the police, who promised patrols. Brian posted: \"I have checked with the parish chief and police. This message is false. Please do not share it.\" Several members thanked him. Who in your networks has the courage to stop a rumour?",
       tool: {
@@ -232,8 +214,6 @@ export const PEACE_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Your sphere of influence is wider than you think and narrower than you fear. It includes the people who listen to you: family, colleagues, customers, congregation members, online followers and neighbours. Peace work in that sphere does not need a budget or a title, only consistency. Start small enough to be sustainable, such as one conversation, one gathering or one habit, and let trust grow. Over time, small, reliable acts of peace do more than dramatic gestures that cannot be repeated.",
       story:
         "Annet runs a hair salon in Kampala where women from many backgrounds gather and talk. She noticed that conversations often turned to insults about other tribes. She set one simple rule for her salon: \"Here we speak about people as we would want them to speak about our mothers.\" She put up a small sign and gently enforced it. Customers began to repeat the phrase at home. Annet's salon became known as a place of respectful talk. What one rule or habit could make your space a place of peace?",
       tool: {
@@ -259,8 +239,6 @@ export const PEACE_DEPTH_1: Record<string, LessonDepth[]> = {
   ],
   "P2P 103": [
     depth({
-      deeper:
-        "Trust is built slowly and lost quickly. Each kept promise, fair decision and honest explanation adds a small deposit; one discovered lie or act of favouritism can empty the account. In communities recovering from conflict, people watch leaders closely for signs of bias. Even small things, such as who is greeted first or whose complaint is answered, are read as evidence. Ethical leadership is therefore not only about avoiding major wrongs; it is about consistent, visible fairness in everyday decisions.",
       story:
         "When relief food arrived after floods, the LC1 chairman, Mr. Kasozi, could have distributed it quietly through his assistants. Instead he called a village meeting, read out the quantities received and asked residents to help draw up the list of most-affected households. The list was pinned on the trading centre noticeboard. Some complained they were left out; he explained the criteria and added two families who had been missed. Months later, when he needed volunteers to repair the road, nearly everyone came. What did his transparency buy him?",
       tool: {
@@ -284,8 +262,6 @@ export const PEACE_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "The five pillars hold each other up. Honesty without humility can become self-righteous. Transparency without fairness can expose bias rather than prevent it. Accountability without honesty becomes a performance. Impartiality is often the hardest pillar in close-knit communities, where loyalty to family, clan, faith or political side is expected. A peace leader shows respect for those loyalties while making clear that decisions affecting everyone are made by fair rules, applied equally.",
       story:
         "When Pastor Mugisha's nephew applied for the church's school bursary, the committee expected him to approve it. Instead, he stepped out of the decision, asked the committee to score every application using the published criteria and accepted the result: his nephew did not receive the bursary that year. His sister was hurt, and he visited her to explain. Two years later, families from other clans in the parish said that decision was why they trusted the church's programmes. Which pillar was hardest for the pastor, and why?",
       tool: {
@@ -309,8 +285,6 @@ export const PEACE_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Unethical conduct rarely causes conflict immediately. It builds a quiet store of grievance. People who feel cheated, excluded or disrespected may say nothing for years, then respond strongly to an unrelated trigger. This is why some disputes seem to explode \"over nothing\": the visible trigger is small, but the store of grievance is large. Peace leaders learn to look behind the trigger to the history of unfairness, and to address that history honestly rather than only calming the latest incident.",
       story:
         "In a sub-county, road construction jobs went mostly to young men from the councillor's village. Nobody protested formally. Months later, a minor accident involving a project vehicle led to stone-throwing and the burning of equipment. Officials called it hooliganism. A local elder explained differently: \"The stones were thrown months ago, when the jobs were given out.\" A new hiring committee with representatives from each parish was formed, and work resumed without further incident. What hidden grievances might be waiting in your community?",
       tool: {
@@ -334,8 +308,6 @@ export const PEACE_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Private conduct is where character is formed and tested. The way a leader treats people who cannot reward or punish them, such as domestic workers, young people, the poor and strangers, reveals their true values. Communities usually find out: workers talk, neighbours notice, and stories travel. When private conduct contradicts public words, people stop listening. When it matches, even simple words carry great authority, because people know they are backed by a lived life.",
       story:
         "Hajji Ssekandi was known in his town for speeches against corruption at public functions. His housemaid, unpaid for three months, eventually told her church group. The story spread, and at the next event young people heckled his speech. Stung, he paid her in full, apologised to her in front of her mother and changed how he managed his household accounts. A year later, the same young people invited him to speak at their youth forum. What did he have to repair before his public words could matter again?",
       tool: {
@@ -359,8 +331,6 @@ export const PEACE_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Ethical dilemmas are hard because good values compete: loyalty against fairness, compassion against truth, peace now against justice later. There is not always a perfect answer, but there is a better process. Pause before deciding. Consult people who will tell you the truth. Consider who will be affected and who has no voice. Ask which choice you could defend openly in a year's time. And when you have decided, explain your reasons honestly, especially to those who are disappointed.",
       story:
         "Halima was mediating a land dispute between two families. One family, distant relatives of hers, sent her a goat \"as a thank you in advance\". Refusing would offend them; accepting would compromise the mediation. She returned the goat with a respectful message explaining that a mediator must be fair to both sides, and told the other family what had happened. Both families later said that moment convinced them she was fair, and they accepted her proposal. What made Halima's choice harder, and what made it right?",
       tool: {

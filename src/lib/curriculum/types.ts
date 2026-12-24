@@ -21,27 +21,37 @@ export type WorkbookLevel = { source: string; overview: string; modules: Workboo
 export type WorkbookLibrary = Record<string, Record<string, WorkbookLevel>>;
 
 /**
- * A taught lesson for one key learning area, written to move a learner from
- * understanding to practice: an opening that meets them where they live, the
- * teaching itself, what it looks like in real life, one memorable truth and an
- * exercise to do before the next lesson.
+ * What moves a lesson from understanding to practice: three real-life examples
+ * of the idea at work and an exercise to do before the next lesson. The
+ * teaching itself is the lesson's LessonCore.
  */
 export type LessonContent = {
-  hook: string;
-  teaching: string[];
   inPractice: string[];
-  insight: string;
   practice: string;
 };
 
+/** One strand of a lesson's topic, taught under its own heading. */
+export type LessonSection = { heading: string; body: string };
+
 /**
- * What takes a lesson beyond its core teaching, written in the voice and
+ * The core teaching of a lesson, built on the direction its topic sets: what
+ * learners will be able to do, an opening, one section for each strand the
+ * topic names, questions to check understanding and the one truth to keep.
+ */
+export type LessonCore = {
+  objectives: string[];
+  hook: string;
+  sections: LessonSection[];
+  check: string[];
+  insight: string;
+};
+
+/**
+ * What takes a lesson beyond its core teaching into lived practice, written in the voice and
  * session format of its programme: adults' group dialogue, a school peer
  * circle, a YouLead! roundtable or a Purpose-to-Peace dialogue circle.
  */
 export type LessonDepth = {
-  /** A further teaching paragraph that takes the idea one level deeper. */
-  deeper: string;
   /** A short story or case with named people in a familiar setting, ending on a question. */
   story: string;
   /** A named, practical tool: three to five steps learners can follow. */
@@ -67,5 +77,5 @@ export type AuthoredModule = {
   exam: AssessmentItem[];
 };
 
-/** A module's full teaching content: its authored lessons and one depth layer per lesson. */
-export type ModuleContent = AuthoredModule & { depth: LessonDepth[] };
+/** A module's full teaching content: its authored lessons, one core and one depth layer per lesson. */
+export type ModuleContent = AuthoredModule & { core: LessonCore[]; depth: LessonDepth[] };
