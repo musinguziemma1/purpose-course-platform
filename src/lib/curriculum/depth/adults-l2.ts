@@ -5,8 +5,6 @@ import { depth } from "../content/helpers";
 export const ADULTS_DEPTH_2: Record<string, LessonDepth[]> = {
   "PURP 201": [
     depth({
-      deeper:
-        "Purpose discovery usually passes through stages. First comes imitation: admiring others and trying to follow their paths. Then comes questioning: noticing that borrowed paths do not quite fit. Then comes exploration: experimenting, reflecting and paying attention to what energises and drains you. Finally comes clarity, which is rarely complete but becomes steadily sharper. Mentors and role models are valuable guides, but their paths are reference points, not templates. Your purpose must be discerned from your own gifts, story and convictions.",
       story:
         "Charles admired his uncle, a successful lawyer, and studied law to follow in his footsteps. He practised for eight years but felt drained. During a period of reflection, he noticed that the parts of his work he loved were mentoring young lawyers and explaining legal concepts to ordinary people. He began teaching part-time at a law school and running community legal-literacy sessions. He eventually became a full-time lecturer. He said, \"I spent years living my uncle's purpose. Now I'm living mine.\" Whose path have you been trying to follow?",
       tool: {
@@ -30,8 +28,6 @@ export const ADULTS_DEPTH_2: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Purpose often leaves clues in four places. Gifts are abilities you have naturally, often so easily that you take them for granted. Passions are activities and topics you return to again and again. Burdens are problems that trouble you deeply and will not let you go. Defining experiences are moments, often painful, that shaped your convictions. Each clue alone is incomplete, but together they point in a direction. Discovering purpose is like solving a puzzle: the picture emerges as you connect the pieces.",
       story:
         "Agnes listed her clues. Gifts: organising events and encouraging people. Passion: reading and education. Burden: girls dropping out of school because of early pregnancy. Defining experience: her own sister had dropped out at fifteen. Seeing these together, Agnes realised her purpose was connected to keeping girls in school. She started a mentoring programme for teenage girls in her parish, organising monthly sessions with role models. Within three years, the programme had expanded to five schools. What do your clues point to?",
       tool: {
@@ -55,8 +51,6 @@ export const ADULTS_DEPTH_2: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "External expectations come from many sources: parents who hope you will follow a respected career, cultural norms about what men and women should do, peers whose lifestyles set a standard and social media that constantly displays others' success. These voices often come from love or genuine concern, and some carry wisdom. But when they override your calling, you may build a life that looks good but feels empty. Honouring others respectfully while following your authentic calling requires courage, clarity and often careful communication.",
       story:
         "Daniel's parents, who had sacrificed greatly for his education, expected him to become a doctor. He felt called to agriculture and dreamed of modernising farming in his home district. He feared disappointing them. He prepared carefully: he researched successful agribusinesses, wrote a clear plan and explained to his parents how his work would honour their sacrifice by creating jobs and food security. They were hesitant but agreed to support a two-year trial. Today, his farm employs twenty people, and his parents proudly show visitors around. How are external expectations shaping your choices?",
       tool: {
@@ -80,8 +74,6 @@ export const ADULTS_DEPTH_2: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Strengths become purpose when they are pointed at real needs. Many talented people never find purpose because their gifts remain self-focused, and many caring people feel frustrated because they lack the skills to help effectively. The sweet spot is where your strengths meet a need you care about. Finding it requires looking outward: noticing problems in your family, workplace and community, and asking where your particular gifts could make a difference. Small experiments, such as volunteering and offering your skills, help test fit.",
       story:
         "Paul was an IT professional who noticed that many small businesses in his town struggled to reach customers. He also cared about youth unemployment. He started a weekend programme teaching young people to build simple websites and social media pages for local businesses. The businesses grew, the youth earned income and Paul found deep satisfaction. He said, \"My skills were always useful. They became purposeful when I pointed them at a need I cared about.\" Where could your strengths meet a real need?",
       tool: {
@@ -105,8 +97,6 @@ export const ADULTS_DEPTH_2: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "How you practise these habits matters as much as whether you practise them. Journaling is most useful with consistent prompts, such as \"When did I feel most alive this week?\" and \"What frustrated me, and why?\", because consistent prompts make patterns visible. Feedback is most honest when the questions are specific: \"When have you seen me at my best?\" and \"What do you rely on me for?\" invite more useful answers than \"What do you think of me?\" In quiet reflection or prayer, pay attention to what keeps returning: a recurring burden, an idea you cannot shake or a person who keeps coming to mind may be a clue worth following.",
       story:
         "Florence began journaling every Sunday evening, writing about the moment she felt most alive and most drained that week. After three months, she read her entries and noticed a striking pattern: she felt most alive whenever she helped someone solve a family conflict. She asked five friends what they relied on her for; four mentioned her wisdom in relationships. She drew her life map and saw that her own parents' divorce had been a turning point. Clarity emerged: she enrolled in a family counselling course. Which clarity habit could you begin?",
       tool: {
@@ -132,8 +122,6 @@ export const ADULTS_DEPTH_2: Record<string, LessonDepth[]> = {
   ],
   "PURP 202": [
     depth({
-      deeper:
-        "Potential is what you are capable of but have not yet done. Demonstrated capacity is what you have already proven. Many adults underestimate their potential because they judge themselves only by past achievements. But what you have done is the floor of your ability, not the ceiling. Potential is often revealed when circumstances demand more of you, when someone believes in you or when you deliberately stretch yourself. The question is not whether you have potential, but how much of it you will release.",
       story:
         "Rose had worked as a secretary for twenty years and never considered herself a leader. When her organisation's director fell ill, she was asked to manage operations temporarily. She was terrified but accepted. Over six months, she discovered abilities she had never known: negotiating with suppliers, motivating staff and solving complex problems. When the director returned, the board offered Rose a management role. She said, \"I didn't know what I could do until I had to do it.\" What potential might be dormant in you?",
       tool: {
@@ -157,8 +145,6 @@ export const ADULTS_DEPTH_2: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Your inventory includes innate gifts (natural abilities), acquired skills (learned through education and experience), knowledge (what you understand) and opportunities (access to people, places and resources). Many people overlook skills they consider ordinary, such as speaking several languages, managing household budgets or mediating family disputes. Opportunities are also often overlooked: networks, community positions or timing. Taking inventory reveals the unique combination you carry, which no one else holds in quite the same way.",
       story:
         "When Joseph was asked to list his gifts, he wrote only \"good with numbers\". His wife added: \"You speak four languages, you know every farmer in the district, you understand cooperatives and you are trusted by elders.\" Seeing this fuller picture, Joseph realised he was uniquely positioned to help farmers organise marketing cooperatives. He started with one group, using his languages and relationships. Within five years, he was coordinating twelve cooperatives. He said, \"I was sitting on a treasure I didn't know I had.\" What might your inventory reveal?",
       tool: {
@@ -182,8 +168,6 @@ export const ADULTS_DEPTH_2: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Barriers often disguise themselves as virtues. Fear calls itself prudence: \"I'm just being realistic.\" Comfort calls itself contentment: \"I'm grateful for what I have.\" Negativity calls itself honesty: \"I'm only saying what everyone thinks.\" Circumstances call themselves destiny: \"This is my lot in life.\" The real virtues exist, which is why the disguises work. One test helps tell them apart: genuine prudence plans a careful next step, while fear refuses any step. Genuine contentment is at peace while still growing, while comfort avoids growth altogether.",
       story:
         "Grace wanted to start a bakery but feared failure, felt comfortable in her steady job and believed she lacked capital. She addressed each barrier: she started by baking for neighbours on weekends to test the market, joined a savings group to build capital and took a short business course. When her weekend sales grew, she left her job with confidence. Her bakery now supplies three schools. She said, \"Every barrier looked like a wall until I found a door in it.\" Which barrier most restricts your potential?",
       tool: {
@@ -207,8 +191,6 @@ export const ADULTS_DEPTH_2: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Potential is liberated through three main channels. Continuous learning builds knowledge and skills through reading, courses and practice. Mentorship accelerates growth by providing guidance, feedback and wisdom from someone further along. Self-discipline ensures consistent effort, turning occasional bursts into steady progress. Together, these channels transform potential into capacity. None is quick; liberation happens over months and years of faithful practice. But the compounding effect is remarkable: small daily efforts become significant achievements over time.",
       story:
         "At 35, Peter wanted to become a project manager but lacked qualifications. He set aside thirty minutes every weekday morning to study, asked a senior project manager to mentor him monthly and tracked his progress in a notebook. After eighteen months, he passed a professional certification and was promoted. He continued the same routine and, five years later, was leading major projects. He said, \"Thirty minutes a day doesn't seem like much. Over five years, it changed my life.\" What daily practice could liberate your potential?",
       tool: {
@@ -232,8 +214,6 @@ export const ADULTS_DEPTH_2: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Stewardship means treating your abilities as entrusted to you for a purpose beyond yourself. A steward develops abilities faithfully and uses them to serve others. This perspective changes motivation: growth is not only for personal success but preparation for those you are meant to serve. It also brings accountability: neglecting or misusing abilities is a failure of stewardship. Many people of faith see their gifts as given by God, to be used for the good of others. Responsible stewardship turns personal growth into community blessing.",
       story:
         "Esther was a gifted singer who earned good money performing at weddings. She began to feel her gift was meant for more. She started a free music programme for children in her neighbourhood, many of whom had no access to arts education. She continued performing but dedicated two afternoons a week to teaching. Several of her students went on to win national competitions, and one became a music teacher. She said, \"My voice was given to me. Teaching is how I give it back.\" How could your abilities serve others?",
       tool: {
@@ -259,8 +239,6 @@ export const ADULTS_DEPTH_2: Record<string, LessonDepth[]> = {
   ],
   "PURP 203": [
     depth({
-      deeper:
-        "Legacy is often thought of as what we leave behind when we die: wealth, buildings or a famous name. But the most powerful legacies are the impressions we leave in people's lives: values passed on, encouragement given, character modelled. These are built daily, through small actions repeated over years. Every interaction is a legacy moment. This perspective makes legacy urgent and practical: the question is not what you will leave someday, but what you are building today.",
       story:
         "At her grandmother's funeral, Mary listened as dozens of people spoke. No one mentioned her grandmother's possessions. Instead, they spoke of the porridge she shared with hungry children, the prayers she offered for every family in the village and the way she encouraged young mothers. Mary realised her grandmother had built her legacy every single day. On the journey home, Mary asked herself, \"What will people say about me?\" She began calling her own grandchildren every week to encourage them. What legacy are you building today?",
       tool: {
@@ -284,8 +262,6 @@ export const ADULTS_DEPTH_2: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Legacy is built through compounding: small choices repeated over time produce large results. A parent who gives children full attention at meals for twenty years shapes their sense of worth. A professional who keeps small promises builds a reputation for integrity. A leader who consistently prioritises people over convenience shapes an organisation's culture. Negative habits compound too: neglect, broken promises and misplaced priorities accumulate into a legacy of regret. The habits you practise today are writing the story others will tell.",
       story:
         "Two fathers in the same village had very different habits. One spent evenings drinking with friends and rarely spoke with his children. The other came home, ate with his family, helped with homework and talked about values. Twenty years later, the first father's children rarely visited him. The second father's children were successful, close to each other and brought their own children to visit him every weekend. Neither father had made one big decision; their daily habits had compounded. What are your daily habits compounding into?",
       tool: {
@@ -309,8 +285,6 @@ export const ADULTS_DEPTH_2: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Recognition, such as titles, awards, applause and material wealth, is temporary. It fades when you leave a position, when the next achiever arrives or when circumstances change. Lasting contribution is different: lives changed, people developed and communities strengthened continue to bear fruit long after the contributor is gone. Leaders who seek recognition often hoard credit, focus on visible achievements and neglect developing others. Those who seek contribution share credit, invest in people and build things that outlast them.",
       story:
         "A businessman in Kampala built a large company and received many awards. But he made all decisions himself and trained no successors. When he died, the company collapsed within three years. Another businesswoman built a smaller company but invested in training her staff, shared ownership with key employees and funded scholarships. After she retired, her company continued to thrive, and her scholarship recipients became doctors, engineers and teachers. Which kind of legacy are you building?",
       tool: {
@@ -334,8 +308,6 @@ export const ADULTS_DEPTH_2: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "The three pillars are most visible in moments of crisis. People rarely remember who attended their celebrations, but they never forget who showed up at the hospital, the funeral or the time they lost their job. Small, consistent rituals also create lasting memory: a weekly call to an ageing parent, an annual visit to a former teacher, a habit of writing notes of encouragement. What makes these investments memorable is that they are made when they are inconvenient. Showing up when it costs you something is what turns kindness into legacy.",
       story:
         "When Mr. Ochieng, a retired headteacher, turned seventy, former students organised a celebration. Over two hundred people came. They spoke of how he remembered their names years later (relationships), how he refused bribes for admissions (character) and how he paid fees for poor students from his own salary (service). Many were now leaders in their fields. One said, \"He built more than a school; he built us.\" Which pillar of remembrance do you most need to invest in?",
       tool: {
@@ -359,8 +331,6 @@ export const ADULTS_DEPTH_2: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Wanting a legacy is not enough; it must be scheduled. Daily pressures, such as work, emergencies and distractions, easily crowd out legacy-building activities. Aligning today with tomorrow requires a clear legacy vision, regular reminders and specific habits built into your calendar. Quarterly reviews help check alignment and adjust. This turns legacy from a vague hope into a practical plan. Your Level 2 output, a written Personal Legacy Vision with Alignment Habits, makes this concrete.",
       story:
         "Charles wrote his legacy vision: \"I want to be remembered as a faithful husband, an engaged father and a mentor to young men.\" He placed it on his bathroom mirror. He added three legacy habits to his calendar: a weekly date with his wife, Saturday mornings with his children and monthly mentoring sessions with two young men. Each quarter, he reviewed how faithfully he had kept them. After a year, his wife said their marriage had never been stronger, and the young men he mentored had both found jobs. What legacy habits will you schedule?",
       tool: {
@@ -386,8 +356,6 @@ export const ADULTS_DEPTH_2: Record<string, LessonDepth[]> = {
   ],
   "PURP 204": [
     depth({
-      deeper:
-        "A purpose statement is a short, clear expression of your purpose that guides daily decisions. It serves three main functions. As a compass, it points you in the right direction when choices arise. As a filter, it helps you decide what to accept and decline. As an anchor, it steadies you during difficult seasons. Without a statement, purpose remains vague and easily crowded out. With one, you have a tool you can use every day to evaluate opportunities, set priorities and remember why you started.",
       story:
         "Annet was invited to join four committees in one month. Each seemed worthwhile, and she felt guilty saying no. She read her purpose statement: \"To use my gifts of teaching and encouragement to help young women lead with confidence.\" Only one committee, a girls' mentorship programme, fitted her statement. She accepted it and declined the others. A year later, she had made a real impact in that programme instead of spreading herself thin across four. She said, \"My statement gave me permission to say no.\" How might a purpose statement guide your decisions?",
       tool: {
@@ -411,8 +379,6 @@ export const ADULTS_DEPTH_2: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Each block should be backed by evidence from your life, not only by aspiration. If you write \"compassion\" under Who I am, you should be able to name times you acted with compassion when it cost you something. If you write \"teaching\" under What I bring, others should already come to you to learn. The block most adults find hardest is What I contribute, because it requires naming a specific group of people and a specific change. Precise verbs help: \"equip\", \"restore\", \"protect\" and \"build\" say far more than \"help\". Where evidence is thin, your statement may be describing who you hope to become; that is honest too, as long as you know the difference.",
       story:
         "Joseph struggled to write his statement. He started with: \"To help people.\" His facilitator asked him to work through the blocks. Who are you? \"A man of faith committed to justice and honesty.\" What do you bring? \"Gifts of analysis, speaking and mediation.\" What do you contribute? \"Helping communities resolve land disputes fairly.\" Combined: \"As a man of faith committed to justice, I use my gifts of analysis and mediation to help communities resolve land disputes fairly and peacefully.\" Joseph read it aloud and felt it was truly his. What would your three blocks contain?",
       tool: {
@@ -436,8 +402,6 @@ export const ADULTS_DEPTH_2: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Most weak statements fail in one of four ways. Too broad: \"to help people\" could describe anyone. Too narrow: \"to be the best accountant at my firm\" ends when the job ends. Too grandiose: \"to end poverty in Africa\" is so large it discourages rather than guides. Too borrowed: it sounds like a slogan, a sermon or your mentor's statement rather than your own voice. A useful test is the job-change test: if you lost your current job tomorrow, would your statement still be true? If not, it may describe a role rather than a purpose.",
       story:
         "In a group session, Grace shared her draft: \"To be a blessing to others and fulfil my destiny.\" The group asked: Which others? What kind of blessing? How would this help you decide anything? Grace revised it several times. Her final version: \"To use my gifts of nursing and compassion to support elderly people in my community to live with dignity and joy.\" The group agreed it was clear, memorable and actionable. Grace said, \"My first draft was a nice sentence. This one is a tool.\" How does your draft measure up?",
       tool: {
@@ -461,8 +425,6 @@ export const ADULTS_DEPTH_2: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Clarity is carved through revision. First drafts are usually vague, long or borrowed. Effective drafting involves writing several quick versions, highlighting the strongest phrases, replacing general words with specific ones and testing drafts with trusted people. Feedback from a spouse, mentor or friend helps reveal whether the statement truly sounds like you. Expect several rounds of revision; each one cuts away what is not truly you. Your Level 2 output is a drafted and refined statement.",
       story:
         "Peter wrote five drafts in ten minutes. He highlighted phrases that resonated: \"equipping young men\", \"integrity and hard work\" and \"breaking cycles of poverty\". He combined them into a draft and shared it with his wife and mentor. His wife said, \"You left out your faith; it's central to who you are.\" His mentor said, \"'Young men' is broad; you mostly work with school leavers.\" After two more revisions, Peter's statement read: \"As a man of faith, I equip school leavers with integrity and practical skills to break cycles of poverty in their families.\" How many revisions will your statement need?",
       tool: {
@@ -486,8 +448,6 @@ export const ADULTS_DEPTH_2: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "A purpose statement becomes powerful when it shapes real decisions: setting annual goals that express it, establishing boundaries that protect it and building daily commitments that live it out. Some decisions will be difficult, such as declining lucrative opportunities that conflict with your purpose or investing time in unglamorous work that serves it. Reading your statement daily, reviewing goals quarterly and sharing it with accountability partners keeps it active. Over time, your statement becomes less a sentence you read and more a life you live.",
       story:
         "After finalising her statement, \"to equip first-generation students to finish school and lead with integrity\", Esther set three annual goals: mentor ten students, start a scholarship fund and train five teachers in mentoring. When a lucrative consulting offer would have consumed her weekends, she declined. She read her statement every morning and reviewed her goals quarterly with a friend. By year's end, she had mentored twelve students, raised funds for three scholarships and trained six teachers. She said, \"My statement stopped being words and started being my life.\" What decisions will your statement shape?",
       tool: {
@@ -513,8 +473,6 @@ export const ADULTS_DEPTH_2: Record<string, LessonDepth[]> = {
   ],
   "PURP 205": [
     depth({
-      deeper:
-        "Dominion, in many faith traditions, refers to the responsibility given to humanity to care for and steward the world. It is not domination, control or exploitation. It begins with self-mastery: governing your own emotions, habits, finances and conduct. It extends to responsible care for your sphere of influence: family, work, community and environment. Walking in dominion means taking ownership of what has been entrusted to you, caring for it faithfully and leaving it better than you found it.",
       story:
         "James was a successful businessman but had a violent temper at home, and his family lived in fear. After attending this programme, he recognised that true dominion begins with ruling yourself. He sought counselling, learned to manage his anger and apologised to his wife and children. He also began managing family finances more transparently and caring for his employees' wellbeing. A year later, his wife said, \"Our home is finally a place of peace.\" His business also improved, as staff felt more valued. Where do you most need self-mastery?",
       tool: {
@@ -538,8 +496,6 @@ export const ADULTS_DEPTH_2: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Power is the ability to influence outcomes. Everyone has some power: parents over children, supervisors over staff, leaders over communities, the wealthy over the poor. Power can be used to build or to harm. Stewards use power with integrity, transparency and service, empowering others to grow. Those who misuse power dominate, humiliate, exploit or hoard control. Signs of misuse include fear in those you lead, lack of honest feedback and decisions that benefit you at others' expense.",
       story:
         "A district official, Mr. Kato, controlled all decisions in his office, shared no information and punished anyone who questioned him. Staff were afraid, and the office performed poorly. When he was transferred, his successor, Mrs. Akello, shared information openly, involved staff in decisions and developed their skills. Within a year, the office's performance improved dramatically, and staff who had been silent began contributing ideas. Same office, same power, different stewardship. How are you using the power you hold?",
       tool: {
@@ -563,8 +519,6 @@ export const ADULTS_DEPTH_2: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Telling a transformation story well takes care. Be honest without being graphic: listeners need to understand the struggle, not relive every detail. Protect others in your story; you can describe how you were hurt without naming or shaming those who hurt you, especially family members. Keep the growth section in the present tense, because transformation is ongoing and nobody is finished. Prepare two versions: a two-minute version for a conversation and a longer one for a group or a talk. Make the impact section concrete, naming the people and change you are working towards, so that your story ends with direction rather than just reflection.",
       story:
         "Moses shared his story at a youth event. Roots: \"I grew up in poverty, dropped out of school and spent years drinking and gambling.\" Growth: \"A mentor believed in me. I returned to school, found faith and learned a trade. Through this programme, I've discovered my gift for encouraging others.\" Future impact: \"I'm starting a programme to help young men leave addiction and build productive lives.\" Several young men approached him afterwards, saying his story gave them hope. What are the three parts of your story?",
       tool: {
@@ -588,8 +542,6 @@ export const ADULTS_DEPTH_2: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Ripples do not always spread smoothly. When one person changes, the people around them sometimes resist at first: a spouse may doubt the change will last, old friends may feel judged, relatives may say, \"Who do you think you are now?\" This resistance is normal, because your change unsettles familiar patterns. Ripples spread best through patience and visible results rather than preaching. People are rarely persuaded by being told to change; they are persuaded by watching someone they know live differently, consistently, over time. Humility matters too: a transformed person who looks down on others stops the ripple.",
       story:
         "When Agnes learned financial discipline through her savings group, she began budgeting and saving. Her children learned to save from watching her. Her husband, initially sceptical, joined her savings group. Neighbours noticed the family's improved situation and asked Agnes to teach them. She started a new savings group with twenty women. Within five years, the village had six savings groups, and families had built better homes and paid school fees. One woman's transformation had rippled through a whole community. Where might your transformation ripple?",
       tool: {
@@ -613,8 +565,6 @@ export const ADULTS_DEPTH_2: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Once your story becomes known, a quiet pressure arrives: the pressure to appear finished. People who share their transformation can feel they must never struggle again. In reality, setbacks will come. When they do, honesty strengthens your story rather than ruining it, because it shows that growth is real and ongoing. Stay accountable to people who know the private version of your life. And know when not to share: when someone is in fresh pain, your story can help, but only if it serves them and does not shift the attention to you.",
       story:
         "After completing Level 2, Florence was invited to share her story at a women's conference. She spoke humbly about her past struggles with depression and her journey to purpose. Afterwards, a young woman approached her in tears, saying she was struggling with the same feelings. Florence did not just give advice; she connected the woman with a counsellor and checked on her weekly. Months later, the young woman was thriving. Florence said, \"My story opened the door. My life kept it open.\" How will you live and share your story?",
       tool: {

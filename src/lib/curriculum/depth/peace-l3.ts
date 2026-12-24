@@ -5,8 +5,6 @@ import { depth } from "../content/helpers";
 export const PEACE_DEPTH_3: Record<string, LessonDepth[]> = {
   "P2P 202": [
     depth({
-      deeper:
-        "Communities that draw only on one group's experience miss much of their own wisdom. Elders carry memory and local knowledge; youth bring energy and new skills; women often understand household needs and early signs of tension; people with disabilities see barriers others overlook; newcomers bring practices that may solve old problems. Treating diversity as an asset means actively seeking these perspectives, not simply allowing them. It also means recognising that some groups have been silenced for so long that they need an explicit invitation and time before they speak.",
       story:
         "A sub-county planning a new market asked only traders' leaders for advice. A disability rights group, invited late, pointed out that the planned steps and narrow lanes would exclude wheelchair users and parents with prams. A group of refugee women suggested a covered area for selling vegetables, as they had used in their home country. The revised design served more people and attracted more customers. The engineer admitted, \"We would have built a market for half the community.\" Whose voice is missing from decisions in your community?",
       tool: {
@@ -30,8 +28,6 @@ export const PEACE_DEPTH_3: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Tolerance is the minimum: people put up with each other without violence. Inclusion goes further: everyone has a fair chance to participate, contribute and influence decisions. Belonging goes further still: people feel they are truly part of the community, valued and missed when absent. Social cohesion is what holds a community together when it faces stress, such as drought, economic shock or political tension. Communities with strong cohesion weather those storms; communities that only tolerate their members tend to fracture along their old fault lines.",
       story:
         "In a town in West Nile that hosts many refugees, host residents and refugees used to live side by side but separately. A youth group started a joint savings and football club open to both. At first, members sat with their own groups. Over a year, they began attending each other's weddings and funerals, and a refugee member was elected treasurer. When tensions rose over firewood collection, club members from both groups met with leaders and helped agree a fair arrangement. What moved this community from tolerance to belonging?",
       tool: {
@@ -55,8 +51,6 @@ export const PEACE_DEPTH_3: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Exclusion often begins with small things that feel harmless to those doing them: jokes, stereotypes, assumptions about who is capable. These normalise disrespect. Over time they shape decisions about jobs, leadership and resources, creating patterns that benefit some groups and disadvantage others. People on the receiving end experience not only material loss but humiliation, and humiliation is one of the most powerful drivers of conflict. Peace leaders pay attention to the small signs as well as the big decisions.",
       story:
         "In a school in Kasese, students from one ethnic group were regularly teased about their accent. Teachers saw it as harmless fun. Over a term, those students stopped answering in class, their grades fell and two dropped out. A new teacher noticed and raised it at a staff meeting. The school started a campaign about respect for all languages and invited parents from different groups to share stories at assembly. The teasing reduced and the students' participation returned. What did the \"harmless\" jokes cost?",
       tool: {
@@ -80,8 +74,6 @@ export const PEACE_DEPTH_3: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Inclusion rarely happens by accident; it must be built into how things are done. The timing of meetings, the language used, the venue, who chairs, who speaks first, and how decisions are recorded all affect who can participate. Inclusive leaders make deliberate choices about these. They also challenge discriminatory norms, such as the expectation that women should not speak in public meetings or that youth should only listen. Challenging norms is done most effectively with respect, through example and by involving respected allies, rather than by shaming.",
       story:
         "A parish development committee in Kabale noticed that women rarely spoke in meetings, though they made up half the members. The chairman, Mr. Twinomujuni, changed three things: meetings moved from the afternoon market day to Sunday after church, small group discussions came before the full meeting, and a woman co-chaired each session. Within three months, women proposed and led a successful school feeding project. Older men who had been sceptical began to praise the change. Which of the three changes do you think mattered most?",
       tool: {
@@ -105,8 +97,6 @@ export const PEACE_DEPTH_3: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Bridges between divided groups are built most effectively through shared activity rather than talk alone. When people work side by side towards a common goal, such as cleaning a market, building a classroom, running a savings group or playing on the same team, they experience each other as individuals rather than as representatives of the other side. Researchers call this the contact effect: positive, cooperative contact under fair conditions reduces prejudice. Bridges also need maintenance: regular activities, shared celebrations and quick responses when trust is tested.",
       story:
         "After a violent incident between two neighbouring communities in Bundibugyo, relations froze. A group of church and mosque leaders proposed a joint project to repair the road that both used to reach the market. Volunteers from both sides worked together every Saturday for two months. They shared meals, learned each other's names and eventually laughed together. When the road was finished, the communities held a joint celebration. A year later, when a new dispute arose, people already knew whom to call. What made the road more than a road?",
       tool: {
@@ -132,8 +122,6 @@ export const PEACE_DEPTH_3: Record<string, LessonDepth[]> = {
   ],
   "P2P 203": [
     depth({
-      deeper:
-        "Conflict resolution and transformation work on different time scales. Resolution focuses on the immediate dispute: stopping the fighting, reaching an agreement and restoring calm. Transformation looks at the longer story: the patterns of relationship, the structures that create unfairness and the cultural attitudes that keep conflict alive. Both are needed. Stopping violence saves lives today, but without transformation, the same conflict will return in a new form. Peace leaders ask two questions in every situation: \"How do we stop the harm now?\" and \"What needs to change so this does not happen again?\"",
       story:
         "Every dry season, herders and farmers in one parish clashed over cattle entering gardens. Each year, local leaders brokered a truce: compensation was paid, and calm returned until the next season. A peace committee finally brought both groups together to discuss the pattern. They mapped grazing routes, agreed seasonal corridors marked by trees, set up a joint committee to handle incidents quickly and held an annual meeting before the dry season. The clashes stopped. What was the difference between the yearly truce and the new arrangement?",
       tool: {
@@ -157,8 +145,6 @@ export const PEACE_DEPTH_3: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "A conflict analysis done by one side is usually a story about the other side's faults. Joint analysis, done together with the parties, is more accurate and more powerful: each side hears the other's understanding of events, discovers grievances they did not know existed and often finds shared interests hidden beneath their positions. The process itself builds trust. It requires careful facilitation, ground rules and a commitment that the analysis is for understanding, not for assigning blame.",
       story:
         "Two youth groups in a Kampala suburb had fought several times. A facilitator brought five members from each group together over three sessions to draw a conflict map. They listed actors (including politicians who paid youth to disrupt rallies), triggers (football matches, elections), history (a death three years earlier) and resources (control of a car-washing spot). Seeing the map, both groups realised outsiders were using them. They agreed to share the car-washing spot and refuse payment from politicians. What did they see together that they could not see alone?",
       tool: {
@@ -182,8 +168,6 @@ export const PEACE_DEPTH_3: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Positions are what people say they want; interests are why they want it. Two people demanding the same orange may have different interests: one wants the juice, the other the peel. When negotiation stays at the level of positions, it becomes a tug-of-war where one side's gain is the other's loss. Exploring interests opens up options that meet both sides' needs. Separating people from the problem keeps relationships intact during hard negotiations, and objective criteria, such as fair standards, laws or expert advice, help decide between options without either side losing face.",
       story:
         "A school and a neighbouring church disputed a strip of land. The school wanted it for a playground; the church wanted it for parking. Each held firm. A mediator asked when each needed it. The school needed it on weekdays from 8 to 5; the church needed it on Sundays and for weddings on Saturdays. They agreed to share the land: a playground surface that cars could park on at weekends. Both contributed to the cost. What made the solution possible?",
       tool: {
@@ -207,8 +191,6 @@ export const PEACE_DEPTH_3: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Agreements made by a few leaders on behalf of others often fail, because those who live with the consequences had no voice in shaping them. Ownership grows when affected people help analyse the problem, generate options and decide on solutions. This takes more time, but it creates agreements that people defend because they are theirs. Including elders brings legitimacy; including women and youth brings practical knowledge and helps ensure the agreement addresses everyone's needs. Open review before finalising an agreement allows concerns to surface while they can still be addressed.",
       story:
         "A district negotiated a water-sharing agreement between two villages through their LC chairmen alone. Within weeks, women who collected water ignored it because the agreed hours clashed with their farm work. A second process brought together women, youth, elders and leaders from both villages. The women proposed early morning and evening hours; youth volunteered to maintain the tap. The new agreement held for years. Why did the second agreement succeed where the first failed?",
       tool: {
@@ -232,8 +214,6 @@ export const PEACE_DEPTH_3: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Trust after conflict is rebuilt in small steps, through kept promises over time. Agreements should therefore include clear, achievable commitments, named people responsible, dates and a way to check progress. Early-warning check-ins, such as regular meetings or a small committee, catch problems while they are still small. When a commitment is broken, a quick, fair response protects the whole agreement. Celebrating milestones reminds everyone what has been achieved and why it matters.",
       story:
         "After a dispute over a fishing area on Lake Kyoga, two landing sites signed an agreement on fishing zones and net sizes. They formed a joint committee that met on the first Monday of every month. When a fisherman from one site was caught using illegal nets in the shared zone, the committee met within two days, applied the agreed penalty and reported back to both communities. Fishermen from both sides said the quick response made them trust the agreement more. What would have happened if the committee had waited?",
       tool: {
@@ -259,8 +239,6 @@ export const PEACE_DEPTH_3: Record<string, LessonDepth[]> = {
   ],
   "P2P 204": [
     depth({
-      deeper:
-        "Mobilisation is the process of moving a community from concern to collective action. It usually involves raising awareness of a shared problem, building belief that change is possible, organising people into groups with clear roles and supporting them to act. External partners, such as government, NGOs or donors, can help, but communities that wait passively for rescue often find help arrives late or not at all. When communities own the problem and the solution, results are more sustainable, and partners are more willing to support them.",
       story:
         "In a trading centre in Kitgum, residents complained for years about youth gangs but waited for police action. A group of mothers decided to act. They met with the police, local leaders and youth themselves. Together they started an evening football programme, a skills training group and a community watch. Within a year, reported incidents had dropped and several former gang members were helping run the football programme. The police later supported the initiative with a regular patrol. What changed when residents stopped waiting?",
       tool: {
@@ -284,8 +262,6 @@ export const PEACE_DEPTH_3: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Advocacy seeks to change policies, decisions or social norms. Constructive peace advocacy does this without creating new enemies. It begins with clear evidence about the problem, presents practical solutions rather than only complaints, addresses decision-makers respectfully and builds alliances. It chooses messengers who are trusted by the audience, such as respected elders, faith leaders or affected people themselves. And it avoids language that demonises opponents, because the goal is not to win a fight but to achieve a change that lasts.",
       story:
         "Youth in a Lira suburb wanted the municipal council to create a recreation centre to reduce idleness and violence. Instead of protesting, they collected data on incidents, surveyed 200 young people about their needs and prepared a short proposal with a budget. They asked a respected retired headteacher to present it with them. The council allocated an unused building and asked the youth to help run it. What made their advocacy effective?",
       tool: {
@@ -309,8 +285,6 @@ export const PEACE_DEPTH_3: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "No single group can build peace alone. Stakeholder mapping helps identify who has influence, who is affected, who supports peace and who might resist it. Coalitions bring together different strengths: faith leaders bring moral authority, local councils bring official support, schools reach families, savings groups (such as CESAs) bring organisation and resources, and statutory offices bring legal backing. Good coalitions agree a shared goal, clear roles and fair decision-making, and they share credit generously.",
       story:
         "A peace committee in a district struggling with land disputes mapped stakeholders and found that clan leaders, the land office, churches and savings groups were all working separately. They formed a coalition. Clan leaders identified disputes early, churches hosted dialogues, the land office provided documents and surveyors, and savings groups funded small costs. Within two years, the number of land cases reaching the courts fell sharply. What did the coalition achieve that no single member could?",
       tool: {
@@ -334,8 +308,6 @@ export const PEACE_DEPTH_3: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Many community initiatives start with enthusiasm and fade within months. Participation is sustained when people trust the leaders, see progress, feel valued and share responsibility. Quick wins, small, visible successes early on, build belief. Transparent communication about money and decisions builds trust. Rotating roles prevents burnout and develops new leaders. Recognition, even a simple public thank-you, matters greatly to volunteers. Leaders who listen to feedback and adjust plans show that participants' voices count.",
       story:
         "A peace club in Soroti started with fifty members and dropped to twelve within six months. The remaining members asked those who had left why. Common answers were: \"We never knew what was happening,\" \"The same people decided everything,\" and \"Nothing seemed to change.\" The club introduced monthly updates on a noticeboard, rotated committee roles every six months and organised a quick-win activity, a market clean-up, within a month. Membership grew back to forty. Which change do you think made the greatest difference?",
       tool: {
@@ -359,8 +331,6 @@ export const PEACE_DEPTH_3: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "A good community peace initiative is specific, realistic and measurable. It names a clear issue, targets a defined group, uses resources the community has or can easily obtain and sets indicators that show whether it is working. Indicators can be simple: number of participants, number of disputes resolved, reduction in reported incidents or stories of changed behaviour. A plan should also consider risks, such as resistance or safety concerns, and how to address them, and include a timeline and a way to review and improve.",
       story:
         "A group of young graduates in Hoima noticed rising tension between youth from two villages over jobs at a new oil project. They designed a small initiative: monthly dialogue evenings with a meal, a joint skills-sharing group and a WhatsApp group moderated to stop rumours. They set three indicators: attendance, the number of rumours corrected and reported fights. After six months, attendance was steady at sixty, twenty rumours had been corrected and no fights had been reported. They used these results to secure support from a local company. Why did their indicators matter?",
       tool: {

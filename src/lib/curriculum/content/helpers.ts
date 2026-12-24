@@ -1,4 +1,4 @@
-import type { AssessmentItem, LessonContent, LessonDepth } from "../types";
+import type { AssessmentItem, LessonContent, LessonCore, LessonDepth } from "../types";
 
 /** FNV-1a: a small, stable string hash, so an item's answer position never changes between syncs. */
 function stableHash(text: string): number {
@@ -33,8 +33,11 @@ export const q = (
   return { prompt, options: rotated, correctIndex: target, explanation };
 };
 
-/** A taught lesson for one key learning area. */
+/** A lesson's real-life examples and practice exercise; its teaching is in ../core. */
 export const lesson = (content: LessonContent): LessonContent => content;
 
-/** The depth layer for one lesson: deeper teaching, a story, a tool, pitfalls and group questions. */
+/** The depth layer for one lesson: a story, a tool, pitfalls and group questions. */
 export const depth = (layer: LessonDepth): LessonDepth => layer;
+
+/** The core teaching of one lesson: objectives, opening, a section per strand of its topic, checks and insight. */
+export const core = (lesson: LessonCore): LessonCore => lesson;

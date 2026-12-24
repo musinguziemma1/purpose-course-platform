@@ -5,8 +5,6 @@ import { depth } from "../content/helpers";
 export const YOULEAD_DEPTH_3: Record<string, LessonDepth[]> = {
   "YL 301": [
     depth({
-      deeper:
-        "Leadership operates at different levels. At the lowest level, people follow because they have to: the leader holds a position. Higher up, people follow because they want to: they trust the leader. Higher still, they follow because of what the leader has done for the team: results. At the highest level, they follow because the leader has helped them grow and become leaders themselves. Coercion may produce short-term compliance, but only influence earned through relationship and example produces lasting commitment.",
       story:
         "Two supervisors at a factory in Jinja managed similar teams. Mr. Wasswa gave orders, threatened penalties and checked constantly. His team worked when he was present and slowed when he left. Ms. Nakato learned her team's names and challenges, explained the reasons behind decisions and worked alongside them during busy periods. Her team met targets even when she was away. When a promotion came, the company chose Ms. Nakato. Which supervisor was truly leading?",
       tool: {
@@ -30,8 +28,6 @@ export const YOULEAD_DEPTH_3: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "A building is only as strong as its foundation. In leadership, the foundation is values: integrity, fairness, accountability and respect. When pressures come, such as temptations, conflicts, crises or opportunities for personal gain, values hold the leader steady. Leaders without a clear foundation make decisions based on convenience, popularity or fear, and their teams cannot predict what they will do. Leaders with strong foundations are predictable in the best sense: people know they will act rightly.",
       story:
         "Esther led a youth cooperative that received a large government grant. A local politician offered to help with paperwork if she gave contracts to his relatives. Esther refused, explaining that all contracts would go through open bidding, as the cooperative's constitution required. The politician was angry and spread rumours about her. But members trusted her because they had seen her apply the same rules to everyone, including her own cousin, who had lost a bid. The cooperative thrived. What values form your leadership foundation?",
       tool: {
@@ -55,8 +51,6 @@ export const YOULEAD_DEPTH_3: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Servant leadership turns the usual picture of leadership upside down. Instead of the team serving the leader, the leader serves the team: removing obstacles, providing resources, developing people and putting their wellbeing ahead of personal comfort or status. This does not mean being weak or avoiding decisions. Servant leaders make hard decisions, but they make them for the good of those they serve. Servanthood builds deep loyalty, because people know the leader genuinely cares about them.",
       story:
         "During a community health campaign in a remote district, the team leader, Dr. Achieng, could have stayed in the comfortable district hotel. Instead, she slept in the same simple lodgings as her volunteers, ate with them and walked the same long distances. When a volunteer fell sick, she covered his shifts herself. The team worked with exceptional dedication, reaching more households than any other team. A volunteer said, \"She served us, so we served the community with all our hearts.\" How could you serve those you lead?",
       tool: {
@@ -80,8 +74,6 @@ export const YOULEAD_DEPTH_3: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "It is normal to start leading with mixed motives; few people begin with entirely pure ones. Motives reveal themselves in tests: how you react when someone else gets the credit, when you lose a position, when your service goes unnoticed or when a shortcut would benefit you privately. These moments show what you were really leading for. Motives can be purified over time, especially through serving faithfully in roles that bring no recognition and by staying accountable to people who know you well and will tell you the truth.",
       story:
         "When Joseph was nominated for chairman of his district youth council, he felt excited about the title, the allowances and the recognition. His mentor asked, \"If there were no allowance and no title, would you still want to serve these young people?\" Joseph reflected honestly and realised he did care about youth unemployment but had been distracted by status. He accepted the role with a renewed focus, refused an expensive car allowance and directed funds to skills training. His credibility grew. What are your real motives for leading?",
       tool: {
@@ -105,8 +97,6 @@ export const YOULEAD_DEPTH_3: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "The definition, foundation, heart and motives of leadership are tested most clearly when personal interest conflicts with service. Will you choose the option that benefits you or the one that serves those you lead? In the roundtable, you discuss a real or realistic dilemma, identify which element is hardest for you and agree a personal leadership principle with your accountability partner. These moments of conflict reveal your true leadership more than any speech or title.",
       story:
         "In a YouLead! roundtable in Kampala, Grace presented a dilemma: as leader of a youth savings group, she was offered a loan at a lower interest rate than other members. Accepting would benefit her family, but it would be unfair. Peers asked: How does this fit your definition of leadership? Your foundation values? Your servant heart? Your motives? Grace decided to decline and propose a fair loan policy for everyone. She wrote her personal leadership principle: \"I will never use my position for advantages others cannot access.\" What principle will guide you?",
       tool: {
@@ -132,8 +122,6 @@ export const YOULEAD_DEPTH_3: Record<string, LessonDepth[]> = {
   ],
   "YL 302": [
     depth({
-      deeper:
-        "Accountability is not only a personal virtue; it needs structures. Clear roles, written commitments, regular progress reports, open financial records and safe feedback channels make accountability normal rather than personal. Leaders shape the culture most by modelling it: asking in public, \"What could I have done better?\" There is an important difference between a blame culture and an accountability culture. Blame asks, \"Who did this?\" and looks for someone to punish. Accountability asks, \"What happened, and how do we fix it?\" and looks for learning. Teams that fear blame hide problems; teams that practise accountability surface them early.",
       story:
         "A youth-led recycling project in Mukono missed its collection target by forty percent. The coordinator, Simon, could have blamed bad weather or lazy volunteers. Instead, he presented the results honestly to the team and sponsors: \"I underestimated the transport costs and planned poorly. Here's what I've learned and what we'll change.\" The sponsors appreciated his honesty and renewed their support. Team members began sharing their own mistakes openly. The next quarter, the project exceeded its target. How transparent are you about your results?",
       tool: {
@@ -157,8 +145,6 @@ export const YOULEAD_DEPTH_3: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Many young leaders try to do everything themselves: they are the hero who rescues every project. This leads to exhaustion, bottlenecks and teams that never grow. Teamwork multiplies impact by combining different strengths, perspectives and energies. Effective teams share clear goals, trust each other, have defined roles and take collective responsibility for results. Leaders build such teams by involving members in setting goals, assigning roles by strength and celebrating success together.",
       story:
         "Brian founded a youth tutoring programme and did everything himself: recruiting tutors, scheduling sessions, raising funds and teaching. After a year, he was exhausted and the programme was stuck at thirty students. A mentor suggested he build a team. Brian recruited four volunteers, asked each about their strengths and gave them clear roles: scheduling, fundraising, tutor training and community outreach. Within a year, the programme served two hundred students. Brian said, \"I stopped being the hero and started building heroes.\" Where are you trying to do it all yourself?",
       tool: {
@@ -182,8 +168,6 @@ export const YOULEAD_DEPTH_3: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Passion is deep enthusiasm and conviction about a cause. It fuels resilience when things get hard and is contagious, sparking commitment in others. But passion must be genuine; people quickly detect forced enthusiasm. Passion also needs to be connected to the people served: reminding the team of whose lives will be changed keeps motivation alive. And passion needs balance; without wisdom and self-care, it can lead to burnout or reckless decisions.",
       story:
         "Volunteers at a youth reading programme in Fort Portal were losing motivation after months of difficult work. The leader, Annet, invited a former student, Daniel, to speak. Daniel described how learning to read had helped him finish school and get a job. The volunteers were moved to tears. Annet then shared her own reason for starting: her younger brother had dropped out because he could not read. The team's commitment was renewed. What genuine passion drives your leadership?",
       tool: {
@@ -207,8 +191,6 @@ export const YOULEAD_DEPTH_3: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Courage in leadership involves three forms. Moral courage: refusing to participate in wrongdoing, even when pressured. Relational courage: addressing difficult issues honestly with team members. Decisional courage: making timely decisions when the outcome is uncertain. Each is uncomfortable, but avoiding them damages the team. Courageous leaders prepare carefully, speak respectfully, seek support when the risk is high and accept that some people may be disappointed.",
       story:
         "A project officer at an NGO, Sarah, was instructed by her manager to inflate beneficiary numbers in a donor report. She refused politely, explaining that she could not sign a false report. She also raised the issue through the organisation's whistleblowing policy. It was a frightening time, and she worried about losing her job. An investigation followed, the manager was disciplined and the organisation strengthened its reporting systems. Sarah was later promoted. What form of courage does your leadership require right now?",
       tool: {
@@ -232,8 +214,6 @@ export const YOULEAD_DEPTH_3: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Under pressure, teams need accountability to stay honest, teamwork to stay united, passion to stay motivated and courage to stay on the right path. In the roundtable, you present a real team challenge and receive feedback, practise a courageous conversation through role-play and agree review dates for your action plan. This integration helps you see how the four qualities work together and where you need to grow.",
       story:
         "In a YouLead! roundtable in Mbale, Ivan presented a challenge: his youth football club was losing members because of conflicts between the coach and players. Peers asked: How are you holding people accountable? How united is the team? What is the team's passion? What courageous conversation is needed? Ivan role-played a conversation with the coach. He then held the real meeting, agreed new team rules with players and coach together and set monthly reviews. Membership stabilised within two months. What team challenge could you bring?",
       tool: {
@@ -259,8 +239,6 @@ export const YOULEAD_DEPTH_3: Record<string, LessonDepth[]> = {
   ],
   "YL 303": [
     depth({
-      deeper:
-        "Good communication also means choosing the right channel. Difficult news should be shared face to face, not by WhatsApp. Instructions and agreements should be confirmed in writing. Praise is best given in public and correction in private. Important messages need repetition, because people usually need to hear something several times before it sticks. And the only way to know whether you have been understood is to check: ask people to say back, in their own words, what they understood and what they will do.",
       story:
         "A youth group in Gulu planned a community event, but members kept arriving at different times and bringing the wrong materials. The leader, Patrick, realised he had communicated plans only verbally in rushed meetings. He began holding short planning meetings where he first listened to concerns, then summarised decisions, assigned clear responsibilities and sent a written summary on WhatsApp afterwards. The next event ran smoothly. Members said they finally understood what was expected. How clearly do you communicate?",
       tool: {
@@ -284,8 +262,6 @@ export const YOULEAD_DEPTH_3: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Every leader has a sweet spot, where their strengths, passions and experience combine, and blind spots, areas of weakness they may not see. Effective leaders know both. They focus their energy where they are strongest and build teams that cover their weaknesses. They also help team members discover and use their strengths. Admitting a weakness is not a sign of poor leadership; it shows self-awareness and invites others to contribute, building a stronger team.",
       story:
         "Charles was a visionary youth leader who inspired people but struggled with budgets and detailed planning. His projects often ran over budget. He admitted this weakness at a team meeting and asked Lydia, a detail-oriented accountant, to manage finances. He also ran a strengths exercise where each member shared what they did best. Roles were reassigned accordingly. The team's next project finished on time and within budget. Charles said, \"My weakness became Lydia's opportunity to shine.\" What is your sweet spot, and what are your blind spots?",
       tool: {
@@ -309,8 +285,6 @@ export const YOULEAD_DEPTH_3: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Example is the most powerful leadership tool. Teams copy what leaders do far more than what leaders say. If a leader arrives late, the team will too. If a leader admits mistakes, the team feels safe to do the same. If a leader works hard during difficult tasks, the team follows. The gap between a leader's words and deeds is quickly noticed and erodes credibility. Leaders close this gap by modelling the behaviours they expect, especially punctuality, integrity, humility and hard work.",
       story:
         "The leader of a youth construction cooperative, Kato, insisted on safety rules, but he often skipped wearing a helmet himself. Workers followed his example, and an accident occurred. Kato was shaken. He apologised to the team, began wearing full safety gear every day and was the first to arrive for safety briefings. Within weeks, compliance across the team rose dramatically. He said, \"My instructions meant nothing until my example matched them.\" Where does your example contradict your instructions?",
       tool: {
@@ -334,8 +308,6 @@ export const YOULEAD_DEPTH_3: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Teams can easily become busy without making progress. Meetings, reports and activities fill the calendar, while the mission drifts. Effective leaders protect focus by identifying the vital few actions that drive real results and saying no to busywork. A simple practice is to agree the team's three most important actions each week and review monthly whether activities still align with the mission. Cancelling meetings or tasks that do not add value frees energy for what matters.",
       story:
         "A youth NGO in Kampala held weekly meetings, produced many reports and ran several small activities, but its main goal, helping young people find jobs, was not improving. A new director, Ruth, asked: \"What three actions most directly help young people find jobs?\" The team identified employer partnerships, skills training and job-readiness coaching. They cancelled two programmes that were not advancing the mission and focused resources on the three actions. Job placements tripled within a year. What busywork is distracting your team?",
       tool: {
@@ -359,8 +331,6 @@ export const YOULEAD_DEPTH_3: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Communication, strengths, example and priorities work together to turn team challenges into achievements. In the roundtable, you work on a real team assignment: mapping members' strengths to tasks, drafting a clear communication plan and committing to a personal example pledge for the project's duration. This integration prepares you to lead real projects with clarity, focus and credibility.",
       story:
         "In a YouLead! roundtable in Masaka, a group of four leaders worked on a shared assignment: organising a youth career fair. They mapped strengths: Grace was a strong communicator, Joseph was organised, Halima had business contacts and Peter was creative. They drafted a communication plan with weekly updates and clear deadlines. Each made an example pledge, such as always meeting deadlines. They agreed three priorities: securing employers, attracting youth and organising logistics. The fair attracted twenty employers and five hundred young people. What assignment could your roundtable take on?",
       tool: {
@@ -386,8 +356,6 @@ export const YOULEAD_DEPTH_3: Record<string, LessonDepth[]> = {
   ],
   "YL 304": [
     depth({
-      deeper:
-        "Vision is a clear, inspiring picture of a better future. It answers: Where are we going, and why does it matter? A strong vision is specific enough to guide decisions, inspiring enough to motivate people and shared enough that others feel ownership. Leaders develop vision by understanding current realities, imagining what could be and involving others in shaping the picture. They then communicate it repeatedly, through stories and examples, until it becomes part of the team's identity.",
       story:
         "In a village in Kasese, youth unemployment was high and many young people had left for the city. A young leader, Moses, shared a vision at a community meeting: \"In five years, every young person in this village will have a skill, a savings group and a reason to stay.\" He described it vividly: tailoring shops, poultry farms and a busy youth centre. People were inspired. Elders donated land, and youth formed groups. Five years later, much of the vision had become reality. What vision could unite people in your community?",
       tool: {
@@ -411,8 +379,6 @@ export const YOULEAD_DEPTH_3: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Not all practice is equal. Repeating what you already do well feels comfortable but adds little. Deliberate practice breaks leadership into specific sub-skills, such as opening a meeting, summarising a discussion, giving corrective feedback or chairing a disagreement, and works on one at a time, just beyond your comfort zone, with quick feedback. A simple after-action review makes every assignment a lesson: What was supposed to happen? What actually happened? Why was there a difference? What will I do differently next time? Leaders who ask these four questions after every task improve far faster than those who simply gain years of experience.",
       story:
         "Agnes dreamed of becoming a community leader but felt unprepared. Her mentor suggested she practise with small assignments: chairing her church youth meeting, organising a neighbourhood clean-up and leading a savings group discussion. After each task, she spent ten minutes writing what worked and what she would change. She met her mentor monthly. After two years, when she was elected to the parish council, she was ready. She said, \"I didn't become a leader overnight. I practised every week.\" What small assignment could you practise this month?",
       tool: {
@@ -436,8 +402,6 @@ export const YOULEAD_DEPTH_3: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Leaders often measure success by visible markers: titles, recognition, social media followers or the size of events. But the true measure of leadership is the difference made in others' lives: problems solved, people uplifted and communities strengthened. Choosing projects for their community benefit rather than their visibility, measuring outcomes rather than activities and telling stories of real impact keep leaders focused on what matters. This also builds credibility, because people value leaders who deliver real change.",
       story:
         "Two youth groups in a district received similar funding. The first held large, well-publicised events with politicians and media. The second quietly trained thirty young people in tailoring and helped them start businesses. A year later, the first group had many photos but few lasting results. The second group's members were earning income and training others. When new funding was available, donors chose the second group. What difference are you making, beyond visibility?",
       tool: {
@@ -461,8 +425,6 @@ export const YOULEAD_DEPTH_3: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Hope is not wishful thinking or denial. It is realistic optimism: honest about present difficulties but confident that things can improve, and backed by practical steps forward. When communities face discouragement or crisis, such as job losses, disasters, violence or illness, people look to leaders for hope. Leaders offer it by acknowledging pain, sharing stories of others who overcame similar challenges and outlining clear first steps. Hope is contagious, and it gives people the energy to act.",
       story:
         "After floods destroyed crops and homes in a village in Bududa, residents felt hopeless. A young leader, Joseph, called a community meeting. He acknowledged the loss and grief honestly. Then he shared a story of a nearby village that had recovered after similar floods. He proposed three first steps: a shared food store, a volunteer rebuilding team and contact with district disaster officials. People began to organise. Within months, homes were being rebuilt and new crops planted. How can you offer hope to people facing discouragement?",
       tool: {
@@ -486,8 +448,6 @@ export const YOULEAD_DEPTH_3: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Leadership reaches its fullness when vision, practice, impact and hope serve a real community need. In this final roundtable of the programme, you present your community challenge and vision, break your initiative into 90 days of practical steps and agree how you will measure impact and communicate hope. This prepares you for your Level 3 capstone and your continued journey as a leader. The roundtable becomes a launching pad for real community change.",
       story:
         "In the final YouLead! roundtable in Arua, Fatuma presented her vision: a youth-led recycling initiative to reduce plastic waste and create jobs. Peers helped her break it into 90 days: weeks 1–4, community consultations and recruiting volunteers; weeks 5–8, setting up collection points; weeks 9–12, selling recycled materials and reporting results. She agreed to measure kilograms collected and income generated, and to share monthly stories of progress. Her accountability partner committed to monthly check-ins. Six months later, the initiative employed eight young people. What community challenge will your 90-day plan address?",
       tool: {

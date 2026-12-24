@@ -5,8 +5,6 @@ import { depth } from "../content/helpers";
 export const SCHOOLS_DEPTH_1: Record<string, LessonDepth[]> = {
   "PURP 101": [
     depth({
-      deeper:
-        "Purpose is not the same as a job. A job is something you do; purpose is the reason behind what you do. Two people can do the same job with very different purposes. One driver only wants to finish the trip; another wants every passenger to arrive safely. You do not need to know your whole purpose now. You discover it step by step, by paying attention to what you enjoy, what you are good at and what problems make you want to help.",
       story:
         "Brian, in Senior Two, used to say school was pointless. One holiday, his grandmother fell sick, and he spent weeks helping the nurse at the health centre near their village. He noticed how she calmed frightened patients and explained medicines clearly. When school opened, Brian asked his biology teacher how he could become a clinical officer. His marks in science began to rise, not because he was forced, but because he now had a reason. What could give your schoolwork a reason?",
       tool: {
@@ -30,8 +28,6 @@ export const SCHOOLS_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Peer pressure is not always loud. Sometimes it is a look, a joke or the fear of being left out. Drifting often happens slowly: one small choice after another, made without thinking. Intentional living starts with noticing. When you stop and ask, \"Do I really want to do this, or am I just following?\", you take back control. Having a few clear values, and friends who share them, makes it much easier to swim against the current when you need to.",
       story:
         "In Primary Seven, Sharon's friends started skipping the evening preps to watch films in a dormitory. At first she joined them because she did not want to seem proud. After her mock exam results dropped, she sat down and wrote what she wanted for herself: to pass PLE well and join a good secondary school. The next evening, she told her friends, \"I'm going to prep. Come with me.\" Two of them did. By the final exams, the three were revising together. What made it easier for Sharon to choose differently?",
       tool: {
@@ -55,8 +51,6 @@ export const SCHOOLS_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Clues to your identity can come from many places: the subjects you look forward to, the activities that make you lose track of time, the compliments people give you, the things that make you angry because they are unfair, and the dreams you think about when you are alone. Sometimes other people notice your strengths before you do. That is why it helps to ask teachers, parents and friends what they see in you. Your identity grows as you grow, so keep collecting clues.",
       story:
         "Peter thought he had no talents because he was not top of the class or good at football. His teacher asked everyone to ask three people, \"What am I good at?\" His mother said he was patient with his younger siblings. His friend said he always fixed broken radios. His teacher said he asked thoughtful questions. Peter wrote these down and realised they pointed to a strength in solving problems and helping people. He joined the science club and found he loved building things. What might others see in you that you have not noticed?",
       tool: {
@@ -80,8 +74,6 @@ export const SCHOOLS_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Living with purpose at school is not about being perfect or the most popular. It is about choosing your actions on purpose. It shows in how you use your time, how you treat people who cannot do anything for you, and how you react when things go wrong. Teachers, classmates and younger pupils notice these choices. Over time, they build a reputation, and a reputation can open doors, such as being chosen as a prefect, being trusted with responsibility or receiving a recommendation.",
       story:
         "In Senior One, Aisha noticed a new student, Grace, sitting alone at break every day because she had transferred from another district and spoke little English. Aisha started sitting with her and helping her with notes. Other students joined them. Months later, when the school needed a student to help welcome new pupils, the teachers chose Aisha. She had not been trying to impress anyone; she had simply lived her values every day. What small choice could you make at school this week that reflects who you want to be?",
       tool: {
@@ -105,8 +97,6 @@ export const SCHOOLS_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Good questions help you think more deeply than quick answers. \"Who am I?\" invites you to look at your character, not just your name or class. \"What difference can I make?\" invites you to look outward at the needs around you. Other powerful questions include \"What do I want people to say about me?\", \"What problems do I care about?\" and \"Who can help me grow?\" Asking these questions regularly, and writing your answers down, helps you see how much you are growing.",
       story:
         "In Primary Six, Joseph's class wrote letters to themselves answering \"Who am I?\" and \"What difference can I make?\" The teacher kept the letters. Two years later, in Senior One, she posted them back to each student. Joseph laughed at what he had written: \"I want to be famous on TV.\" Now his answer was different: \"I want to help children in my village get clean water.\" He realised how much his thinking had grown. What would you write in a letter to yourself today?",
       tool: {
@@ -132,8 +122,6 @@ export const SCHOOLS_DEPTH_1: Record<string, LessonDepth[]> = {
   ],
   "PURP 102": [
     depth({
-      deeper:
-        "Different families and faiths explain human worth in different ways. Many believe each person is created by God and carries God's image; others believe every person has dignity simply because they are human. Either way, worth is given, not earned. A practical step is to notice the voice in your head after a bad result or an embarrassing moment. Does it say \"I'm useless\"? Try speaking to yourself the way you would speak to a friend who had the same result: kindly, honestly and with hope for next time.",
       story:
         "Mary was top of her class until Senior Three, when she fell to fifteenth position. She felt worthless and stopped speaking in class. Her aunt sat with her and asked, \"Are you still kind? Still honest? Still hardworking?\" Mary said yes. Her aunt said, \"Then you are still Mary. Your position changed, not your value.\" Mary began to see her marks as information about what to improve, not a verdict on her worth. Her results slowly recovered. What would you say to a friend who feels worthless after a bad result?",
       tool: {
@@ -157,8 +145,6 @@ export const SCHOOLS_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Each pillar has a test moment, a time when it is hardest to keep. Honesty is tested when the truth will get you into trouble. Integrity is tested when you are sure no one will find out. Respect is tested when you are angry or someone is rude to you first. Empathy is tested when the person who is hurting is not your friend or is unpopular. Responsibility is tested when something goes wrong and it would be easy to blame someone else. If you know your test moments in advance, you can decide now what you will do when they come.",
       story:
         "During a maths test, the teacher left the room. Daniel saw his classmates opening their notebooks. He was tempted because he had not revised well. He kept his notebook closed and did his best. He scored 48%, and many of his classmates scored above 80%. Later, the teacher discovered the cheating and asked everyone to redo the test. Daniel scored 65% on the second test because he had used the time to revise. More importantly, the teacher now trusted him completely. Which pillar did Daniel show?",
       tool: {
@@ -182,8 +168,6 @@ export const SCHOOLS_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "A reputation is what people expect from you based on what you have done before. It is built slowly, through many small actions, and it can be damaged quickly. Gossip, unkind words and unreliable behaviour damage a reputation. Kind speech, teamwork and keeping promises build it. The good news is that a damaged reputation can be repaired, but it takes time and consistent change. Your reputation affects whether teachers trust you with responsibility and whether friends feel safe with you.",
       story:
         "In Senior Two, Samuel was known as the class clown who never finished group work. When the class chose prefects, nobody voted for him. Hurt, he decided to change. For a whole term, he did his share of group work, stopped making jokes about others and arrived on time. At first, classmates did not believe he had changed. By the next year, his group asked him to lead their science project. How long do you think it takes to change a reputation?",
       tool: {
@@ -207,8 +191,6 @@ export const SCHOOLS_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Adding value means making a positive difference wherever you are, even in small ways. You do not need money, a title or special skills. You can add value by helping a classmate, encouraging someone who is struggling, keeping your classroom clean, helping at home or greeting people warmly. People who add value are noticed and trusted. More importantly, adding value helps you discover your gifts, because you learn what kind of help you enjoy giving and what you are good at.",
       story:
         "Esther lived in a boarding school and noticed that the younger pupils often cried at night because they missed home. She started a short storytelling time before bedtime in their dormitory. Soon other older girls joined her. The matron noticed that the younger girls were happier and more settled. Esther had not been asked to do it; she simply saw a need and offered what she had. What need do you see around you that you could help with?",
       tool: {
@@ -232,8 +214,6 @@ export const SCHOOLS_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Character is built through habits: small actions repeated until they become automatic. A habit has three parts: a reminder (something that triggers the action), the action itself and a reward (a good feeling or result). For example, the reminder could be your alarm, the action could be praying or reflecting for five minutes, and the reward could be feeling calm. Starting with one small habit and practising it daily is better than trying to change everything at once.",
       story:
         "Moses kept arriving late for morning lessons, and teachers called him lazy. He decided to build one habit: preparing his uniform and books every night before sleeping. The reminder was brushing his teeth; the action was laying out his things; the reward was a calm morning. Within three weeks, he was arriving on time every day. Then he added a second habit: reviewing his notes for ten minutes after supper. What one small habit could make a big difference for you?",
       tool: {
@@ -259,8 +239,6 @@ export const SCHOOLS_DEPTH_1: Record<string, LessonDepth[]> = {
   ],
   "PURP 103": [
     depth({
-      deeper:
-        "Many students choose careers only because they pay well or because parents insist. Money and family advice matter, but a career chosen only for money can feel empty, and one chosen only to please others may not fit you. A purposeful career connects what you are good at, what you enjoy and what the world needs. It can also change over time. Many people do several jobs in their lifetime, but the same purpose, such as helping, building, healing or teaching, can run through all of them.",
       story:
         "Grace's parents wanted her to become a doctor because doctors earn respect. Grace liked science, but what she loved most was drawing and designing. A careers teacher helped her explore architecture, which combined science, maths and design. Grace showed her parents how architects design hospitals, schools and homes that serve communities. They agreed she could follow that path. Grace now works hard in physics and art. How can you talk with your parents about careers you are interested in?",
       tool: {
@@ -284,8 +262,6 @@ export const SCHOOLS_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Thinking about careers early does not mean deciding your future now. It means using your school years to explore. When you have even a rough idea of what you might enjoy, your subjects feel more meaningful, you work harder and you can make better choices when selecting subjects for O-Level, A-Level or vocational training. You can explore by reading, asking adults about their work, visiting workplaces, joining clubs and trying new activities during holidays.",
       story:
         "In Senior Two, Isaac had no idea what he wanted to do. During the holidays, his uncle took him to his carpentry workshop. Isaac enjoyed measuring and designing furniture. Back at school, he paid more attention in maths and joined the technical drawing class. When choosing subjects for Senior Three, he chose physics, maths and technical drawing, hoping to study engineering or construction. One holiday visit gave his studies a new direction. What workplace could you visit this holiday?",
       tool: {
@@ -309,8 +285,6 @@ export const SCHOOLS_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "The Career Compass has four directions: interests (what you enjoy), abilities (what you do well), values (what matters to you) and needs (what your community requires). A career that matches only one direction may not satisfy you. For example, you may enjoy music but not have the ability yet, or you may be good at maths but not enjoy accounting. Where all four meet, you find careers that are enjoyable, possible, meaningful and useful. Abilities can also be developed through practice.",
       story:
         "Agnes loved animals (interest), was good at biology (ability), cared about families who depended on livestock (value) and knew that many farmers in her village lost cattle to disease (need). Her compass pointed to veterinary medicine. She did not know any vets, so her teacher helped her contact one at the district office. The vet invited her to spend a day with him during the holidays. Agnes returned more determined than ever. Where does your compass point?",
       tool: {
@@ -334,8 +308,6 @@ export const SCHOOLS_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Employers often say they value certain skills as much as exam results: communication, teamwork, problem-solving and reliability. These are built outside the classroom too, through clubs, sports, debates, chores at home and helping in a family business. The most important skill of all may be learning how to learn: asking good questions, finding information in books, libraries and safe online sources, and practising until you improve. Many jobs that will exist when you finish school have not been invented yet, so the ability to keep learning will matter more than any single subject.",
       story:
         "During the long holiday after Senior Four, Kevin had nothing to do. Instead of sitting at home, he asked a neighbour who ran a computer shop to teach him basic computer skills in exchange for cleaning the shop. By the end of the holiday, he could type, use spreadsheets and design posters. When he joined Senior Five, he helped teachers type exam papers and earned money designing posters for school events. How could you use your next holiday to build a skill?",
       tool: {
@@ -359,8 +331,6 @@ export const SCHOOLS_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "The world of work is changing quickly. Many jobs that exist today did not exist twenty years ago, such as mobile money agents, app developers and solar technicians. Growing areas in East Africa include modern agriculture and agribusiness, renewable energy, information technology, tourism, construction and healthcare. Often the most successful people combine a traditional, honest profession with new ideas: a farmer who uses a phone app to find buyers, a tailor who sells designs online or a mechanic who learns to repair electric motorcycles. Respecting every career and staying curious about new ones gives you more options.",
       story:
         "In a careers day at a school in Mbarara, students expected to hear only from doctors and lawyers. The school also invited a farmer who had become a successful poultry business owner, a woman who ran a tailoring school and a mechanic who trained young people. Students were surprised to learn how much these people earned and how many lives they changed. Several students who had felt ashamed of their interest in farming or tailoring began to talk proudly about their dreams. Which careers do you think deserve more respect?",
       tool: {
@@ -386,8 +356,6 @@ export const SCHOOLS_DEPTH_1: Record<string, LessonDepth[]> = {
   ],
   "PURP 104": [
     depth({
-      deeper:
-        "Many people believe God or a higher purpose has a plan for their lives. Others believe that each person has natural potential waiting to be developed. In both views, destiny is like a seed: it holds great possibility, but it needs care to grow. A mango seed has a tree inside it, but without soil, water and sunlight, it will not become a tree. Your destiny needs effort, learning, good choices and the support of others to grow into what it could be.",
       story:
         "Two brothers in Jinja were both told by their grandmother that they were born to be leaders. The older brother believed it would happen automatically, so he did not work hard at school or serve others. The younger brother began leading small groups at church, helping in class and learning from community leaders. Years later, the younger brother was elected guild president at university, while the older one was still waiting for his \"destiny\" to arrive. What made the difference between them?",
       tool: {
@@ -411,8 +379,6 @@ export const SCHOOLS_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "You make hundreds of choices every day: when to wake up, what to say, who to spend time with, how to use your phone and whether to do your homework. Each small choice seems unimportant, but together they shape who you become. Free will means you have the power to choose. With that power comes responsibility. You cannot control everything that happens to you, but you can choose how you respond. Wise choices open doors; careless choices can close them.",
       story:
         "Joan and her friend Rose both loved singing. Joan practised every evening, joined the school choir and asked the music teacher for feedback. Rose believed she was naturally talented and did not need to practise. When the school held auditions for a national music competition, Joan was chosen to lead the group. Rose was disappointed and asked Joan how she had improved so much. Joan said, \"I chose to practise, even when I did not feel like it.\" What choices are you making with your talents?",
       tool: {
@@ -436,8 +402,6 @@ export const SCHOOLS_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "When a stone is thrown into a pond, ripples spread outward. Your choices work the same way. Reading every day improves your vocabulary, which helps you in every subject, which improves your results, which opens opportunities for further study. Choosing friends who drink or use drugs may lead to trouble with school, family and health. Choosing to eat well, sleep enough and exercise improves your concentration and mood. The ripples from today's choices can reach far into your future.",
       story:
         "In Senior One, Patrick started reading one newspaper article every day in the library. At first it was hard, but he kept going. By Senior Three, his English had improved so much that he joined the debate club. In Senior Five, he won a regional debate competition and was offered a scholarship to a leadership programme. When asked how it started, he said, \"With one article a day.\" What small daily habit could start a ripple in your life?",
       tool: {
@@ -461,8 +425,6 @@ export const SCHOOLS_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Excuses protect us from feeling uncomfortable, but they also keep us stuck. \"I'm bad at maths\" stops you from practising. \"My family is poor\" stops you from looking for creative solutions. \"If it is meant to be, it will happen\" stops you from preparing. Replacing excuses with action does not mean ignoring real challenges. It means asking, \"What can I do about this, even if it is small?\" Every challenge has at least one thing you can control.",
       story:
         "Henry's family could not afford textbooks, and he often said he could not do well because of that. One day, his teacher asked, \"What can you do anyway?\" Henry made a plan: he borrowed books from the library, studied with a friend who had textbooks and listened carefully in class. He also asked the teacher for past papers. His results improved, and the school later gave him a bursary for books. What excuse could you replace with action?",
       tool: {
@@ -486,8 +448,6 @@ export const SCHOOLS_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Faith and action are like two wings of a bird; both are needed to fly. Faith gives you hope, confidence and meaning, especially in difficult times. Action gives you skills, progress and results. Someone with faith but no action may wait for things to happen. Someone with action but no faith may give up when things get hard. Together, they help you keep going. Whatever your faith tradition, you can combine trust in a good future with daily discipline and wise choices.",
       story:
         "Before her final exams, Fatuma prayed every morning for success. She also made a revision timetable, attended every class and joined a study group. When she felt anxious, she prayed and then returned to her revision. A classmate, Ruth, also prayed for success but did not revise, believing her prayers were enough. When the results came, Fatuma passed well, and Ruth was disappointed. Fatuma told her, \"I prayed as if everything depended on God, and I worked as if everything depended on me.\" What does faith plus action look like for you?",
       tool: {
@@ -513,8 +473,6 @@ export const SCHOOLS_DEPTH_1: Record<string, LessonDepth[]> = {
   ],
   "PURP 105": [
     depth({
-      deeper:
-        "We usually judge ourselves by our intentions but others judge us by our actions. You may intend to be kind, but if you never help anyone, others will not see kindness. A helpful question is: \"If someone followed me for a whole week without me knowing, what would they say I value?\" Their answer would come from small, ordinary moments: how you speak to younger children, what you do with your free time, whether you keep promises. Living purposefully means making sure those small, visible actions tell the same story as your intentions.",
       story:
         "Simon said he valued family, but he often argued with his parents and refused to help at home. One day his younger sister asked, \"Why do you say you love us but never help?\" Simon felt ashamed. He decided to show his value through action: he began fetching water every morning, helping his sister with homework and greeting his parents respectfully. His parents noticed and began trusting him with more responsibility. How can people see your values in your actions?",
       tool: {
@@ -538,8 +496,6 @@ export const SCHOOLS_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Consistency means doing the right thing again and again, not just once. It is what turns good intentions into strong character and excellent results. A student who studies a little every day usually performs better than one who studies a lot just before exams. A friend who is always kind is trusted more than one who is kind only sometimes. Consistency is not exciting, but it is powerful. The secret is to keep habits small enough that you can do them even on difficult days.",
       story:
         "Before her UCE exams, Christine set a goal: revise for thirty minutes every evening, no matter what. Some evenings she was tired or there was a power cut, so she revised by torchlight or for just ten minutes. Her friends crammed for long hours in the last two weeks. Christine felt calm during the exams because she had covered everything gradually. She later said, \"It wasn't one big effort. It was many small ones.\" What could you do consistently, even on bad days?",
       tool: {
@@ -563,8 +519,6 @@ export const SCHOOLS_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Why do people behave differently in different places? Sometimes it is the audience: we behave well where we want to impress. Sometimes it is the reward: good behaviour at school earns marks and praise, while at home it may go unnoticed. Sometimes it is tiredness: after a long day, home is where we let our guard down. And sometimes we feel safe enough with family to be rude, because we know they will still love us. Understanding why you behave differently is the first step to becoming the same person everywhere.",
       story:
         "Diana was a prefect at school and known for her good behaviour. But at home, she was rude to her mother and refused to help. When her mother visited the school and heard teachers praise Diana, she said, \"I wish I knew that girl at home.\" Diana was embarrassed. She realised she had been living two lives. She began helping at home and speaking kindly to her family. Her mother later told the teachers, \"Now I know the girl you were talking about.\" Are you the same person in every place?",
       tool: {
@@ -588,8 +542,6 @@ export const SCHOOLS_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "Moods change like the weather. Some days you feel motivated; other days you feel tired, bored or discouraged. If you only act when you feel like it, you will not get far. Self-discipline means doing what you have committed to, even when you do not feel like it. It grows with practice, like a muscle. Helpful tricks include starting with just five minutes, removing distractions (such as putting your phone in another room) and reminding yourself why the commitment matters.",
       story:
         "Collins joined the school football team and committed to training every Tuesday and Thursday. After a few weeks, he started skipping when it rained or when he felt tired. The coach reminded him, \"Champions train on days they don't feel like it.\" Collins decided to go even on difficult days, just for the first ten minutes. Usually he stayed for the whole session. By the end of the season, he was the team's most improved player. What commitment do you need to keep, even when you do not feel like it?",
       tool: {
@@ -613,8 +565,6 @@ export const SCHOOLS_DEPTH_1: Record<string, LessonDepth[]> = {
       ],
     }),
     depth({
-      deeper:
-        "A commitment is a promise you make to yourself or others. Writing it down makes it clearer and harder to forget. Tracking it shows your progress and helps you notice when you slip. Sharing it with someone you trust adds encouragement and accountability. A good commitment is specific (exactly what you will do), realistic (something you can actually manage) and timed (when or how often you will do it). For example, \"I will help wash dishes every evening after supper\" is clearer than \"I will help more at home.\"",
       story:
         "At the end of Level 1, Ruth wrote three commitments: at home, she would help her mother prepare supper every evening; at school, she would arrive ten minutes early each day; in the community, she would visit an elderly neighbour every Saturday. She stuck the list on her wall and ticked each one daily. Her club patron checked her progress every two weeks. By the end of the term, all three had become natural. Her neighbour told Ruth's mother, \"That girl brings sunshine to my Saturdays.\" What will your three commitments be?",
       tool: {
