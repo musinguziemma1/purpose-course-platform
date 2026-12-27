@@ -2,7 +2,7 @@ import "server-only";
 import { and, asc, count, desc, eq, gte, inArray, isNull, or, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { getSessionUser } from "@/lib/auth";
-import { canReadLearner, coachingReadable, learnerReadable } from "@/db/learner-access";
+import { canReadLearner, coachingOnDesk, learnerReadable } from "@/db/learner-access";
 import {
   assignmentSubmissions,
   assignments,
@@ -168,7 +168,7 @@ export async function getMentorWorkspace(mentorId: string) {
       })
       .from(coachingSessions)
       .innerJoin(profiles, eq(coachingSessions.studentId, profiles.id))
-      .where(and(eq(coachingSessions.mentorId, mentorId), coachingReadable(viewer)))
+      .where(coachingOnDesk(mentorId, viewer))
       .orderBy(asc(coachingSessions.scheduledAt)),
     db
       .select({

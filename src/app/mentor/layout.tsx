@@ -5,7 +5,7 @@ import { db } from "@/db";
 import { assignmentSubmissions, coachingSessions } from "@/db/schema";
 import { getSessionUser, homePathForRole, isMentor } from "@/lib/auth";
 import { WorkspaceShell } from "@/components/workspace/workspace-shell";
-import { coachingReadable, learnerReadable } from "@/db/learner-access";
+import { coachingOnDesk, learnerReadable } from "@/db/learner-access";
 import { profileIsComplete } from "@/lib/profile";
 import { mentorNavigation, workspacesFor } from "@/lib/navigation";
 import "./mentor-desk.css";
@@ -24,7 +24,7 @@ export default async function MentorLayout({ children }: { children: ReactNode }
   if (!user.isDemo && !profileIsComplete(user)) redirect("/account?complete=1");
 
   const [requests, reviews] = await Promise.all([
-    db.select({ value: count() }).from(coachingSessions).where(and(eq(coachingSessions.status, "requested"), coachingReadable(user))),
+    db.select({ value: count() }).from(coachingSessions).where(and(eq(coachingSessions.status, "requested"), coachingOnDesk(user.profileId, user))),
     db.select({ value: count() }).from(assignmentSubmissions).where(and(eq(assignmentSubmissions.status, "submitted"), learnerReadable(assignmentSubmissions.profileId, user))),
   ]);
 
