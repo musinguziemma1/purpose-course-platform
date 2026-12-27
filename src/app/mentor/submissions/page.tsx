@@ -1,6 +1,6 @@
 import { CheckCircle2, ClipboardCheck, Paperclip } from "lucide-react";
 import { ReviewSubmissionForm } from "@/components/mentor/forms";
-import { getFirstMentorId, getMentorWorkspace } from "@/db/academy";
+import { getMentorWorkspace } from "@/db/academy";
 import { getSessionUser } from "@/lib/auth";
 import { formatDateTime, relativeTime } from "@/lib/utils";
 import {
@@ -23,8 +23,7 @@ export const metadata = { title: "Assignment review" };
 
 export default async function MentorSubmissionsPage() {
   const user = await getSessionUser();
-  const mentorId = user?.roleSlug === "admin" ? await getFirstMentorId() : user?.profileId ?? "";
-  const workspace = mentorId ? await getMentorWorkspace(mentorId) : null;
+  const workspace = user ? await getMentorWorkspace(user.profileId) : null;
   if (!workspace) return <DeskHero compact eyebrow="Review" title="Sign in with a mentor account." />;
 
   const awaiting = workspace.pendingSubmissions.filter((row) => row.submission.status === "submitted");

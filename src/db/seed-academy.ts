@@ -694,7 +694,7 @@ export async function seedAcademyContent() {
     .innerJoin(roles, eq(profiles.roleId, roles.id));
   const mentor = profileRows.find((profile) => profile.roleSlug === "mentor") ?? profileRows[0];
   const student = profileRows.find((profile) => profile.roleSlug === "student") ?? profileRows[0];
-  const admin = profileRows.find((profile) => profile.roleSlug === "admin") ?? profileRows[0];
+  const admin = profileRows.find((profile) => profile.roleSlug === "super_admin") ?? profileRows[0];
 
   const createdCourses: { id: number; slug: string; levelId: number }[] = [];
 

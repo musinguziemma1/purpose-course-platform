@@ -3,7 +3,7 @@ import { AnnouncementsStrip } from "@/components/site/announcements-strip";
 import { CoverImage } from "@/components/site/cover-image";
 import { ArrowRight, CalendarClock, CheckCircle2, ClipboardCheck, Inbox, MessageSquareQuote, Users } from "lucide-react";
 import Link from "next/link";
-import { getFirstMentorId, getMentorWorkspace, getProgressForStudents } from "@/db/academy";
+import { getMentorWorkspace, getProgressForStudents } from "@/db/academy";
 import { getSessionUser } from "@/lib/auth";
 import { formatDateTime, relativeTime } from "@/lib/utils";
 import { respondToRequest } from "@/app/actions/mentorship";
@@ -31,8 +31,7 @@ export const metadata = { title: "Mentor overview" };
 
 export default async function MentorOverviewPage() {
   const user = await getSessionUser();
-  const mentorId = user?.roleSlug === "admin" ? await getFirstMentorId() : user?.profileId ?? "";
-  const workspace = mentorId ? await getMentorWorkspace(mentorId) : null;
+  const workspace = user ? await getMentorWorkspace(user.profileId) : null;
 
   if (!workspace) {
     return (

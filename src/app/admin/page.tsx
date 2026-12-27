@@ -21,6 +21,8 @@ import { StatusBadge } from "@/components/admin/status-badge";
 import { getDashboardStats } from "@/db/queries";
 import { getAcademyOverview } from "@/db/academy";
 import { getSessionUser, canPublishArticles } from "@/lib/auth";
+import { canAccessAdminPath } from "@/lib/admin-access";
+import { can } from "@/lib/rbac";
 import { workspaceLabelForRole } from "@/lib/roles";
 import { relativeTime, STATUS_META, WORKFLOW_STEPS } from "@/lib/utils";
 import { quickPublishDue } from "@/app/actions/publishing";
@@ -197,7 +199,7 @@ export default async function AdminOverviewPage() {
         </div>
       </div>
 
-      {user?.roleSlug === "admin" && academy ? (
+      {can(user, "academy.oversee") && academy ? (
         <section className="k-leather p-6 sm:p-7">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -205,14 +207,16 @@ export default async function AdminOverviewPage() {
               <h2 className="mt-3 font-serif text-[1.5rem] text-paper">The learning side of the platform</h2>
             </div>
             <div className="flex flex-wrap gap-2">
-              <Link href="/admin/people" className={keyClass("ghost", "sm")}>
-                People & access
-              </Link>
+              {canAccessAdminPath(user, "/admin/people") ? (
+                <Link href="/admin/people" className={keyClass("ghost", "sm")}>
+                  People & access
+                </Link>
+              ) : null}
               <Link href="/mentor" className={keyClass("ghost", "sm")}>
                 Mentor desk
               </Link>
-              <Link href="/learn" className={keyClass("brass", "sm")}>
-                Student portal <ArrowRight aria-hidden />
+              <Link href="/admin/academy" className={keyClass("brass", "sm")}>
+                Open the academy <ArrowRight aria-hidden />
               </Link>
             </div>
           </div>

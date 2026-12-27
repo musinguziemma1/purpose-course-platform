@@ -252,7 +252,7 @@ export async function seedAssessments() {
     .select({ id: profiles.id })
     .from(profiles)
     .innerJoin(roles, eq(profiles.roleId, roles.id))
-    .where(eq(roles.slug, "admin"))
+    .where(eq(roles.slug, "super_admin"))
     .limit(1);
 
   if (student) {

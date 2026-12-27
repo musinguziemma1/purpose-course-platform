@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
-import { activityLogs, discussionGroups, discussionThreads, notifications, profiles, roles } from "@/db/schema";
+import { activityLogs, discussionGroups, discussionThreads, notifications } from "@/db/schema";
+import { staffWithPermission } from "@/db/staff";
 import { getSessionUser } from "@/lib/auth";
 import { getThreadsWithPosts } from "@/db/queries";
 import { can } from "@/lib/rbac";
@@ -59,16 +60,13 @@ export async function POST(request: Request) {
     description: `${authorName} opened “${title}” in the community.`,
   });
 
-  const moderators = await db
-    .select({ id: profiles.id })
-    .from(profiles)
-    .innerJoin(roles, eq(profiles.roleId, roles.id))
-    .where(eq(roles.slug, "admin"));
+  // Moderators do not need an alert about a discussion they opened themselves.
+  const moderators = (await staffWithPermission("community.moderate")).filter((id) => id !== user.profileId);
 
   if (moderators.length) {
     await db.insert(notifications).values(
-      moderators.map((member) => ({
-        recipientId: member.id,
+      moderators.map((recipientId) => ({
+        recipientId,
         type: "community" as const,
         title: "New community discussion",
         body: `${authorName}: ${title}`,

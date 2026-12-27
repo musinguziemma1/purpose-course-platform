@@ -276,17 +276,6 @@ export async function getProgressForStudents(profileIds: string[]) {
   );
 }
 
-export async function getFirstMentorId() {
-  const rows = await db
-    .select({ id: profiles.id })
-    .from(profiles)
-    .innerJoin(roles, eq(profiles.roleId, roles.id))
-    .where(eq(roles.slug, "mentor"))
-    .orderBy(asc(profiles.createdAt))
-    .limit(1);
-  return rows[0]?.id ?? null;
-}
-
 /* ------------------------------------------------------------------ *
  * Academy-wide oversight (administrator)
  * ------------------------------------------------------------------ */

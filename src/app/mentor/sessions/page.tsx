@@ -1,6 +1,6 @@
 import { CalendarClock, CalendarPlus, CheckCircle2, Clock, XCircle, type LucideIcon } from "lucide-react";
 import { CompleteSessionForm, ScheduleSessionForm } from "@/components/mentor/forms";
-import { getFirstMentorId, getMentorWorkspace } from "@/db/academy";
+import { getMentorWorkspace } from "@/db/academy";
 import { getSessionUser } from "@/lib/auth";
 import { formatDateTime } from "@/lib/utils";
 import { respondToRequest } from "@/app/actions/mentorship";
@@ -27,8 +27,7 @@ type Row = NonNullable<Awaited<ReturnType<typeof getMentorWorkspace>>>["sessions
 
 export default async function MentorSessionsPage() {
   const user = await getSessionUser();
-  const mentorId = user?.roleSlug === "admin" ? await getFirstMentorId() : user?.profileId ?? "";
-  const workspace = mentorId ? await getMentorWorkspace(mentorId) : null;
+  const workspace = user ? await getMentorWorkspace(user.profileId) : null;
   if (!workspace) return <DeskHero compact eyebrow="Coaching" title="Sign in with a mentor account." />;
 
   const scheduled = workspace.sessions.filter((row) => row.session.status === "scheduled");
