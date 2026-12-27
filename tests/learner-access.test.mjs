@@ -65,6 +65,17 @@ test("administrative oversight respects a learner's private result choice", asyn
   assert.deepEqual(await resultsFor(administrator), [fixture.shared, fixture.unassigned].sort((a, b) => a - b));
 });
 
+test("a coaching desk holds only that mentor's own sessions, even for overseers", async () => {
+  const administrator = { ...fixture.otherMentor, roleSlug: "super_admin" };
+  const ids = {};
+  for (const [name, mentor, learner] of [["mentor", fixture.mentor, fixture.learner], ["administrator", administrator, fixture.otherLearner], ["unassigned", fixture.mentor, fixture.otherLearner]]) {
+    ids[name] = (await client.query("insert into coaching_sessions(mentor_id,student_id,title,status,scheduled_at) values($1,$2,'Desk fixture','requested',now()) returning id", [mentor.profileId, learner.profileId])).rows[0].id;
+  }
+  const deskFor = async (viewer) => (await database.select({ id: schema.coachingSessions.id }).from(schema.coachingSessions).where(and(inArray(schema.coachingSessions.id, Object.values(ids)), policy.coachingOnDesk(viewer.profileId, viewer)))).map((row) => row.id);
+  assert.deepEqual(await deskFor(administrator), [ids.administrator]);
+  assert.deepEqual(await deskFor(fixture.mentor), [ids.mentor]);
+});
+
 test("a forged goal identifier cannot update an unassigned learner", async () => {
   const changed = await database.update(schema.learnerGoals).set({ progress: 100 }).where(and(eq(schema.learnerGoals.id, fixture.goal), policy.learnerReadable(schema.learnerGoals.studentId, fixture.mentor))).returning();
   assert.equal(changed.length, 0);

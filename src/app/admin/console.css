@@ -60,7 +60,7 @@
 }
 
 /* ------------------------------------------------------------------ *
- * Shell: leather rail, brass medallion, sliding nav key, top bar
+ * Shell: leather rail, logo plate, sliding nav key, top bar
  * ------------------------------------------------------------------ */
 .console-rail {
   background-color: #0b1b31;
@@ -80,18 +80,12 @@
   border-right: 1.5px dashed rgba(201, 162, 39, 0.34);
   pointer-events: none;
 }
-.console-medallion {
+.console-logo-plate {
   border-radius: 12px;
-  color: #4b3605;
-  background: radial-gradient(circle at 32% 26%, #fbf0c6 0%, #e3c56a 30%, #c9a227 55%, #8f6d14 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.7),
-    inset 0 -2px 3px rgba(80, 55, 0, 0.45),
+    inset 0 -2px 3px rgba(80, 55, 0, 0.14),
     0 0 0 1px rgba(0, 0, 0, 0.35),
     0 4px 10px -2px rgba(0, 0, 0, 0.6);
-}
-.console-medallion svg {
-  filter: drop-shadow(0 1px 0 rgba(255, 240, 200, 0.65));
 }
 .console-nav-link {
   position: relative;

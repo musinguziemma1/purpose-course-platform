@@ -7,6 +7,7 @@ import { ChevronDown, Menu, X, LayoutDashboard, LogIn } from "lucide-react";
 import { useEffect, useState } from "react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { BrandLogo } from "@/components/site/brand-logo";
 import { NotificationBell } from "@/components/site/notification-bell";
 import { CommandPalette } from "@/components/platform/command-palette";
 
@@ -60,11 +61,7 @@ export function SiteHeader({
     >
       <div className="mx-auto grid w-full max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 px-4 py-3 sm:gap-x-6 sm:px-6 xl:grid-cols-[auto_minmax(0,1fr)_auto] xl:px-8 xl:py-4">
         <Link href="/" aria-label="Purpose Course home" className="group flex w-fit min-w-0 items-center gap-2.5 max-[360px]:gap-2">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-navy text-gold shadow-[0_10px_20px_-12px_rgba(10,26,48,0.9)] max-[360px]:h-8 max-[360px]:w-8 sm:h-11 sm:w-11">
-            <svg viewBox="0 0 32 32" className="h-6 w-6" fill="none" aria-hidden>
-              <path d="M16 3l3.2 8.1L28 14l-8.8 2.9L16 25l-3.2-8.1L4 14l8.8-2.9L16 3z" fill="currentColor" />
-            </svg>
-          </span>
+          <BrandLogo className="h-9 w-9 max-[360px]:h-8 max-[360px]:w-8 sm:h-11 sm:w-11" />
           <span className="whitespace-nowrap leading-tight">
             <span className="block font-serif text-[15px] font-semibold tracking-tight text-navy max-[360px]:text-xs sm:text-lg">PURPOSE COURSE</span>
             <span className="mt-0.5 block text-[7px] font-semibold uppercase tracking-[0.14em] text-gold-dark max-[360px]:hidden sm:text-[8px] sm:tracking-[0.2em]">

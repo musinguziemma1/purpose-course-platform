@@ -30,6 +30,11 @@ export function coachingReadable(viewer: SessionUser | null) {
   return or(eq(coachingSessions.studentId, viewer.profileId), and(eq(coachingSessions.mentorId, viewer.profileId), learnerReadable(coachingSessions.studentId, viewer)))!;
 }
 
+/** Sessions on one mentor's own desk. The desk and its menu badge share this so their counts agree, even for overseers. */
+export function coachingOnDesk(mentorId: string, viewer: SessionUser | null) {
+  return and(eq(coachingSessions.mentorId, mentorId), coachingReadable(viewer))!;
+}
+
 export function liveManageable(viewer: SessionUser | null) {
   if (!viewer) return sql`false`;
   return canOverseeLearners(viewer) ? sql`true` : eq(liveSessions.hostId, viewer.profileId);

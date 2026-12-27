@@ -2,7 +2,7 @@ import "server-only";
 import { and, asc, count, desc, eq, gte, inArray, isNull, or, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { getSessionUser } from "@/lib/auth";
-import { canReadLearner, coachingReadable, learnerReadable } from "@/db/learner-access";
+import { canReadLearner, coachingOnDesk, learnerReadable } from "@/db/learner-access";
 import {
   assignmentSubmissions,
   assignments,
@@ -168,7 +168,7 @@ export async function getMentorWorkspace(mentorId: string) {
       })
       .from(coachingSessions)
       .innerJoin(profiles, eq(coachingSessions.studentId, profiles.id))
-      .where(and(eq(coachingSessions.mentorId, mentorId), coachingReadable(viewer)))
+      .where(coachingOnDesk(mentorId, viewer))
       .orderBy(asc(coachingSessions.scheduledAt)),
     db
       .select({
@@ -274,17 +274,6 @@ export async function getProgressForStudents(profileIds: string[]) {
         { completed: Number(row.completed), total: Number(row.total), level: row.level },
       ]),
   );
-}
-
-export async function getFirstMentorId() {
-  const rows = await db
-    .select({ id: profiles.id })
-    .from(profiles)
-    .innerJoin(roles, eq(profiles.roleId, roles.id))
-    .where(eq(roles.slug, "mentor"))
-    .orderBy(asc(profiles.createdAt))
-    .limit(1);
-  return rows[0]?.id ?? null;
 }
 
 /* ------------------------------------------------------------------ *

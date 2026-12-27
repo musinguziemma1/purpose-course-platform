@@ -44,6 +44,7 @@ import {
   X,
 } from "lucide-react";
 import { logoutAction } from "@/app/actions/auth";
+import { BrandLogo } from "@/components/site/brand-logo";
 import { NotificationBell } from "@/components/site/notification-bell";
 import { CommandPalette } from "@/components/platform/command-palette";
 import { activeNavHref, type NavIcon, type NavSection, type WorkspaceLink } from "@/lib/navigation";
@@ -58,10 +59,10 @@ const ICONS: Record<NavIcon, LucideIcon> = {
 };
 
 type Accent = "gold" | "teal" | "purple";
-const ACCENTS: Record<Accent, { text: string; bg: string; eyebrow: string }> = {
-  gold: { text: "text-gold", bg: "bg-gold", eyebrow: "text-gold-dark" },
-  teal: { text: "text-[#7fc7c9]", bg: "bg-[#7fc7c9]", eyebrow: "text-destiny" },
-  purple: { text: "text-[#c4a9ea]", bg: "bg-[#c4a9ea]", eyebrow: "text-potential" },
+const ACCENTS: Record<Accent, { text: string; eyebrow: string }> = {
+  gold: { text: "text-gold", eyebrow: "text-gold-dark" },
+  teal: { text: "text-[#7fc7c9]", eyebrow: "text-destiny" },
+  purple: { text: "text-[#c4a9ea]", eyebrow: "text-potential" },
 };
 
 /* Press feedback that never changes layout bounds, on a strong ease-out so the press registers at once. */
@@ -159,11 +160,7 @@ export function WorkspaceShell({
 
   const brand = (
     <Link href={workspaceHome} className="flex items-center gap-2.5 rounded-lg">
-      <span className={cn("flex h-9 w-9 items-center justify-center rounded-lg text-ink", tone.bg, skinned && "console-medallion")}>
-        <svg viewBox="0 0 32 32" className="h-5 w-5" fill="none" aria-hidden>
-          <path d="M16 3l3.2 8.1L28 14l-8.8 2.9L16 25l-3.2-8.1L4 14l8.8-2.9L16 3z" fill="currentColor" />
-        </svg>
-      </span>
+      <BrandLogo plate className={cn("h-10 w-10 rounded-lg", skinned && "console-logo-plate")} />
       <span>
         <span className="block font-serif text-[15px] font-semibold tracking-tight text-paper">Purpose Course</span>
         <span className={cn("block text-[12px] font-semibold uppercase tracking-[0.16em]", tone.text)}>{workspaceName}</span>

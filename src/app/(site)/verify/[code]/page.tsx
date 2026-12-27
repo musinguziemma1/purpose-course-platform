@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Award, BadgeCheck, Download, ShieldAlert, Sparkles } from "lucide-react";
+import { BrandLogo } from "@/components/site/brand-logo";
 import { getCertificateByCode } from "@/db/assessments";
 import { formatDate } from "@/lib/utils";
 
@@ -20,11 +21,7 @@ export default async function VerifyPage({ params }: { params: Promise<{ code: s
       <header className="border-b border-navy/10 bg-paper">
         <div className="shell flex h-16 items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-navy text-gold">
-              <svg viewBox="0 0 32 32" className="h-5 w-5" fill="none" aria-hidden>
-                <path d="M16 3l3.2 8.1L28 14l-8.8 2.9L16 25l-3.2-8.1L4 14l8.8-2.9L16 3z" fill="currentColor" />
-              </svg>
-            </span>
+            <BrandLogo className="h-9 w-9" />
             <span>
               <span className="block font-serif text-sm font-semibold tracking-tight text-navy">PURPOSE COURSE</span>
               <span className="block text-[8.5px] font-semibold uppercase tracking-[0.24em] text-gold-dark">Certificate register</span>

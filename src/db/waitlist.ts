@@ -1,9 +1,9 @@
-import { and, eq, isNull, ne, sql } from "drizzle-orm";
+import { and, eq, isNull, sql } from "drizzle-orm";
 import { db } from "@/db";
-import { activityLogs, courseLevels, enrollments, notifications, profiles, roles, siteSettings, subscribers, users } from "@/db/schema";
+import { activityLogs, courseLevels, enrollments, notifications, siteSettings, subscribers } from "@/db/schema";
+import { staffWithPermission } from "@/db/staff";
 import { validContactEmail } from "@/lib/contact";
 import { nextCohortName } from "@/lib/cohort-name";
-import { can } from "@/lib/rbac";
 
 export type WaitlistState = { ok?: boolean; error?: string; message?: string };
 export type WaitlistInput = { fullName: string; email: string; levelSlug: string; notes: string };
@@ -59,17 +59,11 @@ export async function joinWaitlist(input: WaitlistInput, rateKey: string): Promi
     await tx.insert(subscribers).values({ email, fullName, source: "course-waitlist", principle: "Purpose" }).onConflictDoNothing();
 
     const interest = level?.name ?? "the next cohort";
-    const staff = await tx
-      .select({ id: profiles.id, roleSlug: roles.slug, permissions: roles.permissions })
-      .from(profiles)
-      .innerJoin(users, eq(profiles.userId, users.id))
-      .innerJoin(roles, eq(profiles.roleId, roles.id))
-      .where(and(eq(users.isActive, true), eq(users.isDemoAccount, false), ne(roles.slug, "student")));
-    const recipients = staff.filter((member) => can(member, "audience.view"));
+    const recipients = await staffWithPermission("audience.view", tx);
     if (recipients.length) {
       await tx.insert(notifications).values(
-        recipients.map((member) => ({
-          recipientId: member.id,
+        recipients.map((recipientId) => ({
+          recipientId,
           type: "system" as const,
           title: "New Academy waitlist request",
           body: `${fullName} (${email}) asked to join ${interest}.`,

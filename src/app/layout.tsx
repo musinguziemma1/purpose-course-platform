@@ -41,7 +41,6 @@ export const metadata: Metadata = {
     description:
       "Four pathways, twelve levels and fifty-one facilitated sessions. Build a life that expresses your God-given assignment.",
   },
-  icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }] },
   robots: { index: true, follow: true },
 };
 
