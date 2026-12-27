@@ -187,7 +187,6 @@ test("learning reports enforce active current analytics permission and per-learn
     null,
     actors.a,
     actors.editor,
-    { ...actors.admin, isDemo: true },
   ])
     assert.equal(await metrics.getLearningReport(actor, ids.cohort), null);
   assert.equal(

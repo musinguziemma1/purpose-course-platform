@@ -24,7 +24,7 @@ export type PasswordState = { error?: string };
 
 export async function changePassword(_previous: PasswordState, formData: FormData): Promise<PasswordState> {
   const viewer = await getSessionUser();
-  if (!viewer || viewer.isDemo) return { error: "Sign in to change your password." };
+  if (!viewer) return { error: "Sign in to change your password." };
   const current = String(formData.get("currentPassword") ?? "");
   const next = String(formData.get("newPassword") ?? "");
   const error = passwordError(next);

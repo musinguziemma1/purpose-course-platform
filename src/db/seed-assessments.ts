@@ -235,7 +235,7 @@ export async function seedAssessments() {
     );
   }
 
-  // Seed a couple of historical attempts for the demo student
+  // Seed a couple of historical attempts for the sample student
   const [student] = await db
     .select({ id: profiles.id })
     .from(profiles)

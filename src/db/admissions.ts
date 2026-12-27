@@ -118,7 +118,7 @@ export async function requestAdmission(
       .from(profiles)
       .innerJoin(users, eq(profiles.userId, users.id))
       .innerJoin(roles, eq(profiles.roleId, roles.id))
-      .where(and(eq(users.isActive, true), eq(users.isDemoAccount, false)))
+      .where(eq(users.isActive, true))
       .for("key share", { of: profiles });
     const recipients = staff.filter(canReviewAdmissions);
     if (recipients.length)

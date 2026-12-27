@@ -76,7 +76,7 @@ test("concurrent unique submissions enforce five per hour with no partial record
 
 test("inbox reads and writes enforce current active staff permissions, including role withdrawal", async () => {
   const item = await submit();
-  for (const actor of [null, actors.learner, actors.editor, actors.inactive, { ...actors.admin, isDemo: true }]) {
+  for (const actor of [null, actors.learner, actors.editor, actors.inactive]) {
     assert.equal((await inbox.getContactInbox(actor)).length, 0); assert.equal(await inbox.getContactEnquiry(item.submissionId, actor), null);
     assert.match((await inbox.updateContactEnquiry({ id: item.submissionId, version: 0, status: "resolved", claim: true }, actor)).error, /permission/);
     assert.match((await inbox.queueContactReply(reply(item), actor)).error, /permission/);

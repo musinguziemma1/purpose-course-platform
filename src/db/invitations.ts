@@ -19,7 +19,7 @@ async function issuer(tx: Tx, profileId: string | null) {
 }
 
 export async function createInvitation(input: { email: string; fullName: string; roleSlug: string }, actor: SessionUser) {
-  if (!canAssignRole(actor, "guest", input.roleSlug) || actor.isDemo) return { error: "Administrator access is required for that role." };
+  if (!canAssignRole(actor, "guest", input.roleSlug)) return { error: "Administrator access is required for that role." };
   const email = input.email.trim().toLowerCase(), fullName = input.fullName.trim();
   if (email.length > 255 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { error: "Enter a valid email address." };
   if (!fullName || fullName.length > 160) return { error: "Enter the person's full name (up to 160 characters)." };
@@ -78,7 +78,7 @@ export async function acceptInvitation(token: string, password: string) {
 }
 
 export async function revokeInvitation(id: string, actor: SessionUser) {
-  if (actor.isDemo || !/^[a-f0-9-]{36}$/i.test(id)) return false;
+  if (!/^[a-f0-9-]{36}$/i.test(id)) return false;
   return db.transaction(async (tx) => {
     const [invitation] = await tx.select({ email: accountInvitations.email }).from(accountInvitations).where(eq(accountInvitations.id, id)).limit(1);
     if (!invitation) return false;

@@ -23,7 +23,7 @@ export async function changeContactStatus(_prev: ContactStaffState, form: FormDa
 
 export async function replyToContact(_prev: ContactStaffState, form: FormData): Promise<ContactStaffState> {
   const actor = await getSessionUser();
-  if (!actor || actor.isDemo || !can(actor, "contact.manage")) return { error: "Contact inbox permission required." };
+  if (!actor || !can(actor, "contact.manage")) return { error: "Contact inbox permission required." };
   const configurationError = emailConfigurationError();
   if (configurationError) return { error: configurationError };
   const id = String(form.get("id") ?? "");

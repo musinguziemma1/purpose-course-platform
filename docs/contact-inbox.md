@@ -4,8 +4,7 @@ Visitors submit `/contact`; authorized staff manage enquiries at
 `/admin/contact`. The initial organization owns one shared inbox. Super Admin
 and Platform Admin have `contact.manage`; other roles need an explicit grant.
 Route checks run before loading data. Reads, status changes and replies also
-recheck the actor's current role and active account in the database. Demo
-identities cannot read or change enquiries.
+recheck the actor's current role and active account in the database.
 
 Each submission has a UUID. Retries reuse that UUID; matching submissions from
 the same client within ten minutes also collapse to one record. A transaction

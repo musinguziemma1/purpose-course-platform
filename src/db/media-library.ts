@@ -162,7 +162,7 @@ export async function completeMediaUpload(
   id: string,
   viewer: SessionUser | null,
 ) {
-  if (!isUuid(id) || !viewer || viewer.isDemo)
+  if (!isUuid(id) || !viewer)
     return { error: "Upload not found." };
   const [asset] = await db
     .select()

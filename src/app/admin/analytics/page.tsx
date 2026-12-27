@@ -35,11 +35,10 @@ export default async function AdminAnalyticsPage({
       : `${s.improvement > 0 ? "+" : ""}${s.improvement}`;
   return (
     <div className="mx-auto max-w-6xl space-y-6">
-      {actor.isDemoAccount ? <p className="rounded-xl border border-gold/30 bg-gold/10 p-4 text-sm text-navy">Demo account: this learning report shows practice learners. Normal staff reports exclude their activity.</p> : null}
       <ConsoleHeader
         eyebrow="Purpose Course"
         title="Learning analytics"
-        description="Enrolment, published lesson progress, assessment results and recorded learning activity. Inactive accounts, staff activity and demonstration events are excluded."
+        description="Enrolment, published lesson progress, assessment results and recorded learning activity. Inactive accounts and staff activity are excluded."
       >
         <form action="/admin/analytics" method="get" className="flex flex-wrap items-end gap-3 rounded-2xl bg-cream/55 p-3 shadow-[inset_0_1px_3px_rgba(10,26,48,0.14)] sm:p-4">
           <div className="min-w-0 flex-1">

@@ -10,7 +10,7 @@ export async function currentActor(
   tx: Transaction,
   viewer: SessionUser | null,
 ) {
-  if (!viewer || viewer.isDemo) return null;
+  if (!viewer) return null;
   const [row] = await tx
     .select({
       profileId: profiles.id,
@@ -19,7 +19,6 @@ export async function currentActor(
       fullName: profiles.fullName,
       roleSlug: roles.slug,
       permissions: roles.permissions,
-      isDemoAccount: users.isDemoAccount,
     })
     .from(profiles)
     .innerJoin(users, eq(profiles.userId, users.id))

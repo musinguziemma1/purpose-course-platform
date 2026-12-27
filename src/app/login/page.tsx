@@ -3,7 +3,6 @@ import { redirect } from "next/navigation";
 import { AuthShell } from "@/components/auth/auth-shell";
 import { LoginForm } from "@/components/auth/login-form";
 import { getSessionUser, homePathForRole } from "@/lib/auth";
-import { isDemoEnabled } from "@/lib/demo";
 import { profileIsComplete } from "@/lib/profile";
 import { googleSignInAvailable } from "@/lib/google-auth";
 import { GoogleButton } from "@/components/auth/google-button";
@@ -21,7 +20,7 @@ const SIGN_IN_ERRORS: Record<string, string> = {
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ error?: string; next?: string; password?: string }> }) {
   const user = await getSessionUser();
-  if (user) redirect(user.isDemo || profileIsComplete(user) ? homePathForRole(user.roleSlug) : "/account?complete=1");
+  if (user) redirect(profileIsComplete(user) ? homePathForRole(user.roleSlug) : "/account?complete=1");
   const params = await searchParams;
   return <AuthShell mode="login">
     <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-dark">Keep moving with purpose</p>
@@ -38,6 +37,5 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
     <div className={googleSignInAvailable() ? "mt-6" : "mt-8"}><LoginForm next={params.next} /></div>
     <div className="mt-7 border-t border-navy/10 pt-5 text-center text-sm text-stone-600">New to Purpose Course? <Link href="/signup" className="font-semibold text-navy underline decoration-gold underline-offset-4">Apply for an account</Link></div>
     <p className="mt-4 text-center text-xs leading-relaxed text-stone-500">New applications require staff approval. Staff and mentors join through an administrator invitation.</p>
-    {isDemoEnabled() ? <div className="mt-6 rounded-xl bg-cream p-4 text-xs text-stone-600"><p className="font-semibold">Local development review</p><div className="mt-2 flex flex-wrap gap-4"><Link href="/api/demo-login?role=super_admin">Admin</Link><Link href="/api/demo-login?role=mentor">Mentor</Link><Link href="/api/demo-login?role=student">Student</Link></div></div> : null}
   </AuthShell>;
 }

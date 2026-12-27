@@ -108,7 +108,7 @@ export async function getPurposeProfileHistory(learnerId: string, viewer: Sessio
 }
 
 export async function savePurposeProfile(input: Record<string, string>, viewer: SessionUser | null): Promise<ProfileSaveState> {
-  if (!viewer || viewer.isDemo) return { error: "Sign in to save your Purpose Profile." };
+  if (!viewer) return { error: "Sign in to save your Purpose Profile." };
   const expectedVersion = Number(input.version);
   if (!Number.isInteger(expectedVersion) || expectedVersion < 0) return { error: "Refresh the page before saving." };
   const values: PurposeProfileFields = { ...EMPTY_PURPOSE_PROFILE };

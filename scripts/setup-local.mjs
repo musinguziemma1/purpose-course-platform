@@ -36,7 +36,7 @@ async function main() {
   if (empty) {
     runNode("node_modules/tsx/dist/cli.mjs", ["src/db/seed.ts"]);
   } else {
-    console.log("Existing application data preserved; demo seed skipped.");
+    console.log("Existing application data preserved; sample seed skipped.");
   }
   console.log("Local setup complete. Run npm run dev and open http://localhost:3000.");
 }

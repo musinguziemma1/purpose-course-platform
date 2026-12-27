@@ -21,7 +21,7 @@ export default async function MentorLayout({ children }: { children: ReactNode }
   const user = await getSessionUser();
   if (!user) redirect("/login?next=/mentor");
   if (!isMentor(user)) redirect(homePathForRole(user.roleSlug));
-  if (!user.isDemo && !profileIsComplete(user)) redirect("/account?complete=1");
+  if (!profileIsComplete(user)) redirect("/account?complete=1");
 
   const [requests, reviews] = await Promise.all([
     db.select({ value: count() }).from(coachingSessions).where(and(eq(coachingSessions.status, "requested"), coachingOnDesk(user.profileId, user))),
@@ -36,8 +36,6 @@ export default async function MentorLayout({ children }: { children: ReactNode }
       workspaceHome="/mentor"
       workspaces={workspacesFor(user)}
       accent="teal"
-      reviewMode={Boolean(user.isDemo)}
-      banner={user.isDemoAccount ? <p className="border-b border-gold/30 bg-gold/10 px-4 py-2.5 text-[13px] text-navy sm:px-6">Demo mentor account · Explore the assigned demo student and practice coaching records.</p> : null}
     >
       <div className="mentor-desk mx-auto max-w-[88rem]">{children}</div>
     </WorkspaceShell>
