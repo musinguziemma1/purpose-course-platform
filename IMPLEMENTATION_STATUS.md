@@ -1,5 +1,12 @@
 # Implementation Status - Purpose Course Platform Enhancements
 
+> **Historical record.** This describes the work as reported on 26 November 2026
+> and is not kept current; see [launch readiness](docs/launch-readiness.md) for
+> the present state. The following components were not used by any page and
+> were removed on 27 December 2026: `GlobalSearch`, `MobileNav`, `BottomNav`,
+> `ValuesChart`, `StreakCounter`, `BadgeShowcase`, and the `accordion`,
+> `dropdown`, `progress`, `skeleton` and `tooltip` UI components.
+
 **Last Updated:** November 26, 2026  
 **Branch:** feat/workspace-ux-readme-webrtc-20261124
 
