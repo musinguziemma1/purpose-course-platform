@@ -9,7 +9,7 @@ import { emailConfigurationError } from "@/lib/email";
 export type EmailDeliveryState = { message?: string; error?: string };
 export async function sendQueuedEmailAction(): Promise<EmailDeliveryState> {
   const actor = await getSessionUser();
-  if (!actor || actor.isDemo || !can(actor, "notifications.manage")) return { error: "Notification administrator access required." };
+  if (!actor || !can(actor, "notifications.manage")) return { error: "Notification administrator access required." };
   const error = emailConfigurationError(); if (error) return { error };
   const results = await deliverQueuedEmails();
   revalidatePath("/admin/notifications");

@@ -14,7 +14,7 @@ const seedEmails = ["admin", "editor", "author", "writer", "mentor", "student"].
 async function main() {
   if (!["check", "provision", "reset-password"].includes(action)) throw new Error("Use check, provision --email ADDRESS, or reset-password --email ADDRESS.");
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new Error("Provide the owner's email with --email.");
-  if (seedEmails.includes(email)) throw new Error("Use a real owner address rather than a seeded demo account.");
+  if (seedEmails.includes(email)) throw new Error("Use a real owner address rather than a seeded sample account.");
   const client = new pg.Client(databaseConfig());
   await client.connect();
   try {

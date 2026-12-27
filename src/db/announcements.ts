@@ -76,7 +76,7 @@ export async function listAnnouncements(viewer: SessionUser | null) {
 type Transaction = Parameters<Parameters<typeof db.transaction>[0]>[0];
 
 async function recipientsFor(tx: Transaction, audience: Audience, cohortId: number | null) {
-  const active = and(eq(users.isActive, true), eq(users.isDemoAccount, false));
+  const active = eq(users.isActive, true);
   if (audience === "cohort") {
     if (!cohortId) return [];
     return tx.select({ id: profiles.id }).from(cohortMembers).innerJoin(profiles, eq(cohortMembers.profileId, profiles.id)).innerJoin(users, eq(profiles.userId, users.id))

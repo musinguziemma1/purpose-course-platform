@@ -44,8 +44,8 @@ the updated lazy-client implementation and configure the runtime environment:
    the CA accepts actual newlines or literal `\n` sequences. A local persistent
    server can retain port 5432. Do not use `.env.supabase.local` administrator
    credentials.
-3. Set DATABASE_POOL_MAX to `1`, PURPOSE_DEMO_OPEN to `false`, and APP_URL to the
-   project's HTTPS production origin. Retain the existing operational secrets
+3. Set DATABASE_POOL_MAX to `1` and APP_URL to the project's HTTPS production
+   origin. Retain the existing operational secrets
    in the table below for the features that need them.
 4. Redeploy the latest GitHub commit after saving variables. Test `/api/health`
    and password sign-in on that deployment. A health failure means the runtime
@@ -92,7 +92,6 @@ source files, screenshots or logs. `.env.example` contains placeholders only.
 | DATABASE_URL | Restricted `purpose_app` transaction-pooler URI on port 6543 for Vercel; never the database administrator |
 | DATABASE_SSL_CA | Supabase CA certificate, with verified TLS enabled |
 | DATABASE_POOL_MAX | `1` for Vercel; budget total connections across function instances before increasing |
-| PURPOSE_DEMO_OPEN | `false` |
 | APP_URL | Final canonical HTTPS origin, without a path; used by invitation links, metadata, sharing, sitemap and certificates |
 | RESEND_API_KEY | Sending key restricted to the verified sending domain |
 | RESEND_FROM_EMAIL | Verified sender name/address |
@@ -150,7 +149,7 @@ job was installed by this change. See [Cron behavior](https://vercel.com/docs/sc
 Confirm a real invitation to an owner-authorized mailbox: queued, provider
 accepted, signed delivered callback, activation, password sign-in and rejection
 of the used link. Validate bounce/retry visibility without manufacturing a
-delivery status. Demo reserved-domain accounts are never email recipients.
+delivery status.
 See [email recovery](email-delivery.md).
 
 ## Backups and restore rehearsal
@@ -197,7 +196,5 @@ target and data-loss window; do not automatically roll back migrations. After
 rollback, recheck environment values, scheduled jobs, queue state and provider
 retry identities. See [Vercel release controls](https://vercel.com/docs/deployments).
 
-Disable the three password-protected demo accounts after owner review and before
-public launch using `npm run demo:manage -- disable`, then check that their old
-sessions fail and the real owner still signs in. Complete faculty/media review
+Complete faculty/media review
 in [curriculum review](curriculum-review.md) before accepting learners.

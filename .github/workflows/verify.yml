@@ -28,7 +28,6 @@ jobs:
           --health-retries 5
     env:
       DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:54329/purpose_course_ci
-      PURPOSE_DEMO_OPEN: "false"
       NEXT_TELEMETRY_DISABLED: "1"
       APP_URL: https://purpose-course.example
     steps:

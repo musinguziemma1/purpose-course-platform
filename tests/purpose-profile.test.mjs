@@ -51,7 +51,6 @@ test("saving a Purpose Profile versions it, normalises lists and rejects stale e
   assert.match((await journey.savePurposeProfile(form({ version: "0" }), actors.student)).error, /another window/);
   assert.match((await journey.savePurposeProfile(form({ version: "1", purposeStatement: "x".repeat(601) }), actors.student)).error, /600/);
   assert.match((await journey.savePurposeProfile(form({ version: "1", skills: Array.from({ length: 13 }, (_, index) => `skill ${index}`).join("\n") }), actors.student)).error, /12 skills/);
-  assert.match((await journey.savePurposeProfile(form({ version: "1" }), { ...actors.student, isDemo: true })).error, /Sign in/);
   const second = await journey.savePurposeProfile(form({ version: "1", purposeStatement: "To equip young leaders to serve their communities." }), actors.student);
   assert.equal(second.version, 2);
   const history = await journey.getPurposeProfileHistory(actors.student.profileId, actors.student);

@@ -25,7 +25,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
   const user = await getSessionUser();
   if (!user) redirect("/login?next=/admin");
   if (!hasAdminWorkspace(user)) redirect(homePathForRole(user.roleSlug));
-  if (!user.isDemo && !profileIsComplete(user)) redirect("/account?complete=1");
+  if (!profileIsComplete(user)) redirect("/account?complete=1");
 
   const [reviews, admissions, enquiries] = await Promise.all([
     can(user, "content.review")
@@ -39,17 +39,12 @@ export default async function AdminLayout({ children }: { children: ReactNode })
       : zero,
   ]);
 
-  const banners = (
-    <>
-      {user.isDemoAccount ? <p className="flex items-center gap-2 border-b border-gold/30 bg-gold/10 px-4 py-2.5 text-[13px] text-navy sm:px-6"><span aria-hidden className="k-led k-led-gold" />Demo account · Use practice records while exploring. This account has Super Admin permissions.</p> : null}
-      {user.roleSlug === "author" ? (
-        <p className="flex items-center gap-2 border-b border-gold/30 bg-gold/10 px-4 py-2.5 text-[13px] text-stone-700 sm:px-6">
-          <ShieldAlert aria-hidden className="h-4 w-4 text-gold-dark" />
-          You are signed in as an author: draft, edit and submit your own articles. Editors review and publish them.
-        </p>
-      ) : null}
-    </>
-  );
+  const banner = user.roleSlug === "author" ? (
+    <p className="flex items-center gap-2 border-b border-gold/30 bg-gold/10 px-4 py-2.5 text-[13px] text-stone-700 sm:px-6">
+      <ShieldAlert aria-hidden className="h-4 w-4 text-gold-dark" />
+      You are signed in as an author: draft, edit and submit your own articles. Editors review and publish them.
+    </p>
+  ) : null;
 
   return (
     <WorkspaceShell
@@ -63,8 +58,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
       workspaceHome="/admin"
       workspaces={workspacesFor(user)}
       accent="gold"
-      reviewMode={Boolean(user.isDemo)}
-      banner={banners}
+      banner={banner}
       skin="console"
     >
       {children}

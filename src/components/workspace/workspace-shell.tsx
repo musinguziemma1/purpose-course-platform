@@ -36,7 +36,6 @@ import {
   Settings,
   ShieldCheck,
   ShoppingBag,
-  Sparkles,
   Target,
   UserRound,
   Users,
@@ -116,7 +115,6 @@ export function WorkspaceShell({
   workspaceHome,
   workspaces = [],
   accent = "gold",
-  reviewMode = false,
   banner,
   skin,
 }: {
@@ -127,7 +125,6 @@ export function WorkspaceShell({
   workspaceHome: string;
   workspaces?: WorkspaceLink[];
   accent?: Accent;
-  reviewMode?: boolean;
   banner?: ReactNode;
   /** "console": the tactile admin skin (src/app/admin/console.css). Other workspaces keep the plain shell. */
   skin?: "console";
@@ -269,19 +266,6 @@ export function WorkspaceShell({
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        {reviewMode ? (
-          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 border-b border-gold/40 bg-gold/15 px-4 py-2 text-[13px] text-stone-700">
-            <span className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-[0.1em] text-gold-dark">
-              <Sparkles className="h-4 w-4" aria-hidden /> Review mode
-            </span>
-            <span>
-              Viewing the {user.roleName.toLowerCase()} workspace as <strong className="text-navy">{user.fullName}</strong> with demo data.
-            </span>
-            <Link href="/login" className="font-semibold text-navy underline decoration-gold decoration-2 underline-offset-2">
-              Sign in for real
-            </Link>
-          </div>
-        ) : null}
         <header className={cn("sticky top-0 z-30 flex shrink-0 items-center gap-2 border-b border-navy/10 bg-paper/95 px-3 py-2 backdrop-blur sm:gap-3 sm:px-6", skinned && "console-topbar")}>
           <button
             ref={menuButtonRef}

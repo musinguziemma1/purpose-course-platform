@@ -5,9 +5,6 @@ import { headers } from "next/headers";
 import { contactRateKey } from "@/lib/contact";
 import { hashLoginEmail, loginBlocked, recordLoginAttempt } from "@/db/login-throttle";
 import { authenticate, createSession, destroySession, getSessionUser } from "@/lib/auth";
-import { ensureDemoAccounts } from "@/db/accounts";
-import { DEMO_ACCOUNTS, homePathForRole } from "@/lib/roles";
-import { isDemoEnabled } from "@/lib/demo";
 import { workspaceHomeForUser } from "@/db/google-sign-in";
 import { signInDestination } from "@/lib/google-auth";
 
@@ -32,7 +29,6 @@ export async function loginAction(_prev: LoginState, formData: FormData): Promis
     return { error: "Too many unsuccessful sign-in attempts. Wait 15 minutes, then try again." };
   }
 
-  await ensureDemoAccounts().catch(() => undefined);
   const userId = await authenticate(email, password);
   await recordLoginAttempt({ emailHash, rateKey, succeeded: Boolean(userId) });
   if (!userId) {
@@ -41,21 +37,6 @@ export async function loginAction(_prev: LoginState, formData: FormData): Promis
 
   await createSession(userId);
   redirect(signInDestination(await workspaceHomeForUser(userId), String(formData.get("next") ?? "")));
-}
-
-/** One-click access to each workspace. Used by the demo panels on /login. */
-export async function demoLoginAction(formData: FormData) {
-  if (!isDemoEnabled()) redirect("/login?error=demo-unavailable");
-  const email = String(formData.get("email") ?? "").trim().toLowerCase();
-  const account = DEMO_ACCOUNTS.find((item) => item.email === email);
-  if (!account) redirect("/login?error=unknown-account");
-
-  await ensureDemoAccounts().catch(() => undefined);
-  const userId = await authenticate(account.email, account.password);
-  if (!userId) redirect("/login?error=demo-unavailable");
-
-  await createSession(userId);
-  redirect(homePathForRole(account.role));
 }
 
 export async function logoutAction() {

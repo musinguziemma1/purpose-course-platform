@@ -1,7 +1,7 @@
 import { requireAdminPage } from "@/lib/page-access";
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Building2, KeyRound, Mail, MailPlus, Send, UserRound } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Building2, Mail, MailPlus, Send, UserRound } from "lucide-react";
 import { asc, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { accountInvitations, profiles, roles, users } from "@/db/schema";
@@ -11,7 +11,6 @@ import { revokeAccountInvitation } from "@/app/actions/people";
 import { canManagePeople, getSessionUser, homePathForRole } from "@/lib/auth";
 import { ROLE_CATALOG } from "@/lib/roles";
 import { getOrganizations } from "@/db/learning";
-import { isDemoEnabled } from "@/lib/demo";
 import { InviteForm, RoleForm } from "@/components/admin/people-forms";
 import { formatDate, initials } from "@/lib/utils";
 import { Led, Odometer, type LedTone } from "@/components/admin/console/instruments";
@@ -172,27 +171,6 @@ export default async function AdminPeoplePage() {
             <p className="mt-2 text-[12.5px] text-stone-600">This launch serves one organisation. Additional organisations are not enabled.</p>
           </Panel>
 
-          {isDemoEnabled() ? (
-            <Panel title="Demo access" icon={KeyRound} bodyClassName="px-5 py-3">
-              <ul className="divide-y divide-navy/8 text-[13px] text-stone-700">
-                {[
-                  ["admin@purposecourse.org", "Administrator"],
-                  ["editor@purposecourse.org", "Editor"],
-                  ["author@purposecourse.org", "Author"],
-                  ["mentor@purposecourse.org", "Mentor"],
-                  ["student@purposecourse.org", "Student"],
-                ].map(([email, role]) => (
-                  <li key={email} className="flex items-center justify-between gap-2 py-2">
-                    <code className="k-mono text-navy">{email}</code>
-                    <span className="text-[11.5px] uppercase tracking-[0.08em] text-stone-600">{role}</span>
-                  </li>
-                ))}
-              </ul>
-              <Link href="/login" className="mt-2 inline-flex items-center gap-1 text-[13px] font-semibold text-gold-dark hover:underline">
-                Open one-click sign-in <ArrowRight aria-hidden className="h-3.5 w-3.5" />
-              </Link>
-            </Panel>
-          ) : null}
         </div>
       </div>
     </div>

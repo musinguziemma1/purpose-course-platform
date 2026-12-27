@@ -25,8 +25,8 @@ before(async () => {
   client = new pg.Client({ connectionString: env.DATABASE_URL });
   await client.connect();
   originalCohort = (await client.query("select value from site_settings where key='cohort_name'")).rows[0]?.value;
-  for (const [name, slug, active, demo] of [["owner", "super_admin", true, false], ["platform", "platform_admin", true, false], ["editor", "editor", true, false], ["mentor", "mentor", true, false], ["learner", "student", true, false], ["inactive", "super_admin", false, false], ["demo", "super_admin", true, true]]) {
-    const userId = (await client.query("insert into users(email,password_hash,is_active,is_demo_account) values($1,'unused',$2,$3) returning id", [`${key}-staff-${name}@example.invalid`, active, demo])).rows[0].id;
+  for (const [name, slug, active] of [["owner", "super_admin", true], ["platform", "platform_admin", true], ["editor", "editor", true], ["mentor", "mentor", true], ["learner", "student", true], ["inactive", "super_admin", false]]) {
+    const userId = (await client.query("insert into users(email,password_hash,is_active) values($1,'unused',$2) returning id", [`${key}-staff-${name}@example.invalid`, active])).rows[0].id;
     staff[name] = (await client.query("insert into profiles(user_id,role_id,full_name,slug) select $1,id,$2,$2 from roles where slug=$3 returning id", [userId, `${key}-${name}`, slug])).rows[0].id;
   }
 });
@@ -48,7 +48,7 @@ test("requests alert active staff who can open the audience page, and nobody els
   assert.ok((await waitlist.joinWaitlist(input("alert"), rateKey())).ok);
   const recipients = await notified("alert");
   for (const name of ["owner", "platform", "editor"]) assert.ok(recipients.includes(staff[name]), `${name} should be notified`);
-  for (const name of ["mentor", "learner", "inactive", "demo"]) assert.ok(!recipients.includes(staff[name]), `${name} should not be notified`);
+  for (const name of ["mentor", "learner", "inactive"]) assert.ok(!recipients.includes(staff[name]), `${name} should not be notified`);
 });
 
 test("the cohort comes from site settings and may be unset", async () => {

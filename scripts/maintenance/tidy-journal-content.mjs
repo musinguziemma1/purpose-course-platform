@@ -1,15 +1,12 @@
 #!/usr/bin/env node
 /**
- * Tidy public Journal content before launch:
- *   1. Archive published articles written by demo accounts (users.is_demo_account), so
- *      sample writing under sample names is no longer public. Archived articles stay in
- *      /admin/articles and can be restored there.
- *   2. Merge tags whose names differ only by case or spacing (e.g. "prayer" and
- *      "prayer-practice" both named "Prayer & practice") into the oldest tag.
+ * Tidy public Journal tags: merge tags whose names differ only by case or spacing
+ * (e.g. "prayer" and "prayer-practice" both named "Prayer & practice") into the
+ * oldest tag.
  *
  *   node scripts/maintenance/tidy-journal-content.mjs [--dry-run] [--hosted]
  *
- * One transaction. Writes an undo record (previous article states, merged tags) to
+ * One transaction. Writes an undo record (merged tags) to
  * .local/backups/. Refuses a non-local database unless --hosted is given.
  */
 import "../load-env.mjs";
@@ -30,28 +27,9 @@ if (!local && !process.argv.includes("--hosted")) {
 
 const client = new pg.Client(databaseConfig(process.env));
 await client.connect();
-const record = { host, at: new Date().toISOString(), archived: [], mergedTags: [] };
+const record = { host, at: new Date().toISOString(), mergedTags: [] };
 try {
   await client.query("begin");
-
-  const demoArticles = (
-    await client.query(
-      `select a.id, a.slug, a.title, a.status, a.published_at, a.is_featured, p.full_name as author
-         from articles a
-         join profiles p on p.id = a.author_id
-         join users u on u.id = p.user_id
-        where u.is_demo_account and a.status = 'published'
-        order by a.published_at`,
-    )
-  ).rows;
-  for (const article of demoArticles) {
-    await client.query("update articles set status = 'archived', archived_at = now(), scheduled_for = null, updated_at = now() where id = $1", [article.id]);
-    await client.query(
-      "insert into article_reviews (article_id, reviewer_id, action, from_status, to_status, comment) values ($1, null, 'archived', 'published', 'archived', $2)",
-      [article.id, "Archived before launch: written by a demo account."],
-    );
-    record.archived.push(article);
-  }
 
   const duplicateGroups = (
     await client.query(
@@ -72,10 +50,10 @@ try {
     }
   }
 
-  if (record.archived.length || record.mergedTags.length) {
+  if (record.mergedTags.length) {
     await client.query(
       "insert into activity_logs (actor_id, action, entity_type, entity_id, description) values (null, 'content.tidied', 'article', null, $1)",
-      [`Archived ${record.archived.length} demo-account articles and merged ${record.mergedTags.length} duplicate tags before launch.`],
+      [`Merged ${record.mergedTags.length} duplicate tags.`],
     );
   }
 
@@ -88,7 +66,7 @@ try {
   await client.end();
 }
 
-if (!dryRun && (record.archived.length || record.mergedTags.length)) {
+if (!dryRun && record.mergedTags.length) {
   const directory = resolve(".local/backups");
   mkdirSync(directory, { recursive: true });
   const file = resolve(directory, `tidy-journal-content-${record.at.replace(/[:.]/g, "-")}.json`);
@@ -96,7 +74,5 @@ if (!dryRun && (record.archived.length || record.mergedTags.length)) {
   console.log(`Undo record: ${file}`);
 }
 console.log(`${dryRun ? "[dry run, nothing written] " : ""}${host}${local ? " (local)" : ""}`);
-console.log(`Archived ${record.archived.length} demo-account articles:`);
-for (const article of record.archived) console.log(`  - ${article.slug} (${article.author})`);
 console.log(`Merged ${record.mergedTags.length} duplicate tags:`);
 for (const tag of record.mergedTags) console.log(`  - "${tag.name}": kept ${tag.kept.slug}, removed ${tag.removed.slug} (${tag.articlesMoved} article links moved)`);

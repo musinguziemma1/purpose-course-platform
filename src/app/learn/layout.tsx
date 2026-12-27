@@ -22,7 +22,7 @@ export default async function LearnLayout({ children }: { children: ReactNode })
   const user = await getSessionUser();
   if (!user) redirect("/login?next=/learn");
   if (user.roleSlug !== "student") redirect(homePathForRole(user.roleSlug));
-  if (!user.isDemo && !profileIsComplete(user)) redirect("/account?complete=1");
+  if (!profileIsComplete(user)) redirect("/account?complete=1");
 
   const [openAssignments, openSessions, upcomingLive] = await Promise.all([
     db.select({ value: count() }).from(assignments).where(assignmentReadable(user)),
@@ -44,8 +44,6 @@ export default async function LearnLayout({ children }: { children: ReactNode })
       workspaceHome="/learn"
       workspaces={workspacesFor(user)}
       accent="gold"
-      reviewMode={Boolean(user.isDemo)}
-      banner={user.isDemoAccount ? <p className="border-b border-gold/30 bg-gold/10 px-4 py-2.5 text-[13px] text-navy sm:px-6">Demo student account · Practice work is kept separate from production learning reports.</p> : null}
     >
       {children}
     </WorkspaceShell>

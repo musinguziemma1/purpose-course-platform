@@ -17,8 +17,8 @@ before(async () => {
   appPool = (await import("../src/db/index.ts")).pool;
   client = new pg.Client({ connectionString: env.DATABASE_URL });
   await client.connect();
-  for (const [name, slug, active, demo] of [["owner", "super_admin", true, false], ["platform", "platform_admin", true, false], ["moderator", "moderator", true, false], ["mentor", "mentor", true, false], ["learner", "student", true, false], ["inactive", "super_admin", false, false], ["demo", "super_admin", true, true]]) {
-    const userId = (await client.query("insert into users(email,password_hash,is_active,is_demo_account) values($1,'unused',$2,$3) returning id", [`${key}-${name}@example.invalid`, active, demo])).rows[0].id;
+  for (const [name, slug, active] of [["owner", "super_admin", true], ["platform", "platform_admin", true], ["moderator", "moderator", true], ["mentor", "mentor", true], ["learner", "student", true], ["inactive", "super_admin", false]]) {
+    const userId = (await client.query("insert into users(email,password_hash,is_active) values($1,'unused',$2) returning id", [`${key}-${name}@example.invalid`, active])).rows[0].id;
     people[name] = (await client.query("insert into profiles(user_id,role_id,full_name,slug) select $1,id,$2,$2 from roles where slug=$3 returning id", [userId, `${key}-${name}`, slug])).rows[0].id;
   }
 });
@@ -30,7 +30,7 @@ after(async () => {
   await appPool?.end();
 });
 
-test("alerts reach active staff by permission and skip learners, inactive and demo accounts", async () => {
+test("alerts reach active staff by permission and skip learners and inactive accounts", async () => {
   const names = async (permission) => {
     const ids = await staff.staffWithPermission(permission);
     return Object.keys(people).filter((name) => ids.includes(people[name])).sort();

@@ -1,5 +1,5 @@
 import "server-only";
-import { cookies, headers } from "next/headers";
+import { cookies } from "next/headers";
 import { cache } from "react";
 import { verifyPassword } from "../../scripts/password-security.mjs";
 export { hashPassword, verifyPassword } from "../../scripts/password-security.mjs";
@@ -9,7 +9,6 @@ import { authSessions, profiles, roles, users } from "@/db/schema";
 import { activeSession, deleteSession, insertSession } from "@/db/sessions";
 import { ROLE_LEVEL, homePathForRole } from "@/lib/roles";
 import { can } from "@/lib/rbac";
-import { isDemoEnabled } from "@/lib/demo";
 
 export const SESSION_COOKIE = "pc_session";
 const SESSION_DAYS = 14;
@@ -31,16 +30,6 @@ export type SessionUser = {
   roleName: string;
   roleLevel: number;
   permissions: string[];
-  /** True when the identity came from review mode rather than a real session. */
-  isDemo?: boolean;
-  /** A password-protected practice account, distinct from local anonymous review. */
-  isDemoAccount?: boolean;
-};
-
-const WORKSPACE_ROLE: Record<string, string> = {
-  admin: "super_admin",
-  mentor: "mentor",
-  learn: "student",
 };
 
 export async function createSession(userId: string) {
@@ -84,64 +73,24 @@ const sessionSelection = {
   roleName: roles.name,
   roleLevel: roles.level,
   permissions: roles.permissions,
-  isDemoAccount: users.isDemoAccount,
 };
 
-async function findByRoleSlug(roleSlug: string): Promise<SessionUser | null> {
-  const rows = await db
-    .select(sessionSelection)
-    .from(profiles)
-    .innerJoin(users, eq(profiles.userId, users.id))
-    .innerJoin(roles, eq(profiles.roleId, roles.id))
-    .where(and(eq(roles.slug, roleSlug), eq(users.isActive, true)))
-    .orderBy(profiles.createdAt)
-    .limit(1);
-  const row = rows[0];
-  return row ? { ...row, isDemo: true } : null;
-}
-
-/**
- * Resolves the acting user. A real session cookie always wins; otherwise, for
- * workspace routes only, middleware may supply a review identity so the
- * dashboards can be inspected in environments that block third-party cookies.
- */
+/** Resolves the signed-in user from the session cookie, or null. */
 export const getSessionUser = cache(async (): Promise<SessionUser | null> => {
   const jar = await cookies();
   const token = jar.get(SESSION_COOKIE)?.value;
-
-  if (token) {
-    try {
-      const rows = await db
-        .select(sessionSelection)
-        .from(authSessions)
-        .innerJoin(users, eq(authSessions.userId, users.id))
-        .innerJoin(profiles, eq(profiles.userId, users.id))
-        .innerJoin(roles, eq(profiles.roleId, roles.id))
-        .where(and(activeSession(token), eq(users.isActive, true)))
-        .limit(1);
-      if (rows[0]) return rows[0];
-    } catch {
-      return null;
-    }
-  }
-
-  if (!isDemoEnabled()) return null;
+  if (!token) return null;
 
   try {
-    const headerBag = await headers();
-    const workspace = headerBag.get("x-purpose-demo-workspace");
-    if (!workspace) return null;
-    const override = headerBag.get("x-purpose-demo-role");
-    const roleSlug = override && override.length > 0 ? override : WORKSPACE_ROLE[workspace];
-    if (!roleSlug) return null;
-
-    const demo = await findByRoleSlug(roleSlug);
-    if (demo) return demo;
-
-    // Fresh database: provision the demo accounts, then retry once.
-    const { ensureDemoAccounts } = await import("@/db/accounts");
-    await ensureDemoAccounts();
-    return findByRoleSlug(roleSlug);
+    const rows = await db
+      .select(sessionSelection)
+      .from(authSessions)
+      .innerJoin(users, eq(authSessions.userId, users.id))
+      .innerJoin(profiles, eq(profiles.userId, users.id))
+      .innerJoin(roles, eq(profiles.roleId, roles.id))
+      .where(and(activeSession(token), eq(users.isActive, true)))
+      .limit(1);
+    return rows[0] ?? null;
   } catch {
     return null;
   }

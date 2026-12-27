@@ -13,7 +13,7 @@ export type ContactInput = { submissionId: string; fullName: string; email: stri
 const received = { ok: true, message: "Thank you. Your enquiry has been received by the Purpose Course team. We will use the email address you provided if a reply is needed." };
 
 async function authorize(tx: Tx, actor: SessionUser | null) {
-  if (!actor || actor.isDemo) return false;
+  if (!actor) return false;
   const [current] = await tx.select({ roleSlug: roles.slug, permissions: roles.permissions }).from(profiles).innerJoin(users, eq(profiles.userId, users.id)).innerJoin(roles, eq(profiles.roleId, roles.id)).where(and(eq(profiles.id, actor.profileId), eq(users.isActive, true))).for("share", { of: profiles }).limit(1);
   return can(current, "contact.manage");
 }
@@ -35,11 +35,11 @@ export async function submitContactEnquiry(input: ContactInput, sender: SessionU
     if (duplicate) return received;
     const [recent] = await tx.select({ count: sql<number>`count(*)::int` }).from(contactEnquiries).where(and(eq(contactEnquiries.rateKey, rateKey), sql`${contactEnquiries.createdAt} >= clock_timestamp() - interval '1 hour'`));
     if (recent.count >= 5) return { error: "Too many enquiries were sent recently. Please try again later." };
-    const inserted = await tx.insert(contactEnquiries).values({ id: input.submissionId, fullName, email, subject, body, fingerprint, rateKey, senderProfileId: sender && !sender.isDemo ? sender.profileId : null }).onConflictDoNothing({ target: contactEnquiries.id }).returning({ id: contactEnquiries.id });
+    const inserted = await tx.insert(contactEnquiries).values({ id: input.submissionId, fullName, email, subject, body, fingerprint, rateKey, senderProfileId: sender ? sender.profileId : null }).onConflictDoNothing({ target: contactEnquiries.id }).returning({ id: contactEnquiries.id });
     if (!inserted.length) return { error: "This submission was already used. Refresh and try again." };
     const recipients = await tx.select({ id: profiles.id }).from(profiles).innerJoin(users, eq(profiles.userId, users.id)).innerJoin(roles, eq(profiles.roleId, roles.id)).where(and(eq(users.isActive, true), sql`(${roles.permissions} @> '["contact.manage"]'::jsonb or ${roles.slug} in ('super_admin','platform_admin'))`));
     if (recipients.length) await tx.insert(notifications).values(recipients.map((recipient) => ({ recipientId: recipient.id, type: "system" as const, title: "New website enquiry", body: "An enquiry is waiting in the staff contact inbox.", href: `/admin/contact/${input.submissionId}`, templateKey: "contact.message_received" })));
-    await tx.insert(activityLogs).values({ actorId: sender && !sender.isDemo ? sender.profileId : null, action: "contact.received", entityType: "contact_enquiry", entityId: input.submissionId, description: "Received a website enquiry." });
+    await tx.insert(activityLogs).values({ actorId: sender ? sender.profileId : null, action: "contact.received", entityType: "contact_enquiry", entityId: input.submissionId, description: "Received a website enquiry." });
     return received;
   });
 }

@@ -27,8 +27,6 @@ Runtime variables:
   Budget connections across all deployed instances and the Supabase pool limit.
 - `NEXT_PUBLIC_SUPABASE_URL`: base project URL, without `/rest/v1/`.
 - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`: public client key.
-- `PURPOSE_DEMO_OPEN=false`: demo identities are also blocked for every remote
-  database and in production, regardless of this flag.
 
 Never put an administrator database URI, secret API key, or service-role key
 in a `NEXT_PUBLIC_` variable. `.env.supabase.local` contains administrator
@@ -116,7 +114,7 @@ Create a migration with `supabase migration new <name>`, review the resulting
 SQL, and test it on a separate database before applying it through a deployment
 process. Each new application table needs RLS, a backend policy, explicit
 backend grants, and no public API privileges. Do not use `supabase db reset`
-or a demo seed against the hosted project. Drizzle schema changes alone do
+or the local sample seed against the hosted project. Drizzle schema changes alone do
 not update the hosted database.
 
 For incremental cloud changes after the verified initial import, use:

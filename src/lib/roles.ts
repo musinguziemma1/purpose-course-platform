@@ -31,58 +31,6 @@ export const ROLE_CATALOG = ROLE_DEFINITIONS.map((role) => ({
 
 export const ROLE_LEVEL: Record<string, number> = Object.fromEntries(ROLE_CATALOG.map((role) => [role.slug, role.level]));
 
-export const DEMO_PASSWORD = "Purpose2026!";
-
-export const DEMO_ACCOUNTS: {
-  email: string;
-  password: string;
-  role: RoleSlug;
-  fullName: string;
-  title: string;
-  bio: string;
-}[] = [
-  {
-    email: "admin@purposecourse.org",
-    password: DEMO_PASSWORD,
-    role: "super_admin",
-    fullName: "Alex Ssenyondo",
-    title: "Founder & Lead Facilitator",
-    bio: "Alex founded the School of Purpose and Leadership and oversees the platform, faculty and editorial desk.",
-  },
-  {
-    email: "editor@purposecourse.org",
-    password: DEMO_PASSWORD,
-    role: "editor",
-    fullName: "Grace Namusoke",
-    title: "Managing Editor",
-    bio: "Grace leads the editorial desk, shaping the Purpose Journal and coaching new writers through their first submissions.",
-  },
-  {
-    email: "author@purposecourse.org",
-    password: DEMO_PASSWORD,
-    role: "author",
-    fullName: "Daniel Okello",
-    title: "Writer & Community Host",
-    bio: "Daniel writes on identity, work and calling, and hosts the weekly Purpose Lounge conversation.",
-  },
-  {
-    email: "mentor@purposecourse.org",
-    password: DEMO_PASSWORD,
-    role: "mentor",
-    fullName: "Miriam Kaggwa",
-    title: "Clarity Coach & Mentor",
-    bio: "Miriam walks Intermediate participants through the clarity sessions — gifting, story and the purpose statement.",
-  },
-  {
-    email: "student@purposecourse.org",
-    password: DEMO_PASSWORD,
-    role: "student",
-    fullName: "Joan Kirabo",
-    title: "Intermediate participant · Cohort 04",
-    bio: "Financial analyst, Cohort 04, working through Purpose Discovery and Clarity with Coach Miriam.",
-  },
-];
-
 export function homePathForRole(roleSlug: string | null | undefined) {
   switch (roleSlug) {
     case "author":

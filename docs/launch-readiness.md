@@ -56,7 +56,7 @@ not establish launch readiness.
 - [x] Document deployment, backup/restore, monitoring, and required external account settings; see [operations runbook](deployment-operations.md).
 - [x] Identify the owner's production Vercel target, align Node 24.x, configure the canonical origin and operational secrets, and replace the exhausted session pool with a verified restricted-role transaction pool capped at one connection per instance.
 - [ ] Verify production deployment, recurring jobs, availability alerts and an isolated restore rehearsal with the owner's account settings.
-- [ ] Disable the three owner-requested password-protected demo logins after dashboard review and before public launch.
+- [x] Remove the demo logins before public launch: all nine demo accounts, their practice records and the demo code paths were deleted on 27 December 2026.
 
 External provider configuration and product decisions that cannot be completed
 from this workspace will be recorded explicitly; they will not be marked done
@@ -389,5 +389,6 @@ checking, production build and lint (21 existing warnings, no errors) pass.
 Chrome performed actual password sign-in, 16 admin/8 mentor/14 student navigation
 routes, role boundaries and logout, without browser errors or email delivery.
 Restricted runtime checks confirm the owner's production learning report still
-has no eligible learner activity. These accounts remain available for the owner's
-review and are an explicit prelaunch disable item. See [demo accounts](demo-accounts.md).
+has no eligible learner activity. On 27 December 2026 these three accounts and
+the six disabled seed logins were deleted with their practice records, after a
+checksummed snapshot, and every demo code path was removed.

@@ -108,7 +108,7 @@ export async function createStoreOrder(input: { orderId: string; customerName: s
     if (variants.length !== ids.length) return { error: "One or more book formats are no longer available. Refresh your cart." };
     const byId = new Map(variants.map((row) => [row.variant.id, row]));
     const hasPhysical = variants.some((row) => row.variant.deliveryKind === "physical"), hasDigital = variants.some((row) => row.variant.deliveryKind === "digital");
-    if (hasDigital && (!viewer || viewer.isDemo)) return { error: "Sign in to purchase downloadable books so they can be added securely to your library." };
+    if (hasDigital && !viewer) return { error: "Sign in to purchase downloadable books so they can be added securely to your library." };
     if (hasPhysical && deliveryMethod === "digital_delivery") return { error: "Choose pickup or delivery for the physical books in your bag." };
     if (!hasPhysical && deliveryMethod !== "digital_delivery") return { error: "Choose digital delivery for a PDF-only order." };
     for (const line of input.items) {
@@ -119,7 +119,7 @@ export async function createStoreOrder(input: { orderId: string; customerName: s
     }
     const subtotalUgx = input.items.reduce((total, line) => total + byId.get(line.variantId)!.variant.priceUgx * line.quantity, 0), deliveryUgx = deliveryFeeUgx(deliveryMethod);
     const orderNumber = `PC-${new Date().toISOString().slice(0, 10).replaceAll("-", "")}-${input.orderId.replaceAll("-", "").slice(0, 10).toUpperCase()}`;
-    await tx.insert(storeOrders).values({ id: input.orderId, orderNumber, profileId: viewer && !viewer.isDemo ? viewer.profileId : null, customerName, email, phone, deliveryMethod, paymentMethod: deliveryMethod === "pickup" ? "pay_on_pickup" : deliveryMethod === "digital_delivery" ? "manual_confirmation" : "pay_on_delivery", addressLine: ["pickup", "digital_delivery"].includes(deliveryMethod) ? null : addressLine, city: ["pickup", "digital_delivery"].includes(deliveryMethod) ? null : city, notes: notes || null, subtotalUgx, deliveryUgx, totalUgx: subtotalUgx + deliveryUgx, rateKey });
+    await tx.insert(storeOrders).values({ id: input.orderId, orderNumber, profileId: viewer ? viewer.profileId : null, customerName, email, phone, deliveryMethod, paymentMethod: deliveryMethod === "pickup" ? "pay_on_pickup" : deliveryMethod === "digital_delivery" ? "manual_confirmation" : "pay_on_delivery", addressLine: ["pickup", "digital_delivery"].includes(deliveryMethod) ? null : addressLine, city: ["pickup", "digital_delivery"].includes(deliveryMethod) ? null : city, notes: notes || null, subtotalUgx, deliveryUgx, totalUgx: subtotalUgx + deliveryUgx, rateKey });
     await tx.insert(storeOrderItems).values(input.items.map((line) => { const row = byId.get(line.variantId)!; return { orderId: input.orderId, bookId: row.book.id, variantId: row.variant.id, variantLabel: row.variant.label, deliveryKind: row.variant.deliveryKind, sku: row.book.sku, title: row.book.title, authorName: row.book.authorName, format: row.variant.code, unitPriceUgx: row.variant.priceUgx, quantity: line.quantity, lineTotalUgx: row.variant.priceUgx * line.quantity }; }));
     for (const line of input.items) {
       const row = byId.get(line.variantId)!;
@@ -130,7 +130,7 @@ export async function createStoreOrder(input: { orderId: string; customerName: s
     }
     const recipients = await tx.select({ id: profiles.id }).from(profiles).innerJoin(users, eq(profiles.userId, users.id)).innerJoin(roles, eq(profiles.roleId, roles.id)).where(and(eq(users.isActive, true), sql`(${roles.permissions} @> '["org.manage"]'::jsonb or ${roles.slug} in ('super_admin','platform_admin'))`));
     if (recipients.length) await tx.insert(notifications).values(recipients.map((recipient) => ({ recipientId: recipient.id, type: "system" as const, title: `New bookstore order ${orderNumber}`, body: `${customerName} placed an order for ${input.items.reduce((sum, line) => sum + line.quantity, 0)} book(s).`, href: "/admin/store", templateKey: "store.order_placed", dedupeKey: `store-order:${input.orderId}:${recipient.id}` })));
-    await tx.insert(activityLogs).values({ actorId: viewer && !viewer.isDemo ? viewer.profileId : null, action: "store.order_placed", entityType: "store_order", entityId: input.orderId, description: `Placed bookstore order ${orderNumber}.` });
+    await tx.insert(activityLogs).values({ actorId: viewer ? viewer.profileId : null, action: "store.order_placed", entityType: "store_order", entityId: input.orderId, description: `Placed bookstore order ${orderNumber}.` });
     const message = deliveryMethod === "digital_delivery" ? "Order received. After payment is confirmed, the PDF will unlock in your bookstore library." : deliveryMethod === "pickup" ? "Order received. The team will confirm when it is ready for pickup." : "Order received. The team will confirm delivery by phone or email.";
     return { ok: true, orderId: input.orderId, orderNumber, totalUgx: subtotalUgx + deliveryUgx, message };
   });
@@ -216,6 +216,6 @@ export async function updateStoreOrder(input: { id: string; version: number; sta
 }
 
 export async function getStoreDigitalLibrary(viewer: SessionUser | null) {
-  if (!viewer || viewer.isDemo) return null;
+  if (!viewer) return null;
   return db.transaction(async (tx) => { const actor = await currentActor(tx, viewer); if (!actor) return null; return tx.select({ orderItemId: storeOrderItems.id, orderNumber: storeOrders.orderNumber, title: storeOrderItems.title, authorName: storeOrderItems.authorName, variantLabel: storeOrderItems.variantLabel, mediaId: mediaAssets.id, fileName: mediaAssets.fileName, purchasedAt: storeOrders.placedAt }).from(storeOrderItems).innerJoin(storeOrders, eq(storeOrderItems.orderId, storeOrders.id)).innerJoin(storeBookVariants, eq(storeOrderItems.variantId, storeBookVariants.id)).innerJoin(mediaAssets, eq(storeBookVariants.downloadMediaId, mediaAssets.id)).where(and(eq(storeOrders.profileId, actor.profileId), eq(storeOrders.status, "completed"), eq(storeOrders.paymentStatus, "paid"), eq(storeOrderItems.deliveryKind, "digital"), eq(mediaAssets.state, "ready"))).orderBy(desc(storeOrders.placedAt)); });
 }

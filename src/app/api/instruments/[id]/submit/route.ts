@@ -4,7 +4,6 @@ import { db } from "@/db";
 import { activityLogs, mentorAssignments, profiles, users } from "@/db/schema";
 import { submitInstrument } from "@/db/engine";
 import { getSessionUser } from "@/lib/auth";
-import { ensureDemoAccounts } from "@/db/accounts";
 import { notify } from "@/lib/notifications";
 import { can } from "@/lib/rbac";
 
@@ -26,11 +25,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
   }
 
-  let user = await getSessionUser();
-  if (!user) {
-    await ensureDemoAccounts().catch(() => undefined);
-    user = await getSessionUser();
-  }
+  const user = await getSessionUser();
   if (!user) return NextResponse.json({ error: "Sign in to save your assessment." }, { status: 401 });
   if (!can(user, "instrument.take")) return NextResponse.json({ error: "Learner assessment access required." }, { status: 403 });
   if (!payload || !Array.isArray(payload.responses) || payload.responses.length > 500 || !payload.responses.every((row) => row && Number.isInteger(row.itemId) && Number.isInteger(row.rawValue) && row.rawValue >= 1 && row.rawValue <= 5)) return NextResponse.json({ error: "Choose a valid response for each statement." }, { status: 422 });

@@ -164,7 +164,7 @@ async function migrate(adminEnv, target) {
   url.password = password;
   const runtimeEnv = {
     DATABASE_URL: url.toString(), DATABASE_SSL_CA: adminEnv.DATABASE_SSL_CA,
-    DATABASE_POOL_MAX: "5", PURPOSE_DEMO_OPEN: "false", NEXT_TELEMETRY_DISABLED: "1",
+    DATABASE_POOL_MAX: "5", NEXT_TELEMETRY_DISABLED: "1",
     NEXT_PUBLIC_SUPABASE_URL: adminEnv.NEXT_PUBLIC_SUPABASE_URL,
     NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: adminEnv.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
   };
