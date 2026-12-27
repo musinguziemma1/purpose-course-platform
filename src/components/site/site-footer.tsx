@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { PRINCIPLES } from "@/lib/media";
+import { BrandLogo } from "@/components/site/brand-logo";
 import { PrincipleIcon } from "@/components/site/principle-icon";
 
 export function SiteFooter() {
@@ -11,11 +12,7 @@ export function SiteFooter() {
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div>
             <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gold text-ink">
-                <svg viewBox="0 0 32 32" className="h-6 w-6" fill="none" aria-hidden>
-                  <path d="M16 3l3.2 8.1L28 14l-8.8 2.9L16 25l-3.2-8.1L4 14l8.8-2.9L16 3z" fill="currentColor" />
-                </svg>
-              </span>
+              <BrandLogo plate className="h-11 w-11 rounded-xl" />
               <div>
                 <p className="font-serif text-lg font-semibold tracking-tight">PURPOSE COURSE</p>
                 <p className="text-[9px] font-semibold uppercase tracking-[0.28em] text-gold">
