@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { count } from "drizzle-orm";
 import { ArrowDown, BookOpenText, Compass, Home, Mail, MapPin, Phone, Star, Target, User, Users, type LucideIcon } from "lucide-react";
+import { CoverImage } from "@/components/site/cover-image";
 import { NewsletterForm } from "@/components/site/newsletter-form";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
 import { PublicHero } from "@/components/site/public-hero";
@@ -85,7 +86,9 @@ export default async function AboutPage() {
             </svg>
             <div className="sl-frame">
               <div className="sl-mat">
-                <img src="/images/about-team.jpg" alt="People bringing their hands together during a collaborative workshop" className="aspect-[4/3] object-cover" />
+                <div className="relative aspect-[4/3]">
+                  <CoverImage src="/images/about-team.jpg" alt="People bringing their hands together during a collaborative workshop" sizes="(min-width: 640px) 30rem, 100vw" eager />
+                </div>
               </div>
             </div>
             <figcaption className="mt-6 text-center">
@@ -210,7 +213,7 @@ export default async function AboutPage() {
                     <TiltCard className="sl-card flex h-full flex-col items-center px-6 pb-6 pt-7 text-center">
                       <span className="sl-cameo-frame">
                         <span className="sl-cameo">
-                          {member.avatarUrl ? <img src={member.avatarUrl} alt="" loading="lazy" /> : initials(member.fullName)}
+                          {member.avatarUrl ? <CoverImage src={member.avatarUrl} sizes="88px" /> : initials(member.fullName)}
                         </span>
                       </span>
                       <h3 className="mt-5 font-serif text-[1.3rem] leading-snug text-navy">{member.fullName}</h3>
