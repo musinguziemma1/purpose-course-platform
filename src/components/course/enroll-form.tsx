@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 
 const initialState: EnrollState = {};
 
-export function EnrollForm({ levels }: { levels: { slug: string; name: string }[] }) {
+export function EnrollForm({ levels, cohortName }: { levels: { slug: string; name: string }[]; cohortName: string | null }) {
   const [state, formAction, pending] = useActionState(enrollAction, initialState);
 
   if (state.ok) {
@@ -49,7 +49,7 @@ export function EnrollForm({ levels }: { levels: { slug: string; name: string }[
       </Field>
       <Button type="submit" variant="gold" size="lg" className="w-full" disabled={pending}>
         {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-        {pending ? "Reserving your place…" : "Join the Cohort 04 interest list"}
+        {pending ? "Reserving your place…" : `Join the ${cohortName ? `${cohortName} ` : ""}interest list`}
       </Button>
       <p className="text-[11px] leading-relaxed text-stone-500">
         No payment now. We will confirm dates, fees and the cohort calendar by email. Your details stay with the

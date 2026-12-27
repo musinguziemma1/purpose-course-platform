@@ -13,6 +13,7 @@ import { SectionHeading, SectionLink } from "@/components/site/section-heading";
 import { Reveal } from "@/components/motion/reveal";
 import { PrinciplesCompass } from "@/components/atelier/principles-compass";
 import { Bookshelf, Envelope, Masthead, Medal, RouteMap } from "@/components/atelier/atelier";
+import { nextCohortName } from "@/lib/cohort-name";
 import { PRINCIPLES } from "@/lib/media";
 import {
   getCategoriesWithCounts,
@@ -93,7 +94,7 @@ export default async function HomePage() {
       <HeroCarousel
         headline={settings.hero_headline ? settings.hero_headline.replace(/\.$/, "") : undefined}
         subhead={settings.hero_subhead}
-        cohortName={settings.cohort_name ?? "Cohort 04 · 2026"}
+        cohortName={nextCohortName(settings) ?? "Next cohort"}
         enrolmentStatus={settings.enrollment_status ?? "Interest list open"}
       />
 

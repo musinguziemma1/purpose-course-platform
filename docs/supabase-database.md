@@ -107,8 +107,9 @@ launch. No automatic restore or continuous replication is configured here.
 ## Development and future schema changes
 
 `npm run db:seed` rejects remote/production databases. `setup:local` rejects
-the cloud override. `db:push` runs as the restricted runtime role and cannot
-change the cloud schema. Use reviewed, versioned migrations with separate
+the cloud override. `db:push` stops before connecting unless the target is the
+project-local database on port 54329. The restricted runtime role cannot change
+the cloud schema either. Use reviewed, versioned migrations with separate
 administrator credentials for future cloud changes.
 
 Create a migration with `supabase migration new <name>`, review the resulting

@@ -1,12 +1,12 @@
 import "server-only";
 import { cookies, headers } from "next/headers";
-import { randomBytes } from "node:crypto";
 import { cache } from "react";
 import { verifyPassword } from "../../scripts/password-security.mjs";
 export { hashPassword, verifyPassword } from "../../scripts/password-security.mjs";
-import { and, eq, gt } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { authSessions, profiles, roles, users } from "@/db/schema";
+import { activeSession, deleteSession, insertSession } from "@/db/sessions";
 import { ROLE_LEVEL, homePathForRole } from "@/lib/roles";
 import { can } from "@/lib/rbac";
 import { isDemoEnabled } from "@/lib/demo";
@@ -44,9 +44,8 @@ const WORKSPACE_ROLE: Record<string, string> = {
 };
 
 export async function createSession(userId: string) {
-  const token = randomBytes(32).toString("hex");
   const expiresAt = new Date(Date.now() + SESSION_DAYS * 24 * 60 * 60 * 1000);
-  await db.insert(authSessions).values({ token, userId, expiresAt });
+  const token = await insertSession(userId, expiresAt);
   await db.update(users).set({ lastLoginAt: new Date() }).where(eq(users.id, userId));
   const jar = await cookies();
   const isProduction = process.env.NODE_ENV === "production";
@@ -63,7 +62,7 @@ export async function destroySession() {
   const jar = await cookies();
   const token = jar.get(SESSION_COOKIE)?.value;
   if (token) {
-    await db.delete(authSessions).where(eq(authSessions.token, token));
+    await deleteSession(token);
   }
   jar.delete(SESSION_COOKIE);
 }
@@ -118,7 +117,7 @@ export const getSessionUser = cache(async (): Promise<SessionUser | null> => {
         .innerJoin(users, eq(authSessions.userId, users.id))
         .innerJoin(profiles, eq(profiles.userId, users.id))
         .innerJoin(roles, eq(profiles.roleId, roles.id))
-        .where(and(eq(authSessions.token, token), gt(authSessions.expiresAt, new Date()), eq(users.isActive, true)))
+        .where(and(activeSession(token), eq(users.isActive, true)))
         .limit(1);
       if (rows[0]) return rows[0];
     } catch {

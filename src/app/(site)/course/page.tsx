@@ -1,5 +1,6 @@
 import { UpcomingEvents } from "@/components/academy/upcoming-events";
 import { EnrollForm } from "@/components/course/enroll-form";
+import { nextCohortName } from "@/lib/cohort-name";
 import { TestimonialCarousel } from "@/components/home/testimonial-carousel";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
 import { LevelOutcomes } from "@/components/site/programme-rail";
@@ -53,7 +54,7 @@ export default async function CoursePage() {
   ]);
   const levels = catalogue.flatMap((programme) => programme.levels);
   const sessionCount = levels.reduce((total, level) => total + level.sessions.length, 0);
-  const cohortName = settings.cohort_name ?? "Cohort 04 · 2026";
+  const cohortName = nextCohortName(settings);
 
   return (
     <>
@@ -83,7 +84,7 @@ export default async function CoursePage() {
             details={[
               ["Session length", "90 minutes"],
               ["Delivery", "Online cohorts + round tables"],
-              ["Next cohort", cohortName],
+              ["Next cohort", cohortName ?? "Dates to be announced"],
             ]}
           />
         }
@@ -266,7 +267,7 @@ export default async function CoursePage() {
           <Reveal>
             <p className="eyebrow">Enrolment</p>
             <h2 className="mt-4 font-serif text-4xl leading-tight text-navy">
-              {settings.enrollment_status ?? "Interest list open"} for {cohortName}.
+              {settings.enrollment_status ?? "Interest list open"} for {cohortName ?? "the next cohort"}.
             </h2>
             <p className="mt-4 text-[16px] leading-relaxed text-stone-600">
               Select the programme level that matches your context. The admissions team will share the timetable,
@@ -302,12 +303,13 @@ export default async function CoursePage() {
                     <p className="mt-1.5 font-serif text-[1.8rem] leading-tight">Reserve your place</p>
                     <p className="mt-1 text-[14px] text-paper/75">Interest list only — no payment required today.</p>
                   </div>
-                  <span className="at-plate">{settings.cohort_name ?? "Next cohort"}</span>
+                  <span className="at-plate">{cohortName ?? "Next cohort"}</span>
                 </div>
               </div>
               <div aria-hidden className="at-ticket-perf" />
               <div className="px-6 pb-8 pt-8 sm:px-8">
                 <EnrollForm
+                  cohortName={cohortName}
                   levels={catalogue.flatMap((programme) => programme.levels.map((level) => ({ slug: level.slug, name: `${programme.name} — ${level.name}` })))}
                 />
               </div>

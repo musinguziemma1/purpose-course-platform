@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { databaseConfig } from "./database-config.mjs";
+import { assertProjectLocalDatabase, databaseConfig } from "./database-config.mjs";
 import { isDemoEnabled } from "../src/lib/demo.ts";
 
 test("remote connections reject missing certificates and enforce verified TLS despite URI SSL overrides", () => {
@@ -16,6 +16,18 @@ test("remote connections reject missing certificates and enforce verified TLS de
 test("project-local connections work without a cloud certificate", () => {
   const config = databaseConfig({ DATABASE_URL: "postgresql://local:example@127.0.0.1:54329/local" });
   assert.equal(config.ssl, undefined);
+});
+
+test("schema pushes are confined to the project-local database", () => {
+  assert.doesNotThrow(() => assertProjectLocalDatabase({ DATABASE_URL: "postgresql://local:example@127.0.0.1:54329/local" }));
+  for (const DATABASE_URL of [
+    "postgresql://backend:example@host.pooler.supabase.com:5432/postgres",
+    "postgresql://backend:example@host.pooler.supabase.com:54329/postgres",
+    "postgresql://local:example@127.0.0.1:5432/local",
+  ]) {
+    assert.throws(() => assertProjectLocalDatabase({ DATABASE_URL }), /project-local database/);
+  }
+  assert.throws(() => assertProjectLocalDatabase({}), /DATABASE_URL is required/);
 });
 
 test("connection pools reject invalid or excessive sizes", () => {

@@ -1,3 +1,16 @@
+/**
+ * Schema pushes rewrite tables without a reviewed migration, so they may only
+ * reach the project-managed local database.
+ * @param {NodeJS.ProcessEnv | Record<string, string | undefined>} env
+ */
+export function assertProjectLocalDatabase(env = process.env) {
+  if (!env.DATABASE_URL) throw new Error("DATABASE_URL is required. Run npm run setup:local first.");
+  const url = new URL(env.DATABASE_URL);
+  if (!["localhost", "127.0.0.1"].includes(url.hostname) || url.port !== "54329") {
+    throw new Error("drizzle-kit is restricted to the project-local database on port 54329. Remove the .env.local override to work locally, or use npm run db:migrate:supabase for the hosted database.");
+  }
+}
+
 /** @param {NodeJS.ProcessEnv | Record<string, string | undefined>} env */
 export function databaseConfig(env = process.env) {
   if (!env.DATABASE_URL) throw new Error("DATABASE_URL is required.");
