@@ -1,3 +1,4 @@
+import { CoverImage } from "@/components/site/cover-image";
 import { cn } from "@/lib/utils";
 
 const TONE: Record<string, string> = {
@@ -9,10 +10,12 @@ const TONE: Record<string, string> = {
   terracotta: "from-[#7e321f] via-[#bd5b3c] to-[#572014] text-white",
 };
 
+const SIZES = { hero: "290px", mini: "72px", card: "(min-width: 1024px) 16rem, 50vw" };
+
 export function BookCover({ title, author, tone = "navy", imageUrl, size = "card", className }: { title: string; author: string; tone?: string; imageUrl?: string | null; size?: "card" | "hero" | "mini"; className?: string }) {
   return (
     <div className={cn("group/cover @container relative isolate overflow-hidden rounded-r-lg rounded-l-sm bg-gradient-to-br shadow-[10px_14px_30px_-14px_rgba(7,19,36,.62)]", TONE[tone] ?? TONE.navy, size === "hero" ? "aspect-[3/4] w-full max-w-[290px]" : size === "mini" ? "h-24 w-[72px]" : "aspect-[3/4] w-full", className)} aria-label={`${title} book cover`}>
-      {imageUrl ? <img src={imageUrl} alt={`${title} by ${author}`} className="absolute inset-0 h-full w-full object-cover" /> : null}
+      {imageUrl ? <CoverImage src={imageUrl} alt={`${title} by ${author}`} sizes={SIZES[size]} eager={size === "hero"} /> : null}
       {!imageUrl ? <>
       <span className="absolute inset-y-0 left-0 w-[7%] border-r border-white/20 bg-black/15" aria-hidden />
       <span className="absolute inset-x-[7%] top-0 h-px bg-white/35" aria-hidden />

@@ -4,6 +4,7 @@ import { ArrowLeft, Flag, MessagesSquare, Pin, ThumbsUp, Users } from "lucide-re
 import { getCommunity } from "@/db/learning";
 import { getSessionUser } from "@/lib/auth";
 import { formatDate, relativeTime } from "@/lib/utils";
+import { CoverImage } from "@/components/site/cover-image";
 import { ReplyForm, ReportForm, ThreadForm } from "@/components/platform/forms";
 import { toggleCommunityMembership, toggleReaction } from "@/app/actions/platform";
 
@@ -26,8 +27,8 @@ export default async function CommunityPage({ params }: Params) {
         </Link>
 
         <header className="overflow-hidden rounded-2xl border border-navy/10 bg-paper">
-          <div className="relative">
-            <img src={community.coverImageUrl ?? "/images/community.jpg"} alt="" className="h-32 w-full object-cover" />
+          <div className="relative h-32">
+            <CoverImage src={community.coverImageUrl ?? "/images/community.jpg"} sizes="(min-width: 1024px) 62rem, 100vw" eager />
             <div className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/50 to-transparent" />
             <div className="absolute inset-y-0 left-0 flex flex-col justify-center px-5">
               <p className="text-[9.5px] font-semibold uppercase tracking-[0.18em] text-gold">{community.category} · {community.visibility}</p>
