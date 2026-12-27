@@ -5,6 +5,7 @@ import { db } from "@/db";
 import { courseLevels } from "@/db/schema";
 import { getAcademyAdminStats, getAcademyTree, getLessonMediaCounts, getLiveSessions } from "@/db/courses";
 import { getProgrammeOutlines } from "@/db/programmes";
+import { CoverImage } from "@/components/site/cover-image";
 import { CourseForm, LevelForm } from "@/components/academy/admin-forms";
 import { canAuthorAcademy, getSessionUser } from "@/lib/auth";
 import { formatDateTime } from "@/lib/utils";
@@ -145,7 +146,9 @@ export default async function AdminAcademyPage() {
                     <li key={course.id}>
                       <Link href={`/admin/academy/courses/${course.id}`} className="group flex flex-wrap items-center gap-3.5 px-5 py-3.5 transition-colors hover:bg-cream/60">
                         {course.coverImageUrl ? (
-                          <img src={course.coverImageUrl} alt="" className="h-11 w-16 shrink-0 rounded-md object-cover shadow-[0_0_0_2px_#fffdf8,0_0_0_3px_rgba(18,42,77,0.12),0_4px_8px_-4px_rgba(10,26,48,0.5)]" loading="lazy" />
+                          <span className="relative h-11 w-16 shrink-0 overflow-hidden rounded-md shadow-[0_0_0_2px_#fffdf8,0_0_0_3px_rgba(18,42,77,0.12),0_4px_8px_-4px_rgba(10,26,48,0.5)]">
+                            <CoverImage src={course.coverImageUrl} sizes="64px" />
+                          </span>
                         ) : null}
                         <div className="min-w-0 flex-1">
                           <p className="flex flex-wrap items-center gap-2 text-[14px] font-medium text-navy">

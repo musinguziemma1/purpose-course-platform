@@ -70,7 +70,6 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     <article className="jr-desk pb-16">
       <script
         type="application/ld+json"
-        // eslint-disable-next-line react/no-danger
         dangerouslySetInnerHTML={{
           __html: serializeStructuredData({
             "@context": "https://schema.org",

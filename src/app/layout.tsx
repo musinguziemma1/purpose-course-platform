@@ -2,12 +2,14 @@ import { publicOrigin } from "@/lib/site-url";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
-import { Geist } from "next/font/google";
+import { Fraunces, Geist } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { serializeStructuredData } from "@/lib/structured-data";
 import { MotionProvider } from "@/components/motion/motion-provider";
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+// The optical-size axis gives large headings their finer cut.
+const fraunces = Fraunces({ subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"], variable: "--font-fraunces" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(publicOrigin()),
@@ -46,15 +48,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={cn("font-sans", geist.variable)}>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..700&family=Inter:wght@300..700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="en" data-scroll-behavior="smooth" className={cn("font-sans", geist.variable, fraunces.variable)}>
       <body className="min-h-screen bg-paper text-ink antialiased">
         <a href="#main" className="skip-link">Skip to content</a>
         <MotionProvider>
@@ -62,7 +56,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </MotionProvider>
         <script
           type="application/ld+json"
-          // eslint-disable-next-line react/no-danger
           dangerouslySetInnerHTML={{
             __html: serializeStructuredData({
               "@context": "https://schema.org",
