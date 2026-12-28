@@ -207,13 +207,13 @@ function TagList({ items, emptyText, withIcons = false }: { items: string[]; emp
         // The principle colour marks the label; the text stays navy so it always reads.
         const color = VALUE_COLORS[index % VALUE_COLORS.length];
         return (
-          <li key={`${item}-${index}`} className="lk-chip min-h-9 whitespace-normal px-3.5 py-1.5 text-[14px] text-navy">
+          <li key={`${item}-${index}`} className="lk-chip min-h-9 max-w-full whitespace-normal rounded-[1.125rem] px-3.5 py-1.5 text-[14px] text-navy">
             {Icon ? (
               <Icon aria-hidden className="h-4 w-4 shrink-0" style={{ color }} />
             ) : (
               <span aria-hidden className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: color }} />
             )}
-            {item}
+            <span className="min-w-0 [overflow-wrap:anywhere]">{item}</span>
           </li>
         );
       })}

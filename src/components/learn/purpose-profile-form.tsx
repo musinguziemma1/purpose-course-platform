@@ -19,7 +19,7 @@ const SECTIONS: { key: PrincipleKey; intro: string; fields: FieldSpec[] }[] = [
       { name: "identityStatement", label: "Identity statement", hint: "Two or three sentences in your own words: who you are and what you stand for.", rows: 3, maxLength: 1200 },
       { name: "coreValues", label: "Core values", hint: "One per line or separated by commas, for example: integrity, service, courage.", rows: 3, maxLength: 900, list: true },
       { name: "strengths", label: "Strengths", hint: "What people rely on you for. One per line.", rows: 3, maxLength: 900, list: true },
-      { name: "interests", label: "Interests", hint: "Subjects, causes or activities that energise you.", rows: 2, maxLength: 900, list: true },
+      { name: "interests", label: "Interests", hint: "Subjects, causes or activities that energise you. One per line or separated by commas, up to 300 characters each.", rows: 4, maxLength: 4000, list: true },
     ],
   },
   {
