@@ -1359,7 +1359,7 @@ We are building a digital publishing platform today, an online academy next, and
     { label: "Resources", href: "/resources", sortOrder: 4 },
     { label: "Community", href: "/community", sortOrder: 5 },
     { label: "About", href: "/about", sortOrder: 6 },
-    { label: "Staff login", href: "/login", location: "footer", sortOrder: 1 },
+    { label: "Sign in", href: "/login", location: "footer", sortOrder: 1 },
   ]);
 
   await db.insert(mediaAssets).values([

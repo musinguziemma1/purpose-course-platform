@@ -118,7 +118,7 @@ export function SiteHeader({
               className="hidden items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-2 text-[12px] font-medium text-stone-600 transition-colors hover:text-navy md:inline-flex xl:px-3 xl:text-[13px]"
             >
               <LogIn className="h-4 w-4" />
-              Staff login
+              Sign in
             </Link>
           )}
           <Link
@@ -170,7 +170,7 @@ export function SiteHeader({
                   </Link>
                 ) : (
                   <Link href="/login" className="rounded-lg px-3 py-2.5 text-sm font-medium text-navy hover:bg-cream">
-                    Staff login
+                    Sign in
                   </Link>
                 )}
                 <Link
