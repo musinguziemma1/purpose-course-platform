@@ -31,7 +31,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
     {params.next ? <p className="mt-5 rounded-xl border border-gold/30 bg-gold/5 p-3 text-sm text-stone-600">Sign in to continue to the page you requested.</p> : null}
     {googleSignInAvailable() ? (
       <div className="mt-8">
-        <GoogleButton href={`/api/auth/google${params.next ? `?next=${encodeURIComponent(params.next)}` : ""}`} note="For existing accounts. Use the Google account with the same email address." />
+        <GoogleButton href={`/api/auth/google${params.next ? `?next=${encodeURIComponent(params.next)}` : ""}`} note="No password needed. New learners can apply this way too." />
       </div>
     ) : null}
     <div className={googleSignInAvailable() ? "mt-6" : "mt-8"}><LoginForm next={params.next} /></div>

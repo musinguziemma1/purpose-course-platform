@@ -4,7 +4,7 @@ import { randomUUID, createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import dotenv from "dotenv";
 import pg from "pg";
-import { verifyPassword } from "../scripts/password-security.mjs";
+import { GOOGLE_ONLY, verifyPassword } from "../scripts/password-security.mjs";
 
 let client,
   pool,
@@ -469,6 +469,42 @@ test("approval requires current staff authority, creates only a Student, and is 
   ).rows[0];
   assert.equal(enrollment.status, "enrolled");
   assert.equal(enrollment.level_number, 1);
+});
+
+test("a Google-verified applicant needs no password and can only sign in with Google", async () => {
+  const input = application("google", { password: "", googleVerified: true });
+  assert.ok(
+    (
+      await admissions.requestAdmission(
+        { ...input, googleVerified: false },
+        rate("google"),
+      )
+    ).error,
+    "Without Google, a password is still required.",
+  );
+  const received = await admissions.requestAdmission(input, rate("google"));
+  assert.match(received.message, /Continue with Google/);
+  const row = (
+    await client.query(
+      "select id,password_hash from admission_requests where email=$1",
+      [input.email],
+    )
+  ).rows[0];
+  assert.equal(row.password_hash, GOOGLE_ONLY);
+  assert.ok(
+    (await admissions.reviewAdmission(row.id, "approve", actors.admin)).ok,
+  );
+  const account = (
+    await client.query("select id,password_hash from users where email=$1", [
+      input.email,
+    ])
+  ).rows[0];
+  assert.equal(account.password_hash, GOOGLE_ONLY);
+  const { accountForGoogleEmail } = await import("../src/db/google-sign-in.ts");
+  assert.deepEqual(await accountForGoogleEmail(input.email), {
+    status: "ok",
+    userId: account.id,
+  });
 });
 
 test("declined, invalid, consent-free and rate-limited requests never create active users", async () => {

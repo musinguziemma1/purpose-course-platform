@@ -5,6 +5,7 @@ import { getSessionUser } from "@/lib/auth";
 import { cn, formatDate } from "@/lib/utils";
 import { EmptyDesk, Flourish, LeatherFigures, LearnHero, Stamp, WaxSeal, btn } from "@/components/learn/kit";
 import { TiltCard } from "@/components/learn/tilt-card";
+import { BrandLogo } from "@/components/site/brand-logo";
 
 export const dynamic = "force-dynamic";
 
@@ -57,6 +58,7 @@ export default async function StudentCertificatesPage() {
           {rows.map(({ certificate }) => (
             <TiltCard key={certificate.id}>
               <article className="lk-certificate px-7 pb-8 pt-9 text-center sm:px-10">
+                <BrandLogo className="mx-auto mb-3 h-16 w-16" />
                 <p className="font-serif text-[13px] font-semibold uppercase tracking-[0.32em] text-[#6f540b]">Purpose Course</p>
                 <p className="text-[12px] font-semibold uppercase tracking-[0.24em] text-stone-600">Academy</p>
                 <Flourish className="mx-auto mt-3" />

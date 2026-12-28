@@ -3,8 +3,14 @@
 "Continue with Google" lets people with an **existing, active** Purpose Course
 account sign in with the Google account that uses the same email address.
 Google never creates accounts: new students still apply and are approved by
-staff, and staff/mentors still join through an invitation. A Google address
-without an account is sent to the application form.
+staff, and staff/mentors still join through an invitation.
+
+A Google address without an account is sent to the application form, where the
+person confirms their name and applies without typing an email or password. The
+server takes the address from the sealed `pc_google_applicant` cookie, never from
+the form. Their account stores `google-only` instead of a password hash, so only
+Google can sign them in. People without a Google account apply with an email
+address and a password of 8–128 characters.
 
 The flow is OpenID Connect (authorization code with PKCE, `state` and `nonce`).
 The server exchanges the code with Google, verifies the ID token's RS256
