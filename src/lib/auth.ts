@@ -1,7 +1,7 @@
 import "server-only";
 import { cookies } from "next/headers";
 import { cache } from "react";
-import { verifyPassword } from "../../scripts/password-security.mjs";
+import { GOOGLE_ONLY, verifyPassword } from "../../scripts/password-security.mjs";
 export { hashPassword, verifyPassword } from "../../scripts/password-security.mjs";
 import { and, eq } from "drizzle-orm";
 import { db } from "@/db";
@@ -96,7 +96,7 @@ export const getSessionUser = cache(async (): Promise<SessionUser | null> => {
   }
 });
 
-/** Same scrypt cost for unknown accounts, so response time does not reveal which emails exist. */
+/** Same scrypt cost for unknown and Google-only accounts, so response time reveals neither. */
 const UNKNOWN_ACCOUNT_HASH = `scrypt:${"0".repeat(32)}:${"0".repeat(128)}`;
 
 export async function authenticate(email: string, password: string) {
@@ -106,12 +106,18 @@ export async function authenticate(email: string, password: string) {
     .where(eq(users.email, email.toLowerCase().trim()))
     .limit(1);
   const user = rows[0];
-  if (!user || !user.isActive) {
+  if (!user || !user.isActive || user.passwordHash === GOOGLE_ONLY) {
     verifyPassword(password, UNKNOWN_ACCOUNT_HASH);
     return null;
   }
   if (!verifyPassword(password, user.passwordHash)) return null;
   return user.id;
+}
+
+/** False for people who applied with Google: they have no password to change. */
+export async function accountHasPassword(userId: string) {
+  const [row] = await db.select({ passwordHash: users.passwordHash }).from(users).where(eq(users.id, userId)).limit(1);
+  return row?.passwordHash !== GOOGLE_ONLY;
 }
 
 const LEGACY_MINIMUM: Record<string, string> = { admin: "platform_admin" };

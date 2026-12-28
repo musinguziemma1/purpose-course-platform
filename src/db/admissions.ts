@@ -18,6 +18,7 @@ import { can } from "@/lib/rbac";
 import { canUseMediaLibrary } from "@/lib/media-files";
 import { isUuid, validContactEmail } from "@/lib/contact";
 import {
+  GOOGLE_ONLY,
   hashPassword,
   passwordError,
 } from "../../scripts/password-security.mjs";
@@ -40,13 +41,18 @@ export async function requestAdmission(
     notes: string;
     consent: boolean;
     website: string;
+    /** Only set after this server has verified the address with Google. No password is stored. */
+    googleVerified?: boolean;
   },
   rateKey: string,
 ) {
   const ok = {
     ok: true,
-    message:
-      "Your application has been received. Staff must approve access before you can sign in. Use the password you chose after approval.",
+    message: `Your application has been received. Staff must approve access before you can sign in. ${
+      input.googleVerified
+        ? "After approval, choose Continue with Google."
+        : "Use the password you chose after approval."
+    }`,
   };
   if (input.website) return ok;
   const email = input.email.trim().toLowerCase(),
@@ -65,7 +71,7 @@ export async function requestAdmission(
     };
   if (!input.consent)
     return { error: "Confirm that you have read the privacy notice." };
-  const invalid = passwordError(input.password);
+  const invalid = input.googleVerified ? null : passwordError(input.password);
   if (invalid) return { error: invalid };
   return db.transaction(async (tx) => {
     await tx.execute(
@@ -105,7 +111,9 @@ export async function requestAdmission(
         email,
         fullName,
         notes: notes || null,
-        passwordHash: hashPassword(input.password),
+        passwordHash: input.googleVerified
+          ? GOOGLE_ONLY
+          : hashPassword(input.password),
         rateKey,
       })
       .returning({ id: admissionRequests.id });
@@ -139,7 +147,9 @@ export async function requestAdmission(
         action: "admission.requested",
         entityType: "admission_request",
         entityId: request.id,
-        description: "Received an application for staff review.",
+        description: input.googleVerified
+          ? "Received an application for staff review; Google confirmed the email address."
+          : "Received an application for staff review.",
       });
     return ok;
   });
@@ -295,7 +305,7 @@ export async function reviewAdmission(
       ok: true,
       message:
         decision === "approve"
-          ? "Student account approved and enrolled in the first level. The student can now sign in with their chosen password."
+          ? "Student account approved and enrolled in the first level. The student can now sign in."
           : "Application declined. No account was created.",
     };
   });

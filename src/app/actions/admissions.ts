@@ -1,21 +1,32 @@
 "use server";
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { requestAdmission, reviewAdmission } from "@/db/admissions";
 import { getSessionUser } from "@/lib/auth";
 import { contactRateKey } from "@/lib/contact";
+import { googleApplicant } from "@/lib/google-applicant";
+import { GOOGLE_APPLICANT_COOKIE } from "@/lib/google-auth";
 export type AdmissionState = { ok?: boolean; error?: string; message?: string };
 export async function applyForAccount(
   _previous: AdmissionState,
   form: FormData,
 ): Promise<AdmissionState> {
+  const viaGoogle = form.get("method") === "google";
+  // The address comes from the sealed cookie, so a form can never claim one that Google did not verify.
+  const applicant = viaGoogle ? await googleApplicant() : null;
+  if (viaGoogle && !applicant)
+    return {
+      error:
+        "Your Google confirmation has expired. Select “Choose another Google account” to confirm it again.",
+    };
   const password = String(form.get("password") ?? "");
-  if (password !== String(form.get("confirmPassword") ?? ""))
+  if (!applicant && password !== String(form.get("confirmPassword") ?? ""))
     return { error: "Your passwords do not match." };
   try {
-    return await requestAdmission(
+    const result: AdmissionState = await requestAdmission(
       {
-        email: String(form.get("email") ?? ""),
+        email: applicant?.email ?? String(form.get("email") ?? ""),
+        googleVerified: Boolean(applicant),
         fullName: String(form.get("fullName") ?? ""),
         password,
         notes: String(form.get("notes") ?? ""),
@@ -24,6 +35,9 @@ export async function applyForAccount(
       },
       contactRateKey(await headers()),
     );
+    if (applicant && result.ok)
+      (await cookies()).delete(GOOGLE_APPLICANT_COOKIE);
+    return result;
   } catch {
     return {
       error:

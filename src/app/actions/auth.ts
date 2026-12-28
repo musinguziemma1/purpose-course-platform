@@ -6,7 +6,7 @@ import { contactRateKey } from "@/lib/contact";
 import { hashLoginEmail, loginBlocked, recordLoginAttempt } from "@/db/login-throttle";
 import { authenticate, createSession, destroySession, getSessionUser } from "@/lib/auth";
 import { workspaceHomeForUser } from "@/db/google-sign-in";
-import { signInDestination } from "@/lib/google-auth";
+import { googleSignInAvailable, signInDestination } from "@/lib/google-auth";
 
 export type LoginState = { error?: string };
 
@@ -32,7 +32,8 @@ export async function loginAction(_prev: LoginState, formData: FormData): Promis
   const userId = await authenticate(email, password);
   await recordLoginAttempt({ emailHash, rateKey, succeeded: Boolean(userId) });
   if (!userId) {
-    return { error: "Those credentials do not match an active account." };
+    // Shown for every failure, so it does not reveal which accounts use Google.
+    return { error: `Those credentials do not match an active account.${googleSignInAvailable() ? " If you applied with Google, choose Continue with Google." : ""}` };
   }
 
   await createSession(userId);

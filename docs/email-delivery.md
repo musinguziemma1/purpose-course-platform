@@ -6,7 +6,7 @@ invitation for an address revokes its previous pending link. Existing accounts
 use the administrator recovery procedure; an invitation cannot reset their
 password or reactivate a disabled account.
 
-The recipient sets a password of 15–128 characters. Activation creates credentials,
+The recipient sets a password of 8–128 characters. Activation creates credentials,
 the assigned profile, organization membership, audit record, and token consumption
 in one transaction. It does not grant course enrollment. The inviter's current
 permissions are checked during creation and redemption; only a Super Admin can

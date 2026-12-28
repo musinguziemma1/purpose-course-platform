@@ -1,5 +1,6 @@
 import { publicOrigin } from "@/lib/site-url";
 import { getCertificateByCode } from "@/db/assessments";
+import { CERTIFICATE_LOGO } from "@/lib/certificate-logo";
 
 export const dynamic = "force-dynamic";
 
@@ -50,10 +51,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ cod
   <rect x="30" y="30" width="1540" height="18" fill="url(#gold)"/>
   <rect x="30" y="1082" width="1540" height="18" fill="url(#gold)"/>
 
-  <g transform="translate(800 168)">
-    <circle r="54" fill="url(#navy)"/>
-    <path d="M0 -30l8.2 20.7L29 -1.6 5.2 6.3 0 28l-5.2-21.7L-29-1.6l20.8-7.7z" fill="url(#gold)"/>
-  </g>
+  <image x="732" y="90" width="136" height="136" href="${CERTIFICATE_LOGO}"/>
 
   <text x="800" y="282" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="52" letter-spacing="7" fill="#122a4d">PURPOSE COURSE</text>
   <text x="800" y="318" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15" letter-spacing="7" fill="#a5811a">DISCOVER · CLARIFY · LIVE · IMPACT</text>

@@ -3,14 +3,15 @@ import { CheckCircle2, UserRound } from "lucide-react";
 import { ProfileForm } from "@/components/auth/profile-form";
 import { PasswordForm } from "@/components/auth/password-form";
 import { profileIsComplete } from "@/lib/profile";
-import { homePathForRole, type SessionUser } from "@/lib/auth";
+import { accountHasPassword, homePathForRole, type SessionUser } from "@/lib/auth";
 
 /**
  * headerless: the page supplies its own heading (the admin console does).
  * continueHref: where the person was going when sign-in sent them here to finish their profile.
  */
-export function AccountSettings({ user, headerless = false, continueHref }: { user: SessionUser; headerless?: boolean; continueHref?: string }) {
+export async function AccountSettings({ user, headerless = false, continueHref }: { user: SessionUser; headerless?: boolean; continueHref?: string }) {
   const complete = profileIsComplete(user);
+  const hasPassword = await accountHasPassword(user.userId);
   const onwardHref = continueHref ?? homePathForRole(user.roleSlug);
   const onwardLabel = continueHref ? (continueHref.startsWith("/blog") ? "Back to the article" : "Continue where you left off") : "Continue to workspace";
   return (
@@ -82,7 +83,14 @@ export function AccountSettings({ user, headerless = false, continueHref }: { us
         <h2 className="mb-4 font-serif text-xl text-navy">
           Password &amp; security
         </h2>
-        <PasswordForm />
+        {hasPassword ? (
+          <PasswordForm />
+        ) : (
+          <p className="text-sm text-stone-600">
+            You sign in with Google ({user.email}), so there is no password to
+            remember or change here.
+          </p>
+        )}
       </section>
     </div>
   );
