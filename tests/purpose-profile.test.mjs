@@ -90,6 +90,22 @@ test("the journey reflects real lesson progress, profile evidence and recommenda
   assert.deepEqual([finished.completedCount, finished.lessonCount], [2, 2]);
 });
 
+test("an interest can run to 300 characters while the other lists stay at 60", async () => {
+  const { version } = await journey.getOwnPurposeProfile(actors.student);
+  const current = String(version);
+  const tooLong = await journey.savePurposeProfile(form({ version: current, interests: "x".repeat(301) }), actors.student);
+  assert.match(tooLong.error, /each of your interests within 300 characters/);
+  for (const [field, label] of [["coreValues", "core values"], ["strengths", "strengths"], ["skills", "skills"], ["developmentAreas", "development areas"]]) {
+    const rejected = await journey.savePurposeProfile(form({ version: current, [field]: "x".repeat(61) }), actors.student);
+    assert.match(rejected.error, new RegExp(`each of your ${label} within 60 characters`));
+  }
+  assert.equal((await journey.getOwnPurposeProfile(actors.student)).version, version, "Rejected saves change nothing.");
+  // The fullest valid list: 12 interests of 300 characters each.
+  const interests = Array.from({ length: 12 }, (_, index) => `${index} `.padEnd(300, "x"));
+  assert.equal((await journey.savePurposeProfile(form({ version: current, interests: interests.join("\n") }), actors.student)).ok, true);
+  assert.deepEqual((await journey.getOwnPurposeProfile(actors.student)).interests, interests);
+});
+
 after(async () => {
   if (client) {
     if (users.length) {

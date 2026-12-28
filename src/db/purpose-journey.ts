@@ -58,6 +58,11 @@ function fieldsFrom(row: typeof purposeProfiles.$inferSelect | undefined): Purpo
   };
 }
 
+/** Longest single entry accepted in each list. Interests are often written as a phrase or sentence. */
+const LIST_ITEM_LIMITS: Record<(typeof LIST_FIELDS)[number], number> = {
+  coreValues: 60, strengths: 60, interests: 300, skills: 60, developmentAreas: 60,
+};
+
 /** Normalises a comma/line separated list: trimmed, de-duplicated, bounded. */
 export function parseList(value: string) {
   const seen = new Set<string>();
@@ -120,7 +125,8 @@ export async function savePurposeProfile(input: Record<string, string>, viewer: 
   for (const field of LIST_FIELDS) {
     const items = parseList(input[field] ?? "");
     if (items.length > 12) return { error: `List up to 12 ${LIST_LABELS[field]}.` };
-    if (items.some((item) => item.length > 60)) return { error: `Keep each of your ${LIST_LABELS[field]} within 60 characters.` };
+    const itemLimit = LIST_ITEM_LIMITS[field];
+    if (items.some((item) => item.length > itemLimit)) return { error: `Keep each of your ${LIST_LABELS[field]} within ${itemLimit} characters.` };
     values[field] = items;
   }
   const sharedWithMentor = input.sharedWithMentor === "on" || input.sharedWithMentor === "true";

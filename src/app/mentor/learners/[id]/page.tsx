@@ -23,7 +23,7 @@ function ProfileItem({ label, value }: { label: string; value: string | string[]
   return (
     <div>
       <dt className="text-[11.5px] font-semibold uppercase tracking-[0.1em] text-stone-500">{label}</dt>
-      <dd className="mt-0.5 whitespace-pre-line text-[14px] leading-relaxed text-navy">
+      <dd className="mt-0.5 whitespace-pre-line text-[14px] leading-relaxed text-navy [overflow-wrap:anywhere]">
         {text || <span className="font-serif italic text-stone-500">Not written yet</span>}
       </dd>
     </div>
