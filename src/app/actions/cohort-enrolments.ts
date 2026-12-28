@@ -2,6 +2,7 @@
 import { revalidatePath } from "next/cache";
 import { getSessionUser } from "@/lib/auth";
 import {
+  activateCohort,
   changeCohortMember,
   createLevelEnrolment,
   manageEnrolment,
@@ -57,6 +58,18 @@ export async function saveCohort(
     weeks: text(form, "weeks"),
   };
   const result = await saveCohortSetup(input, await getSessionUser());
+  if ("ok" in result && result.ok) await refresh();
+  return result;
+}
+/** Opens a draft cohort so its members can see it. */
+export async function openCohort(
+  _prev: CohortState,
+  form: FormData,
+): Promise<CohortState> {
+  const result = await activateCohort(
+    { cohortId: Number(form.get("cohortId")), version: text(form, "version") },
+    await getSessionUser(),
+  );
   if ("ok" in result && result.ok) await refresh();
   return result;
 }

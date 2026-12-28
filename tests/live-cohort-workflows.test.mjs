@@ -970,3 +970,69 @@ test("completing a level releases the learner's active cohort seat", async () =>
     "removed",
   );
 });
+
+test("a draft cohort stays closed to its learners until an administrator activates it", async () => {
+  const { getDraftCohortPlacement } = await import("../src/db/cohort-placement.ts");
+  const { cohorts: cohortTable } = await import("../src/db/schema.ts");
+  const { and, eq } = await import("drizzle-orm");
+  const email = key + "-draft-learner@example.invalid";
+  const user = (await client.query("insert into users(email,password_hash)values($1,'fixture-no-login')returning id", [email])).rows[0];
+  ids.users.push(user.id);
+  const profile = (
+    await client.query(
+      "insert into profiles(user_id,role_id,full_name,slug)select $1,id,$2,$3 from roles where slug='student' returning id",
+      [user.id, key + " draft learner", key + "-draft-learner"],
+    )
+  ).rows[0];
+  const learner = { profileId: profile.id, userId: user.id, email, fullName: key + " draft learner", roleSlug: "student", permissions: [], roleName: "student" };
+  await client.query("insert into enrollments(profile_id,email,full_name,level_id,status)values($1,$2,$3,$4,'enrolled')", [profile.id, email, learner.fullName, ids.levelB]);
+  const created = await cohort.saveCohortSetup(
+    {
+      name: key + " Draft",
+      description: "A draft cohort that stays closed to learners until it is activated.",
+      levelId: ids.levelB,
+      courseId: null,
+      capacity: 5,
+      startsAt: future(2),
+      endsAt: future(30),
+      cadence: "Weekly",
+      status: "draft",
+      weeks: "",
+    },
+    actors.admin,
+  );
+  assert.equal(created.ok, true, created.error);
+  ids.cohorts.push(created.id);
+  const readable = async () =>
+    (await db.select({ id: cohortTable.id }).from(cohortTable).where(and(eq(cohortTable.id, created.id), access.cohortReadable(learner)))).length;
+  const latestNotice = async () =>
+    (await client.query("select title,body,href from notifications where recipient_id=$1 order by created_at desc, id desc limit 1", [profile.id])).rows[0];
+
+  const placed = await cohort.changeCohortMember({ cohortId: created.id, profileId: profile.id, role: "learner", status: "active" }, actors.admin);
+  assert.equal(placed.ok, true, placed.error);
+  const placementNotice = await latestNotice();
+  assert.equal(placementNotice.href, "/learn/cohort");
+  assert.match(placementNotice.body, /due to open on/, "the placement notice says when a draft cohort opens");
+  assert.equal(await readable(), 0, "learners cannot open a draft cohort");
+  const placement = await getDraftCohortPlacement(profile.id, learner);
+  assert.equal(placement?.name, key + " Draft", "the learner page can still show their place");
+
+  const draft = await row("cohorts", created.id);
+  const activation = { cohortId: created.id, version: draft.updated_at.toISOString() };
+  assert.match((await cohort.activateCohort(activation, actors.mentor)).error, /permission/);
+  assert.match((await cohort.activateCohort({ ...activation, version: new Date(0).toISOString() }, actors.admin)).error, /changed/);
+  assert.equal((await row("cohorts", created.id)).status, "draft");
+
+  const opened = await cohort.activateCohort(activation, actors.admin);
+  assert.equal(opened.ok, true, opened.error);
+  assert.match(opened.message, /learner can now see it/);
+  assert.equal((await row("cohorts", created.id)).status, "active");
+  assert.equal(await readable(), 1, "learners can open the cohort once it is active");
+  assert.equal(await getDraftCohortPlacement(profile.id, learner), null);
+  const openedNotice = await latestNotice();
+  assert.equal(openedNotice.title, "Your cohort is open");
+  assert.equal(openedNotice.href, "/learn/cohort");
+
+  const active = await row("cohorts", created.id);
+  assert.match((await cohort.activateCohort({ cohortId: created.id, version: active.updated_at.toISOString() }, actors.admin)).error, /already active/);
+});
