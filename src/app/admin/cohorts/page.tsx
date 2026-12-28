@@ -5,7 +5,7 @@ import { db } from "@/db";
 import { cohortMembers, cohorts, courses } from "@/db/schema";
 import { getProgrammeLevelOptions } from "@/db/programme-options";
 import { requireAdminPage } from "@/lib/page-access";
-import { CohortSetupForm } from "@/components/academy/cohort-forms";
+import { CohortActivateControl, CohortSetupForm } from "@/components/academy/cohort-forms";
 import { GlassMeter, Led, Odometer } from "@/components/admin/console/instruments";
 import { ConsoleEmpty, ConsoleHeader, Panel, keyClass, staggerStyle } from "@/components/admin/console/surfaces";
 
@@ -69,9 +69,19 @@ export default async function AdminCohortsPage() {
                       {cohort.startsAt.toISOString().slice(0, 10)} → {cohort.endsAt.toISOString().slice(0, 10)}
                     </p>
                     {cohort.description ? <p className="mt-3 text-[14px] leading-relaxed text-stone-700">{cohort.description}</p> : null}
-                    <Link href={`/admin/cohorts/${cohort.id}`} className={keyClass("navy", "sm", "mt-4")}>
-                      Manage cohort <ArrowRight aria-hidden />
-                    </Link>
+                    {cohort.status === "draft" ? (
+                      <p className="mt-3 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[13px] text-amber-900">
+                        Draft: learners cannot see this cohort until it is activated.
+                      </p>
+                    ) : null}
+                    <div className="mt-4 flex flex-wrap items-start gap-3">
+                      <Link href={`/admin/cohorts/${cohort.id}`} className={keyClass("navy", "sm")}>
+                        Manage cohort <ArrowRight aria-hidden />
+                      </Link>
+                      {cohort.status === "draft" ? (
+                        <CohortActivateControl cohortId={cohort.id} version={cohort.updatedAt.toISOString()} size="sm" />
+                      ) : null}
+                    </div>
                   </div>
                   <div className="k-ticket-stub flex flex-col justify-center gap-2 p-5">
                     <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-stone-600">Seats taken</p>

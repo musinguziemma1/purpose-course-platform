@@ -14,6 +14,7 @@ import {
   users,
 } from "@/db/schema";
 import {
+  CohortActivateControl,
   CohortSetupForm,
   CohortMemberForm,
   CohortMembershipControl,
@@ -21,7 +22,7 @@ import {
 import { getProgrammeLevelOptions } from "@/db/programme-options";
 import { can } from "@/lib/rbac";
 import { ArrowRight, CalendarDays, Settings2, UserPlus, UsersRound } from "lucide-react";
-import { initials } from "@/lib/utils";
+import { formatDate, initials } from "@/lib/utils";
 import { GlassMeter, Led } from "@/components/admin/console/instruments";
 import { ConsoleHeader, Panel, keyClass } from "@/components/admin/console/surfaces";
 export const dynamic = "force-dynamic";
@@ -117,6 +118,8 @@ export default async function CohortDetail({
   ).length;
   const open = Math.max(0, cohort.capacity - size);
   const editable = ["draft", "active"].includes(cohort.status);
+  // eslint-disable-next-line react-hooks/purity -- This dynamic Server Component reads the current request time.
+  const startsLater = cohort.startsAt.getTime() > Date.now();
   return (
     <div className="space-y-6">
       <ConsoleHeader
@@ -129,6 +132,30 @@ export default async function CohortDetail({
           <GlassMeter value={size} max={Math.max(cohort.capacity, 1)} tone={open === 0 ? "amber" : "source"} label={`${size} of ${cohort.capacity} seats taken`} />
         </div>
       </ConsoleHeader>
+      {cohort.status === "draft" ? (
+        <section
+          aria-label="Draft cohort"
+          className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4"
+        >
+          <div className="min-w-0 max-w-2xl">
+            <p className="font-semibold text-amber-950">
+              This cohort is a draft, so its learners cannot see it yet.
+            </p>
+            <p className="mt-1 text-[14px] leading-relaxed text-amber-900">
+              {size === 0
+                ? "Learners you place in it will see only a notice that they have a place."
+                : `${size === 1 ? "Its learner sees" : `Its ${size} learners see`} only a notice that they have a place${startsLater ? `, due to open on ${formatDate(cohort.startsAt)}` : ""}.`}{" "}
+              {startsLater ? null : `Its start date, ${formatDate(cohort.startsAt)}, has passed. `}
+              Activate the cohort when you want them to see its schedule, live
+              sessions and members. They will be notified.
+            </p>
+          </div>
+          <CohortActivateControl
+            cohortId={id}
+            version={cohort.updatedAt.toISOString()}
+          />
+        </section>
+      ) : null}
       <div className="grid items-start gap-5 xl:grid-cols-[1.4fr_1fr]">
         <div className="space-y-5">
           <Panel title="Members and faculty" icon={UsersRound} action={<span className="text-[12.5px] text-stone-600">{members.length} people</span>}>
