@@ -20,7 +20,7 @@ import { currentActor, type Transaction } from "@/db/actor";
 import type { SessionUser } from "@/lib/auth";
 import { can } from "@/lib/rbac";
 import { isUuid } from "@/lib/contact";
-import { slugify } from "@/lib/utils";
+import { formatDate, slugify } from "@/lib/utils";
 import { getLevelPathway } from "@/db/programme-pathway";
 export type CohortInput = {
   id?: number;
@@ -55,6 +55,16 @@ async function audit(
 async function allowed(tx: Transaction, viewer: SessionUser | null) {
   const actor = await currentActor(tx, viewer);
   return actor && can(actor, "cohort.manage") ? actor : null;
+}
+/**
+ * Members cannot see a draft cohort yet, so a placement message says when it
+ * opens instead of sending them to a page that has nothing to show.
+ */
+export function draftPlacementNote(cohort: { status: string; startsAt: Date }) {
+  if (cohort.status !== "draft") return "";
+  return cohort.startsAt.getTime() > Date.now()
+    ? ` The cohort is due to open on ${formatDate(cohort.startsAt)}. Its schedule, sessions and members appear once it is active.`
+    : " Its schedule, sessions and members appear once the programme team opens the cohort.";
 }
 export async function saveCohortSetup(
   input: CohortInput,
@@ -520,7 +530,10 @@ export async function changeCohortMember(
           input.status === "removed"
             ? "Cohort membership updated"
             : "Cohort placement confirmed",
-        body: `${cohort.name}: ${input.status === "removed" ? "membership removed" : input.role + " membership active"}. Your learning progress is preserved.`,
+        body:
+          input.status === "removed"
+            ? `${cohort.name}: membership removed. Your learning progress is preserved.`
+            : `${cohort.name}: ${input.role} membership active.${draftPlacementNote(cohort)} Your learning progress is preserved.`,
         href: person.roleSlug === "student" ? "/learn/cohort" : "/mentor/live",
       });
     await audit(tx, actor, "cohort.membership_changed", String(cohort.id));
@@ -530,6 +543,89 @@ export async function changeCohortMember(
         input.status === "removed"
           ? "Membership removed. Learning progress is preserved."
           : "Membership and enrolment are synchronized.",
+    };
+  });
+}
+/**
+ * Opens a draft cohort to its members. Learners see a draft cohort only as a
+ * placement notice; once it is active, /learn/cohort shows its schedule, live
+ * sessions and peers. Every active member is told it has opened.
+ */
+export async function activateCohort(
+  input: { cohortId: number; version: string },
+  viewer: SessionUser | null,
+) {
+  if (!Number.isSafeInteger(input.cohortId) || input.cohortId < 1)
+    return { error: "Choose a valid cohort." };
+  return db.transaction(async (tx) => {
+    await tx.execute(sql`select pg_advisory_xact_lock(725104, 5)`);
+    await tx.execute(sql`select pg_advisory_xact_lock(725104, 6)`);
+    const actor = await allowed(tx, viewer);
+    if (!actor) return { error: "Cohort management permission required." };
+    const [cohort] = await tx
+      .select()
+      .from(cohorts)
+      .where(eq(cohorts.id, input.cohortId))
+      .for("update")
+      .limit(1);
+    if (!cohort) return { error: "Cohort not found." };
+    if (cohort.updatedAt.toISOString() !== input.version)
+      return { error: "This cohort changed. Refresh before activating it." };
+    if (cohort.status !== "draft")
+      return {
+        error:
+          cohort.status === "active"
+            ? "This cohort is already active."
+            : "Only a draft cohort can be activated.",
+      };
+    if (!cohort.levelId)
+      return { error: "Set the cohort's level before activating it." };
+    if (cohort.endsAt.getTime() <= Date.now())
+      return {
+        error:
+          "This cohort's end date has passed. Update its dates before activating it.",
+      };
+    await tx
+      .update(cohorts)
+      .set({
+        status: "active",
+        updatedAt: new Date(
+          Math.max(Date.now(), cohort.updatedAt.getTime() + 1),
+        ),
+      })
+      .where(eq(cohorts.id, cohort.id));
+    const members = await tx
+      .select({ profileId: cohortMembers.profileId, role: cohortMembers.role })
+      .from(cohortMembers)
+      .innerJoin(profiles, eq(cohortMembers.profileId, profiles.id))
+      .innerJoin(users, eq(profiles.userId, users.id))
+      .where(
+        and(
+          eq(cohortMembers.cohortId, cohort.id),
+          eq(cohortMembers.status, "active"),
+          eq(users.isActive, true),
+        ),
+      );
+    for (let i = 0; i < members.length; i += 200)
+      await tx.insert(notifications).values(
+        members.slice(i, i + 200).map((member) => ({
+          recipientId: member.profileId,
+          type: "system" as const,
+          title: "Your cohort is open",
+          body: `${cohort.name} is now active. Its schedule, live sessions and members are ready.`,
+          href: member.role === "learner" ? "/learn/cohort" : "/mentor/live",
+        })),
+      );
+    await audit(tx, actor, "cohort.activated", String(cohort.id));
+    const learners = members.filter((member) => member.role === "learner").length;
+    return {
+      ok: true as const,
+      message:
+        learners === 0
+          ? "Cohort activated. Learners you place in it will see it on their cohort page straight away."
+          : learners === 1
+            ? "Cohort activated. Its learner can now see it on their cohort page."
+            : `Cohort activated. Its ${learners} learners can now see it on their cohort page.`,
     };
   });
 }
@@ -738,7 +834,10 @@ export async function manageEnrolment(
         recipientId: profileId,
         type: "system",
         title: "Enrolment updated",
-        body: `Your enrolment is ${input.status}. Learning progress has been retained.`,
+        body:
+          cohort && input.status === "enrolled"
+            ? `Your enrolment is enrolled, in ${cohort.name}.${draftPlacementNote(cohort)} Learning progress has been retained.`
+            : `Your enrolment is ${input.status}. Learning progress has been retained.`,
         href: "/learn/courses",
       });
     await audit(tx, actor, "enrolment.updated", record.id);

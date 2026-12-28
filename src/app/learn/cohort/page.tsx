@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, CalendarDays, ClipboardCheck, GraduationCap, Radio, Users, Video } from "lucide-react";
 import { getAttendanceForProfile, getCohortForProfile } from "@/db/learning";
+import { getDraftCohortPlacement } from "@/db/cohort-placement";
 import { getSessionUser } from "@/lib/auth";
 import { cn, formatDate, formatDateTime, initials } from "@/lib/utils";
 import { Chip, Coin, EmptyDesk, LeatherChip, LearnHero, Panel, PinnedPhoto, StatPlaque, btn, statusTone } from "@/components/learn/kit";
@@ -13,8 +14,34 @@ export default async function LearnerCohortPage() {
   const user = await getSessionUser();
   if (!user) return null;
   const [cohort, attendance] = await Promise.all([getCohortForProfile(user.profileId), getAttendanceForProfile(user.profileId)]);
+  // eslint-disable-next-line react-hooks/purity -- This dynamic Server Component reads the current request time.
+  const now = Date.now();
 
   if (!cohort) {
+    // A draft cohort stays closed to its members, but they should know they have a place in it.
+    const placement = await getDraftCohortPlacement(user.profileId, user);
+    if (placement) {
+      const opensLater = placement.startsAt.getTime() > now;
+      return (
+        <div className="space-y-7">
+          <LearnHero size="md" eyebrow={placement.levelName ?? "Learning together"} title="My cohort" />
+          <EmptyDesk
+            icon={CalendarDays}
+            title={`You have a place in ${placement.name}.`}
+            description={
+              opensLater
+                ? `Your cohort is due to open on ${formatDate(placement.startsAt)}. Its schedule, live sessions and members will appear here when it opens. Keep learning from your enrolled courses until then.`
+                : "Your programme team is getting your cohort ready. Its schedule, live sessions and members will appear here as soon as it opens. Keep learning from your enrolled courses until then."
+            }
+            action={
+              <Link href="/learn/courses" className={btn.navy}>
+                Continue learning
+              </Link>
+            }
+          />
+        </div>
+      );
+    }
     return (
       <div className="space-y-7">
         <LearnHero size="md" eyebrow="Learning together" title="My cohort" />
@@ -32,8 +59,6 @@ export default async function LearnerCohortPage() {
     );
   }
 
-  // eslint-disable-next-line react-hooks/purity -- This dynamic Server Component reads the current request time.
-  const now = Date.now();
   const currentWeek =
     cohort.weeks.find((week) => week.startsAt && week.endsAt && week.startsAt.getTime() <= now && week.endsAt.getTime() >= now) ?? cohort.weeks[0];
   const learners = cohort.members.filter((member) => member.member.role === "learner");

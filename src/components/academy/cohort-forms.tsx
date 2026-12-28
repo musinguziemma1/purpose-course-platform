@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useActionState, useState } from "react";
 import {
+  openCohort,
   saveCohort,
   saveCohortMember,
   saveEnrolment,
@@ -193,7 +194,8 @@ export function CohortSetupForm({
           </Field>
         ) : null}
         <p className="text-xs leading-relaxed text-stone-500">
-          A draft can be prepared before activation. Completed and cancelled
+          A draft can be prepared before activation, but its learners cannot
+          see it until it is active. Completed and cancelled
           cohorts stay closed. Cancelling a cohort also cancels its remaining
           live sessions.
         </p>
@@ -283,6 +285,40 @@ export function CohortMemberForm({
           {candidates.length ? "Add or transfer member" : "No eligible accounts"}
         </button>
       </fieldset>
+    </form>
+  );
+}
+/** One step from draft to active: the cohort's members can see it as soon as this succeeds. */
+export function CohortActivateControl({
+  cohortId,
+  version,
+  size = "md",
+}: {
+  cohortId: number;
+  version: string;
+  size?: "sm" | "md";
+}) {
+  const [state, action, pending] = useActionState<CohortState, FormData>(
+    openCohort,
+    {},
+  );
+  return (
+    <form action={action} className="space-y-2">
+      <input type="hidden" name="cohortId" value={cohortId} />
+      <input type="hidden" name="version" value={version} />
+      {state.ok ? null : (
+        <button
+          disabled={pending}
+          className={
+            size === "sm"
+              ? "rounded-full bg-source px-4 py-2 text-xs font-semibold text-paper disabled:opacity-50"
+              : "rounded-full bg-source px-5 py-2.5 text-sm font-semibold text-paper disabled:opacity-50"
+          }
+        >
+          {pending ? "Activating…" : "Activate cohort"}
+        </button>
+      )}
+      <Note state={state} />
     </form>
   );
 }
