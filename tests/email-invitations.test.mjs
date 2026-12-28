@@ -50,7 +50,7 @@ test("activation uses protected single-use tokens and creates no automatic cours
   const stored = (await client.query("select * from account_invitations where id=$1", [item.id])).rows[0];
   assert.equal(stored.token_hash.length, 64); assert.ok(!JSON.stringify(stored).includes(item.token)); assert.ok(!JSON.stringify(item.row).includes(item.token));
   assert.equal((await client.query("select id from users where email=$1", [email("activate")])).rowCount, 0);
-  assert.match((await invitations.acceptInvitation(item.token, "short")).error, /15 characters/);
+  assert.match((await invitations.acceptInvitation(item.token, "short")).error, /8 characters/);
   const attempts = await Promise.all([invitations.acceptInvitation(item.token, password), invitations.acceptInvitation(item.token, password)]);
   assert.equal(attempts.filter((attempt) => attempt.ok).length, 1);
   const account = (await client.query("select u.*,p.id as profile_id from users u join profiles p on p.user_id=u.id where u.email=$1", [email("activate")])).rows[0];

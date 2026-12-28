@@ -24,6 +24,13 @@ the application and existing database records reference these paths.
 | `journal-identity.jpg` | [6334577](https://www.pexels.com/photo/man-in-yellow-sweater-holding-book-beside-woman-in-brown-sweater-6334577/) | Reading and learning together |
 | `about-team.jpg` | [3184418](https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg) | Teamwork |
 
+## Organisation images
+
+| File | Source | Use |
+| --- | --- | --- |
+| `spurl-logo.png` | SPURL logo supplied by the organisation, background removed | Brand mark (`BrandLogo`) |
+| `sign-in-campus.jpg` | Media library `ecae7400-4c32-4d74-8621-8762fd75475f` | Sign-in and sign-up pages |
+
 ## Additional editorial photography
 
 Selected on 13 November 2026 for the page heroes, learning workspace and supporting
