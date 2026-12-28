@@ -1,8 +1,15 @@
 import Link from "next/link";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, LogIn, Mail, MapPin, Phone, UserPlus } from "lucide-react";
 import { PRINCIPLES } from "@/lib/media";
+import { cn } from "@/lib/utils";
 import { BrandLogo } from "@/components/site/brand-logo";
 import { PrincipleIcon } from "@/components/site/principle-icon";
+import { buttonVariants } from "@/components/ui/button";
+
+const ACCOUNT_LINKS = [
+  { href: "/signup", label: "Apply for a student account", icon: UserPlus },
+  { href: "/login", label: "Sign in to your portal", icon: LogIn },
+];
 
 export function SiteFooter() {
   return (
@@ -91,24 +98,28 @@ export function SiteFooter() {
                 <span>Kampala, Uganda · Online worldwide</span>
               </li>
             </ul>
-            <div className="mt-5 rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3 backdrop-blur-sm">
-              <p className="text-[11px] uppercase tracking-[0.16em] text-gold">Dashboards · open for review</p>
-              <div className="mt-1.5 space-y-1 text-sm">
-                {[
-                  { href: "/admin", label: "Admin console" },
-                  { href: "/mentor", label: "Mentor desk" },
-                  { href: "/learn", label: "Student portal" },
-                  { href: "/login", label: "Sign in / switch role" },
-                ].map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className="block text-paper/80 underline decoration-gold/60 underline-offset-4 hover:text-gold"
-                  >
-                    {item.label} →
-                  </Link>
+            <div className="mt-6 rounded-xl border border-gold/25 bg-white/[0.06] p-5">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">Begin your journey</p>
+              <p className="mt-2 text-sm leading-relaxed text-paper/75">
+                Reserve a place for the next cohort. It&rsquo;s an interest list, so no payment is needed today.
+              </p>
+              <Link href="/course#enrol" className={cn(buttonVariants({ variant: "gold" }), "mt-4 w-full")}>
+                Join the next cohort
+                <ArrowRight aria-hidden />
+              </Link>
+              <ul className="mt-2 text-sm">
+                {ACCOUNT_LINKS.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      className="inline-flex min-h-11 items-center gap-2.5 text-paper/80 underline decoration-gold/60 underline-offset-4 transition-colors hover:text-gold"
+                    >
+                      <item.icon aria-hidden className="h-4 w-4 shrink-0 text-gold" />
+                      {item.label}
+                    </Link>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           </div>
         </div>
