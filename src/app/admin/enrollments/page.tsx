@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Filter, GraduationCap, Search } from "lucide-rea
 import { db } from "@/db";
 import { cohorts, enrollments, profiles, roles, users } from "@/db/schema";
 import { requireAdminPage } from "@/lib/page-access";
+import { canAccessAdminPath } from "@/lib/admin-access";
 import { EnrolmentForm, NewEnrolmentForm } from "@/components/academy/cohort-forms";
 import { getProgrammeLevelOptions } from "@/db/programme-options";
 import { Led, type LedTone } from "@/components/admin/console/instruments";
@@ -65,6 +66,7 @@ export default async function EnrolmentPage({
     "/admin/enrollments?" +
     new URLSearchParams({ q, status: status ?? "", offset: String(next) });
   const levelLabels = new Map(levels.map((level) => [level.id, level.name]));
+  const learnerRecords = canAccessAdminPath(viewer, "/admin/learners");
   return (
     <div className="space-y-6">
       <ConsoleHeader
@@ -121,7 +123,16 @@ export default async function EnrolmentPage({
               <div className="flex flex-wrap items-start gap-3.5">
                 <span aria-hidden className="k-coin relative"><PersonPhoto name={record.fullName} src={photos.get(record.profileId ?? "")} size={40} /></span>
                 <div className="min-w-0 flex-1">
-                  <h2 className="font-serif text-[1.3rem] text-navy">{record.fullName}</h2>
+                  <h2 className="font-serif text-[1.3rem] text-navy">
+                    {learnerRecords && record.profileId ? (
+                      <Link href={`/admin/learners/${record.profileId}`} className="underline decoration-navy/30 underline-offset-4 transition-colors hover:decoration-navy">
+                        {record.fullName}
+                        <span className="sr-only">: learner record</span>
+                      </Link>
+                    ) : (
+                      record.fullName
+                    )}
+                  </h2>
                   <p className="mt-0.5 break-all text-[13.5px] text-stone-600">{record.email}</p>
                   <p className="mt-1.5 flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.1em] text-gold-dark">
                     <Led tone={STATUS_LED[record.status] ?? "off"} />
