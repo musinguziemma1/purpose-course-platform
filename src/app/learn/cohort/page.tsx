@@ -92,7 +92,7 @@ export default async function LearnerCohortPage() {
         <StatPlaque label="Attendance" value={`${present}/${attendance.length}`} icon={ClipboardCheck} />
       </section>
 
-      <div className="grid gap-6 xl:grid-cols-[1.4fr_1fr] xl:items-start">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1.4fr_1fr] xl:items-start">
         <Panel title="Eight-week rhythm" icon={CalendarDays} stacked>
           {/* A timeline pinned with brass tacks; this week's tack is lit. */}
           <ol className="relative space-y-1 before:absolute before:inset-y-3 before:left-[11px] before:w-px before:bg-[rgba(165,129,26,0.45)]">
