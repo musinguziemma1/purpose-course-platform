@@ -383,6 +383,147 @@ test("reviews enforce assigned mentorship, bounded scores, optimistic concurrenc
   assert.equal((await submission()).score, reviewed.score);
 });
 
+test("administrators and authoring mentors can edit published assignments while curriculum text stays with the sync", async () => {
+  const later = (days) =>
+    new Date(Date.now() + days * 86_400_000).toISOString();
+  const row = async (id) =>
+    (await client.query("select * from assignments where id=$1", [id]))
+      .rows[0];
+  const versionOf = async (id) => {
+    const current = await row(id);
+    return assignmentService.assignmentVersion({
+      title: current.title,
+      brief: current.brief,
+      dueAt: current.due_at,
+      attachmentId: current.attachment_id,
+    });
+  };
+  const notices = async (profileId) =>
+    (
+      await client.query(
+        "select body from notifications where recipient_id=$1 and title='Assignment updated' order by id",
+        [profileId],
+      )
+    ).rows.map((notice) => notice.body);
+  const staff = await assignmentService.createLearningAssignment(
+    {
+      title: "Level-wide reflection",
+      brief: body,
+      levelId: ids.A,
+      assigneeId: "",
+      dueAt: later(7),
+      attachmentId: "",
+    },
+    actors.admin,
+  );
+  assert.ok(staff.ok, staff.error);
+  const edit = async (id, extra = {}) => ({
+    assignmentId: id,
+    version: await versionOf(id),
+    title: "Level-wide reflection, revised",
+    brief: `${body} Add one example from this week.`,
+    dueAt: later(14),
+    attachmentId: "",
+    notify: true,
+    ...extra,
+  });
+
+  assert.match(
+    (await assignmentService.updateLearningAssignment(await edit(staff.id), actors.mentor)).error,
+    /not available/,
+  );
+  assert.match(
+    (await assignmentService.updateLearningAssignment(await edit(staff.id), actors.learner)).error,
+    /access required/,
+  );
+  assert.match(
+    (await assignmentService.updateLearningAssignment({ ...(await edit(staff.id)), version: "stale" }, actors.admin)).error,
+    /changed in another window/,
+  );
+  assert.match(
+    (await assignmentService.updateLearningAssignment(await edit(staff.id, { dueAt: new Date(Date.now() - 3_600_000).toISOString() }), actors.admin)).error,
+    /future due date/,
+  );
+
+  const staleVersion = await versionOf(staff.id);
+  const updated = await assignmentService.updateLearningAssignment(
+    await edit(staff.id),
+    actors.admin,
+  );
+  assert.ok(updated.ok, updated.error);
+  assert.match(updated.message, /2 learners have been notified/);
+  const saved = await row(staff.id);
+  assert.equal(saved.title, "Level-wide reflection, revised");
+  assert.match(saved.brief, /one example from this week/);
+  const [notice] = await notices(actors.learner.profileId);
+  assert.match(notice, /renamed from “Level-wide reflection”/);
+  assert.match(notice, /it is now due on/);
+  assert.match(notice, /instructions were revised/);
+  assert.match(
+    (await assignmentService.updateLearningAssignment({ ...(await edit(staff.id)), version: staleVersion }, actors.admin)).error,
+    /changed in another window/,
+  );
+
+  const unchanged = await assignmentService.updateLearningAssignment(
+    await edit(staff.id, {
+      title: saved.title,
+      brief: saved.brief,
+      dueAt: saved.due_at.toISOString(),
+    }),
+    actors.admin,
+  );
+  assert.match(unchanged.message, /Nothing had changed/);
+  const cleared = await assignmentService.updateLearningAssignment(
+    await edit(staff.id, {
+      title: saved.title,
+      brief: saved.brief,
+      dueAt: "",
+      notify: false,
+    }),
+    actors.admin,
+  );
+  assert.ok(cleared.ok, cleared.error);
+  assert.equal((await row(staff.id)).due_at, null);
+  assert.equal((await notices(actors.learner.profileId)).length, 1);
+
+  const curriculumId = (
+    await client.query(
+      "insert into assignments(curriculum_key,level_id,title,brief,sort_order) values($1,$2,'Curriculum module task',$3,1) returning id",
+      [`assignment:${key}`, ids.A, body],
+    )
+  ).rows[0].id;
+  assert.match(
+    (await assignmentService.updateLearningAssignment(await edit(curriculumId, { title: "Renamed by hand" }), actors.admin)).error,
+    /programme content/,
+  );
+  const scheduled = await assignmentService.updateLearningAssignment(
+    await edit(curriculumId, { title: "", brief: "", notify: false }),
+    actors.admin,
+  );
+  assert.ok(scheduled.ok, scheduled.error);
+  const curriculum = await row(curriculumId);
+  assert.equal(curriculum.title, "Curriculum module task");
+  assert.equal(curriculum.brief, body);
+  assert.ok(curriculum.due_at > new Date());
+
+  const own = await row(ids.assignment);
+  const mentorEdit = await assignmentService.updateLearningAssignment(
+    await edit(ids.assignment, { title: own.title, brief: own.brief }),
+    actors.mentor,
+  );
+  assert.ok(mentorEdit.ok, mentorEdit.error);
+  assert.match(mentorEdit.message, /Its learner has been notified/);
+  assert.equal((await notices(actors.other.profileId)).length, 1);
+  assert.match(
+    (await assignmentService.updateLearningAssignment(await edit(ids.assignment), actors.otherMentor)).error,
+    /not available/,
+  );
+
+  await client.query("delete from assignments where id=any($1::int[])", [
+    [staff.id, curriculumId],
+  ]);
+});
+
 test("new applications retain only password hashes and cannot sign in before staff approval", async () => {
   assert.ok(
     (await admissions.requestAdmission(application("applicant"), rate("apply")))

@@ -2,7 +2,11 @@ import { StaffAssignmentsPage } from "@/components/academy/staff-assignments-pag
 import { requireAdminPage } from "@/lib/page-access";
 export const metadata = { title: "Assignments" };
 export const dynamic = "force-dynamic";
-export default async function Page() {
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<{ level?: string | string[] }>;
+}) {
   await requireAdminPage("/admin/assignments");
-  return <StaffAssignmentsPage />;
+  return <StaffAssignmentsPage searchParams={searchParams} />;
 }
