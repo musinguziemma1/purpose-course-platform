@@ -1,20 +1,8 @@
-import { requireAdminPage } from "@/lib/page-access";
-import Link from "next/link";
-import { redirect } from "next/navigation";
-import { ArrowRight, Database, ScrollText, ShieldCheck } from "lucide-react";
-import { db } from "@/db";
 import { sql } from "drizzle-orm";
-import { getSessionUser } from "@/lib/auth";
-import { can } from "@/lib/rbac";
-import { getRoleMatrix } from "@/db/learning";
-import { Led } from "@/components/admin/console/instruments";
-import { ConsoleHeader, MetricTile, keyClass, staggerStyle } from "@/components/admin/console/surfaces";
+import { db } from "@/db";
 
-export const dynamic = "force-dynamic";
-
-export const metadata = { title: "Data architecture" };
-
-const MODULES: { name: string; tables: { table: string; purpose: string }[] }[] = [
+/** What each table is for, shown on System health. Tables missing from this list still appear there, without a description. */
+export const TABLE_GROUPS: { name: string; tables: { table: string; purpose: string }[] }[] = [
   {
     name: "Identity",
     tables: [
@@ -131,97 +119,16 @@ const MODULES: { name: string; tables: { table: string; purpose: string }[] }[] 
   },
 ];
 
-export default async function ArchitecturePage() {
-  await requireAdminPage("/admin/architecture");
-  const user = await getSessionUser();
-  if (!user) redirect("/login");
-  if (!can(user, "analytics.view") && !can(user, "people.manage")) redirect("/admin");
-
-  const [counts, roles] = await Promise.all([
-    db.execute(sql`select relname as table_name from pg_stat_user_tables order by relname`),
-    getRoleMatrix(),
-  ]);
-  const tableCounts = new Map(
-    (counts.rows as { table_name: string }[]).map((row) => [row.table_name, 1]),
-  );
-  const catalogued = MODULES.reduce((sum, module) => sum + module.tables.length, 0);
-  const missingTotal = MODULES.reduce((sum, module) => sum + module.tables.filter((entry) => !tableCounts.has(entry.table)).length, 0);
-
-  return (
-    <div className="space-y-6">
-      <ConsoleHeader
-        eyebrow="Enterprise data architecture"
-        title="Eleven modules, one schema"
-        description="One Postgres schema organised by domain, with consistent UUID identities, foreign keys, versioned content and a full audit trail. Every table below is live in this environment."
-        actions={
-          <>
-            <Link href="/admin/analytics" className={keyClass("navy", "sm")}>
-              Learning analytics <ArrowRight aria-hidden />
-            </Link>
-            <Link href="/admin/people" className={keyClass("paper", "sm")}>
-              RBAC & people
-            </Link>
-          </>
-        }
-      />
-
-      <div className="grid gap-3 sm:grid-cols-3">
-        <MetricTile label="Tables across 11 modules" value={tableCounts.size} icon={Database} />
-        <MetricTile label="Roles with permission sets" value={roles.length} icon={ShieldCheck} tone="gold" />
-        <MetricTile
-          label="Catalogue check"
-          value={missingTotal ? `${missingTotal} missing` : "All live"}
-          icon={ScrollText}
-          tone={missingTotal ? "rose" : "source"}
-          led={missingTotal ? { tone: "red", pulse: true } : { tone: "green" }}
-          hint={`${catalogued} catalogued tables. Audit: activity_logs · security_events · data_changes — every mutation is attributable.`}
-        />
-      </div>
-
-      <section aria-labelledby="catalogue-heading">
-        <h2 id="catalogue-heading" className="sr-only">
-          Module catalogue
-        </h2>
-        <p className="mb-3 text-[13px] text-stone-600">Pull a drawer to see its tables. Drawers with a missing table open by themselves.</p>
-        <div className="k-stagger grid gap-4 lg:grid-cols-2 lg:items-start">
-          {MODULES.map((module, index) => {
-            const missing = module.tables.filter((entry) => !tableCounts.has(entry.table)).length;
-            return (
-              <details key={module.name} open={missing > 0} style={staggerStyle(index)} className="admin-card k-drawer group overflow-hidden">
-                <summary className="flex cursor-pointer flex-col items-center gap-3 px-5 pb-3 pt-5">
-                  <span className="k-labelholder">
-                    <span>
-                      {module.name} · {module.tables.length} tables
-                    </span>
-                  </span>
-                  <span className="flex items-center gap-2 text-[12.5px] text-stone-600">
-                    <Led tone={missing ? "red" : "green"} pulse={missing > 0} />
-                    {missing ? `${missing} missing` : "All live"}
-                  </span>
-                  <span aria-hidden className="k-pull" />
-                </summary>
-                <ul className="k-drawer-body divide-y divide-navy/8 border-t border-navy/10">
-                  {module.tables.map((entry) => {
-                    const live = tableCounts.has(entry.table);
-                    return (
-                      <li key={entry.table} className="flex items-start justify-between gap-3 px-5 py-2.5">
-                        <div className="min-w-0">
-                          <p className="k-mono text-navy">{entry.table}</p>
-                          <p className="text-[12.5px] leading-relaxed text-stone-600">{entry.purpose}</p>
-                        </div>
-                        <span className={`inline-flex shrink-0 items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-[0.08em] ${live ? "text-source" : "text-rose-700"}`}>
-                          <Led tone={live ? "green" : "red"} />
-                          {live ? "live" : "missing"}
-                        </span>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </details>
-            );
-          })}
-        </div>
-      </section>
-    </div>
-  );
+/** The described tables, which of them this database lacks, and any it has beyond the list. Names only, never row data. */
+export async function getTableCatalogue() {
+  // The public schema only: Supabase keeps its own auth.users and realtime.messages alongside.
+  const result = await db.execute<{ name: string }>(sql`select tablename as name from pg_tables where schemaname = 'public' order by tablename`);
+  const present = new Set(result.rows.map((row) => row.name));
+  const described = new Set(TABLE_GROUPS.flatMap((group) => group.tables.map((entry) => entry.table)));
+  return {
+    total: present.size,
+    groups: TABLE_GROUPS.map((group) => ({ name: group.name, tables: group.tables.map((entry) => ({ ...entry, present: present.has(entry.table) })) })),
+    missing: [...described].filter((table) => !present.has(table)),
+    others: [...present].filter((table) => !described.has(table)),
+  };
 }

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { canAccessAdminPath, canAssignRole } from "../src/lib/admin-access.ts";
+import { adminNavigation } from "../src/lib/navigation.ts";
 import { can } from "../src/lib/rbac.ts";
 
 const actor = (roleSlug) => ({ roleSlug, permissions: [] });
@@ -40,4 +41,18 @@ test("platform administrators cannot grant or modify Super Admin ownership", () 
   assert.equal(canAssignRole(actor("platform_admin"), "student", "mentor"), true);
   assert.equal(canAssignRole(actor("super_admin"), "student", "super_admin"), true);
   assert.equal(canAssignRole(actor("author"), "student", "mentor"), false);
+});
+
+test("the System menu gives each page one job and lists nothing twice", () => {
+  const sections = adminNavigation(actor("platform_admin"));
+  const system = sections.find((section) => section.label === "System");
+  assert.deepEqual(system.items.map((item) => [item.href, item.label]), [
+    ["/admin/people", "People & access"],
+    ["/admin/settings", "Website settings"],
+    ["/admin/operations", "System health"],
+    ["/admin/activity", "Activity log"],
+  ]);
+  const links = sections.flatMap((section) => section.items.map((item) => item.href));
+  assert.equal(new Set(links).size, links.length);
+  assert.equal(adminNavigation(actor("editor")).some((section) => section.label === "System"), false);
 });

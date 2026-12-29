@@ -22,7 +22,6 @@ const ROUTES: [string, Permission[]][] = [
   ["/admin/enrollments", ["cohort.manage"]],
   ["/admin/analytics", ["analytics.view"]],
   ["/admin/notifications", ["notifications.manage"]],
-  ["/admin/architecture", ["people.manage"]],
   ["/admin/community", ["community.moderate"]],
   ["/admin/activity", ["people.manage"]],
   ["/admin/settings", ["org.manage"]],

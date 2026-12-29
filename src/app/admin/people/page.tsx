@@ -1,7 +1,7 @@
 import { requireAdminPage } from "@/lib/page-access";
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Building2, Mail, MailPlus, Send, UserRound } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Building2, Mail, MailPlus, Send, UserCheck, UserRound } from "lucide-react";
 import { asc, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { accountInvitations, profiles, roles, users } from "@/db/schema";
@@ -13,7 +13,7 @@ import { ROLE_CATALOG } from "@/lib/roles";
 import { getOrganizations } from "@/db/learning";
 import { InviteForm, RoleForm } from "@/components/admin/people-forms";
 import { formatDate } from "@/lib/utils";
-import { Led, Odometer, type LedTone } from "@/components/admin/console/instruments";
+import { GlassMeter, Led, Odometer, type LedTone } from "@/components/admin/console/instruments";
 import { ConsoleHeader, Panel, staggerStyle } from "@/components/admin/console/surfaces";
 import { PersonPhoto } from "@/components/ui/person-photo";
 import { photosFor } from "@/db/photos";
@@ -42,6 +42,7 @@ export default async function AdminPeoplePage() {
         roleName: roles.name,
         createdAt: profiles.createdAt,
         isActive: users.isActive,
+        profileCompletedAt: profiles.profileCompletedAt,
       })
       .from(profiles)
       .innerJoin(users, eq(profiles.userId, users.id))
@@ -50,6 +51,8 @@ export default async function AdminPeoplePage() {
     db.select().from(roles).orderBy(asc(roles.level)),
   ]);
 
+  const active = directory.filter((member) => member.isActive);
+  const complete = active.filter((member) => member.profileCompletedAt).length;
   const photos = await photosFor(directory.map((member) => member.profileId), user);
   const roleOptions = roleRows.filter((role) => canAssignRole(user, "guest", role.slug)).map((role) => ({ slug: role.slug, name: role.name }));
   const invitations = await db.select().from(accountInvitations).orderBy(asc(accountInvitations.createdAt)).limit(50);
@@ -101,6 +104,9 @@ export default async function AdminPeoplePage() {
                       <span className="text-[11px] font-normal uppercase tracking-[0.08em] text-stone-500">(you)</span>
                     ) : null}
                     {!member.isActive ? <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-rose-700">inactive</span> : null}
+                    {member.isActive && !member.profileCompletedAt ? (
+                      <span className="ui-badge rounded-full border border-gold/40 bg-gold/10 px-2 py-0.5 text-[11.5px] font-medium text-stone-700">Profile not finished</span>
+                    ) : null}
                   </p>
                   <p className="flex items-center gap-1 break-all text-[12.5px] text-stone-600">
                     <Mail aria-hidden className="h-3 w-3 shrink-0" /> {member.email} · joined {formatDate(member.createdAt, "short")}
@@ -126,6 +132,20 @@ export default async function AdminPeoplePage() {
         </Panel>
 
         <div className="space-y-5">
+          <Panel title="Profile completion" icon={UserCheck} bodyClassName="px-5 py-4">
+            <div className="grid grid-cols-[1fr_auto] items-center gap-3">
+              <GlassMeter value={complete} max={Math.max(active.length, 1)} tone="source" label="Profiles complete" />
+              <span className="numeric text-[13px] font-semibold text-navy">
+                {complete}/{active.length} complete
+              </span>
+            </div>
+            <p className="mt-2.5 text-[13px] leading-relaxed text-stone-600">
+              {complete === active.length
+                ? "Everyone with an active account has finished their profile."
+                : "People marked “Profile not finished” are asked to complete it when they next sign in."}
+            </p>
+          </Panel>
+
           <Panel title="Invite a colleague" icon={MailPlus} riveted bodyClassName="px-5 pb-6 pt-4">
             <InviteForm roles={roleOptions.filter((role) => role.slug !== "guest")} configurationError={emailConfigurationError()} />
           </Panel>
