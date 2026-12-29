@@ -95,7 +95,7 @@ export default async function MentorOverviewPage() {
         <UpcomingEvents />
       </div>
 
-      <div className="grid gap-7 xl:grid-cols-[1.45fr_1fr]">
+      <div className="grid gap-7 xl:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
         <div className="space-y-7">
           {/* Next sessions: a row of desk-calendar pages */}
           <DeskSheet className="desk-rise overflow-hidden" style={rise(2)} labelledBy="next-sessions">

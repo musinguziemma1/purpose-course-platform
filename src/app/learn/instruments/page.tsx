@@ -30,7 +30,7 @@ export default async function InstrumentLibraryPage() {
             items={[
               { label: "Completed", value: history.length },
               { label: "Average", value: average === null ? "—" : average },
-              { label: "Latest band", value: <span className="text-[1.15rem]">{latest?.result.bandLabel ?? "—"}</span> },
+              { label: "Latest band", value: <span className="text-base xl:text-[1.15rem]">{latest?.result.bandLabel ?? "—"}</span> },
             ]}
           />
         }

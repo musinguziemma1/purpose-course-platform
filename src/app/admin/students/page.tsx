@@ -95,7 +95,7 @@ export default async function AdminStudentsPage() {
                     <p className="text-[13.5px] font-medium text-navy">{row.fullName ?? "Reader"}</p>
                     <span className="numeric text-[12px] text-stone-500">{formatDate(row.createdAt, "short")}</span>
                   </div>
-                  <p className="break-all text-[12px] text-stone-600">
+                  <p className="text-[12px] text-stone-600">
                     {row.email} · {row.principle ?? "no principle"} · via {row.source}
                   </p>
                 </li>

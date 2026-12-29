@@ -205,7 +205,7 @@ export default async function AdminCourseEditorPage({ params }: Params) {
           </div>
           <div className="px-5 pb-5 pt-3">
             <p className="text-[13.5px] leading-relaxed text-rose-800">Deleting removes the course with all of its modules, lessons and student progress records.</p>
-            <button type="submit" className={keyClass("danger", "sm", "mt-3")}>
+            <button type="submit" className={keyClass("danger", "sm", "mt-3 max-w-full whitespace-normal py-1.5 text-left leading-snug")}>
               <Trash2 aria-hidden /> Delete “{course.title}”
             </button>
           </div>

@@ -117,7 +117,7 @@ export default async function StudentProgrammePage() {
                         </div>
                         <div className="mt-3 flex flex-wrap items-center gap-1.5">
                           <Chip icon={Clock}>{session.durationMinutes} min</Chip>
-                          <Chip>{session.format}</Chip>
+                          <Chip className="whitespace-normal">{session.format}</Chip>
                           {session.focusQuestions.map((question) => (
                             <Chip key={question} className="whitespace-normal font-medium">
                               {question}

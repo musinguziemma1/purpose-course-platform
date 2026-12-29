@@ -82,7 +82,7 @@ export default async function StudentLiveRoomPage({ params }: Params) {
         }
       />
 
-      <div className="grid gap-6 xl:grid-cols-[1.55fr_1fr] xl:items-start">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1.55fr_1fr] xl:items-start">
         <div className="space-y-4">
           <LiveRoom
             sessionId={room.session.id}

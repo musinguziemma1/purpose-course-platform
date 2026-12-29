@@ -14,7 +14,22 @@
  * prefers-reduced-motion turns movement into an instant state change.
  * ===================================================================== */
 
+/* Same order Tailwind emits, so these layers slot in wherever this file loads. */
+@layer properties, theme, base, components, utilities;
+
+/* A grid with no column rule gets one "auto" column, which grows to its longest
+   unbreakable content and pushes the page past a phone screen. Default to one
+   column that stays inside its container; any grid-cols-* utility still wins. */
+@layer base {
+  .console .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .console {
+  /* Long links and email addresses wrap instead of running off the card. */
+  overflow-wrap: break-word;
+
   --k-ink: #0a1a30;
   --k-navy: #122a4d;
   --k-navy-700: #1b3a63;

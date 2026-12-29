@@ -118,7 +118,7 @@ export default async function StudentAssessmentsPage() {
               (exam.attemptsUsed < exam.maxAttempts || exam.hasActiveSession);
             return (
               <article key={exam.id} className="lk-paper lk-stack flex flex-col p-5">
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="lk-kicker">{exam.levelName} level</p>
                   <Chip tone="navy">{exam.questionCount} questions</Chip>
                 </div>

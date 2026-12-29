@@ -127,11 +127,11 @@ export function ProgrammeModuleEditor({
   const [state, action] = useActionState<ProgrammeActionState, FormData>(updateProgrammeModule, {});
   return (
     <div className="flex flex-wrap items-end gap-2">
-      <form action={action} className="flex min-w-[250px] flex-1 items-end gap-2">
+      <form action={action} className="flex min-w-[min(250px,100%)] flex-1 items-end gap-2">
         <input type="hidden" name="programmeId" value={programmeId} />
         <input type="hidden" name="levelId" value={levelId} />
         <input type="hidden" name="moduleId" value={module.id} />
-        <Field label="Module title" className="min-w-[200px] flex-1">
+        <Field label="Module title" className="min-w-0 flex-1">
           <Input name="title" required minLength={3} maxLength={220} defaultValue={module.title} />
         </Field>
         <SubmitButton type="submit" size="sm" variant="outline" aria-label={`Save ${module.title}`}>

@@ -63,7 +63,7 @@ export default async function ProfilePage() {
               <Avatar src={user.avatarUrl} fallback={user.fullName || user.email} size="xl" className="h-20 w-20 bg-none bg-navy text-2xl" />
             </span>
 
-            <div className="min-w-0 flex-1">
+            <div className="w-full min-w-0 flex-1">
               <p className="lk-eyebrow">Purpose profile</p>
               <h1 className="lk-foil mt-3 font-serif text-[2.1rem] leading-[1.06] tracking-tight sm:text-[2.65rem]">{user.fullName || "Your profile"}</h1>
               <p className="mt-2 break-words text-[15px] text-paper/80">{user.email}</p>

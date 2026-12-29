@@ -85,7 +85,7 @@ export default async function ReviewQueuePage() {
                     <li key={row.id} style={staggerStyle(index)}>
                       <Link href={`/admin/articles/${row.id}`} className="group flex flex-wrap items-center gap-x-3.5 gap-y-2 px-5 py-3.5 transition-colors hover:bg-cream/60">
                         <Led tone={STAGE_LED[status]} />
-                        <div className="min-w-0 flex-1">
+                        <div className="min-w-0 flex-1 basis-44">
                           <p className="truncate font-serif text-[16px] text-navy">{row.title}</p>
                           <p className="text-[12.5px] text-stone-600">
                             {row.authorName} · {row.categoryName ?? "Uncategorised"} · updated {formatDateTime(row.updatedAt)}

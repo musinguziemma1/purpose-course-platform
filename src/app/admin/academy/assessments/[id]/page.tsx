@@ -69,7 +69,7 @@ export default async function AdminAssessmentEditorPage({ params }: Params) {
                       </button>
                     </form>
                   </div>
-                  <ul className="mt-3 space-y-1.5 pl-11">
+                  <ul className="mt-3 space-y-1.5 sm:pl-11">
                     {question.options.map((option, optionIndex) => {
                       const correct = optionIndex === question.correctIndex;
                       return (
@@ -89,7 +89,7 @@ export default async function AdminAssessmentEditorPage({ params }: Params) {
                     })}
                   </ul>
                   {question.explanation ? (
-                    <p className="ml-11 mt-2.5 rounded-xl bg-cream/60 px-3.5 py-2 text-[13px] leading-relaxed text-stone-700 shadow-[inset_0_1px_2px_rgba(10,26,48,0.1)]">
+                    <p className="mt-2.5 rounded-xl bg-cream/60 px-3.5 py-2 text-[13px] leading-relaxed text-stone-700 shadow-[inset_0_1px_2px_rgba(10,26,48,0.1)] sm:ml-11">
                       Explanation: {question.explanation}
                     </p>
                   ) : null}

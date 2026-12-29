@@ -133,7 +133,7 @@ export default async function AdminAcademyPage() {
               <section key={level.id} className="admin-card overflow-hidden">
                 <div className="k-panel-head">
                   <span className="k-well font-serif text-[15px] font-semibold text-navy">{level.levelNumber}</span>
-                  <div className="min-w-0 flex-1">
+                  <div className="min-w-0 flex-1 basis-40">
                     <h2 className="font-serif text-[18px] text-navy">{level.name}</h2>
                     <p className="text-[11.5px] uppercase tracking-[0.08em] text-stone-600">
                       {level.tagline} · {level.weeks} weeks · {levelCourses.length} courses
@@ -150,7 +150,7 @@ export default async function AdminAcademyPage() {
                             <CoverImage src={course.coverImageUrl} sizes="64px" />
                           </span>
                         ) : null}
-                        <div className="min-w-0 flex-1">
+                        <div className="min-w-0 flex-1 basis-44">
                           <p className="flex flex-wrap items-center gap-2 text-[14px] font-medium text-navy">
                             <Led tone={course.status === "published" ? "green" : "off"} />
                             {course.title}

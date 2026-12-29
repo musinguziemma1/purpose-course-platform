@@ -81,7 +81,7 @@ export default async function MentorLearnersPage() {
             {flags.map((row) => (
               <li key={row.flag.id} className="flex flex-wrap items-center gap-3 rounded-lg bg-white/55 px-3 py-2.5 text-[13.5px] shadow-[inset_0_1px_0_#fff]">
                 <Seal name={row.studentName} photo={photos.get(row.flag.studentId)} />
-                <div className="min-w-0 flex-1">
+                <div className="min-w-0 flex-1 basis-44">
                   <p className="font-semibold text-navy">{row.studentName}</p>
                   <p className="text-[13px] text-[#6b2f0a]">{row.flag.reason}</p>
                 </div>

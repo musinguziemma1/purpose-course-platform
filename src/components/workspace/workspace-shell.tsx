@@ -280,14 +280,14 @@ export function WorkspaceShell({
           </button>
           <div className="min-w-0 flex-1">
             <nav aria-label="Breadcrumb">
-              <ol className="flex min-w-0 items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.12em]">
-                <li className="shrink-0">
+              <ol className="flex min-w-0 items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.04em] sm:tracking-[0.12em]">
+                <li className="min-w-0 truncate sm:shrink-0">
                   <Link href={workspaceHome} className={cn("hover:underline", tone.eyebrow)}>{workspaceName}</Link>
                 </li>
                 {activeSection && activeSection.label !== "Overview" ? (
                   <>
-                    <li aria-hidden className="text-stone-400">/</li>
-                    <li className="truncate text-stone-600">{activeSection.label}</li>
+                    <li aria-hidden className="text-stone-400 max-sm:hidden">/</li>
+                    <li className="truncate text-stone-600 max-sm:hidden">{activeSection.label}</li>
                   </>
                 ) : null}
               </ol>

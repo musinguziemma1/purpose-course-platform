@@ -167,7 +167,7 @@ export function LiveRoom({
                           {relativeTime(message.createdAt)}
                         </span>
                       </div>
-                      <p className="mt-1 whitespace-pre-line text-[12.5px] leading-relaxed text-stone-700">{message.body}</p>
+                      <p className="mt-1 whitespace-pre-line break-words text-[12.5px] leading-relaxed text-stone-700">{message.body}</p>
                     </div>
                   </>
                 )}
@@ -178,7 +178,7 @@ export function LiveRoom({
       </div>
 
       <form onSubmit={send} className="border-t border-navy/10 bg-cream/30 px-4 py-3">
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <div className="flex rounded-full border border-navy/12 bg-paper p-0.5">
             {(["chat", "question"] as const).map((option) => (
               <button
@@ -206,7 +206,7 @@ export function LiveRoom({
             onChange={(event) => setBody(event.target.value)}
             placeholder={canPost ? "Add to the discussion…" : "Read-only"}
             disabled={!canPost}
-            className="h-9 flex-1 rounded-lg border border-navy/15 bg-paper px-3 text-[12.5px] outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 disabled:opacity-60"
+            className="h-9 min-w-0 flex-1 basis-40 rounded-lg border border-navy/15 bg-paper px-3 text-[12.5px] outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 disabled:opacity-60"
           />
           <button
             type="submit"

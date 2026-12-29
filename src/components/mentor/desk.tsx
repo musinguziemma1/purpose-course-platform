@@ -126,7 +126,7 @@ export function FlapBoard({ items, label }: { items: FlapItem[]; label: string }
                   </span>
                 ))}
               </span>
-              <span aria-hidden className="mt-2 block text-[11px] font-semibold uppercase leading-tight tracking-[0.12em] text-paper/75">
+              <span aria-hidden className="mt-2 block text-[11px] font-semibold uppercase leading-tight tracking-normal text-paper/75 sm:tracking-[0.12em]">
                 {item.label}
               </span>
               <span className="sr-only">

@@ -15,7 +15,7 @@ import { Field, Select, Textarea, Input } from "@/components/ui/field";
 function Submit({ label, pendingLabel }: { label: string; pendingLabel: string }) {
   const { pending } = useFormStatus();
   return (
-    <Button type="submit" size="sm" disabled={pending} className="w-full sm:w-auto">
+    <Button type="submit" size="sm" disabled={pending} className="h-auto min-h-9 w-full whitespace-normal py-1.5 leading-snug sm:w-auto">
       {pending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Check className="h-3.5 w-3.5" />}
       {pending ? pendingLabel : label}
     </Button>

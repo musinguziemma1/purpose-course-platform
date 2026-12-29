@@ -48,8 +48,10 @@ export function NotificationBell({ profileId }: { profileId: string }) {
     await fetch("/api/notifications", { method: "POST" }).catch(() => undefined);
   }
 
+  // On phones the panel hangs from the sticky header, so it spans the screen
+  // instead of running off the left edge; from sm up it hangs from the bell.
   return (
-    <div className="relative">
+    <div className="sm:relative">
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
@@ -70,7 +72,7 @@ export function NotificationBell({ profileId }: { profileId: string }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.97 }}
             transition={{ duration: 0.2 }}
-            className="absolute right-0 z-50 mt-2 w-80 overflow-hidden rounded-xl border border-navy/12 bg-paper shadow-pop"
+            className="absolute inset-x-3 top-full z-50 mt-2 overflow-hidden sm:inset-x-auto sm:right-0 sm:top-auto sm:w-80 rounded-xl border border-navy/12 bg-paper shadow-pop"
           >
             <div className="flex items-center justify-between border-b border-navy/10 px-4 py-3">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-navy">Notifications</p>

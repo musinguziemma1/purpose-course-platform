@@ -143,11 +143,11 @@ export default async function StudentDashboardPage() {
               stub={
                 <>
                   <span className="lk-kicker">Session</span>
-                  <span className="mt-1 break-all font-serif text-[1.3rem] leading-tight text-navy">{nextSession.code}</span>
+                  <span className="mt-1 max-w-[4.5rem] break-words font-serif text-[1.3rem] leading-tight text-navy">{nextSession.code}</span>
                 </>
               }
             >
-              <p className="font-serif text-[1.35rem] leading-snug text-navy">{nextSession.title}</p>
+              <p className="font-serif text-[1.1rem] leading-snug text-navy sm:text-[1.35rem]">{nextSession.title}</p>
               <p className="mt-1 text-[13px] text-stone-600">
                 {nextSession.format} · {nextSession.durationMinutes} minutes
               </p>
@@ -288,7 +288,7 @@ export default async function StudentDashboardPage() {
           ].map((stat) => (
             <div key={stat.label}>
               <dd className="lk-emboss font-serif text-[1.5rem] leading-none tabular-nums">{stat.value}</dd>
-              <dt className="mt-1.5 text-[12px] font-semibold uppercase tracking-[0.08em] text-stone-600">{stat.label}</dt>
+              <dt className="mt-1.5 text-[12px] font-semibold uppercase tracking-normal text-stone-600 sm:tracking-[0.08em]">{stat.label}</dt>
             </div>
           ))}
         </dl>
@@ -324,7 +324,7 @@ export default async function StudentDashboardPage() {
               {levelSessions.map((session) => (
                 <li key={session.id} className="flex flex-wrap items-center gap-3 px-2 py-3">
                   <span className="w-16 shrink-0 text-[12px] font-bold uppercase tracking-[0.1em] text-[#7a5d0d]">{session.code}</span>
-                  <p className="min-w-0 flex-1 text-[14px] leading-snug text-navy">{session.title}</p>
+                  <p className="min-w-0 flex-1 basis-40 text-[14px] leading-snug text-navy">{session.title}</p>
                   {enrollment?.status === "enrolled" ? (
                     <SessionToggle sessionId={session.id} completed={completedIds.has(session.id)} compact />
                   ) : null}
