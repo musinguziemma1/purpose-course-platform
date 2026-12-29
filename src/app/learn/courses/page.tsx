@@ -48,8 +48,8 @@ export default async function StudentCoursesPage() {
         }
         actions={
           catalogueGroups.length ? (
-            <Link href="#published-programme-outlines" className={btn.paper}>
-              <Library aria-hidden className="h-4 w-4" /> Browse published programme outlines
+            <Link href="#published-programme-outlines" className={cn(btn.paper, "max-w-full whitespace-normal py-2 leading-snug")}>
+              <Library aria-hidden className="h-4 w-4 shrink-0" /> Browse published programme outlines
             </Link>
           ) : null
         }
@@ -62,14 +62,14 @@ export default async function StudentCoursesPage() {
 
       {catalogueGroups.length ? (
         <Panel title="Programme catalogue and enrolment level" icon={Filter}>
-          <div className="grid gap-3 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
             {catalogueGroups.map(({ programme, levels: programmeLevels }) => (
               <div key={programme.id} className="lk-well p-4">
                 <p className="text-[14px] font-semibold text-navy">{programme.name}</p>
                 <ul className="mt-2.5 flex flex-wrap gap-1.5">
                   {programmeLevels.map(({ outline, level }) => (
                     <li key={outline.id}>
-                      <Chip tone={level?.id === levelId ? "navy" : "plain"}>
+                      <Chip tone={level?.id === levelId ? "navy" : "plain"} className="whitespace-normal">
                         {outline.name}
                         {level?.id === levelId ? <span className="sr-only"> (your level)</span> : null}
                       </Chip>
@@ -87,7 +87,7 @@ export default async function StudentCoursesPage() {
           <DeskHeading id="course-shelf" icon={BookOpen} count={organisedCourses.length}>
             Your shelf
           </DeskHeading>
-          <div className="grid gap-7 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-7 lg:grid-cols-2">
             {organisedCourses.map((course, index) => {
               const next = course.nextLesson;
               const locked = !course.enrolled && !course.progression.some((lesson) => lesson.unlocked);
@@ -97,8 +97,8 @@ export default async function StudentCoursesPage() {
                   <div className="relative h-40 w-full overflow-hidden bg-cream">
                     <CoverImage src={course.coverImageUrl || editorialImage(course.levelName)} alt="" sizes="(min-width: 1024px) 40vw, 100vw" />
                     <div className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent" />
-                    <span className="absolute left-6 top-3">
-                      <Chip tone="gold">
+                    <span className="absolute left-6 right-3 top-3">
+                      <Chip tone="gold" className="whitespace-normal">
                         {course.levelName} · Level {course.levelNumber}
                       </Chip>
                     </span>
