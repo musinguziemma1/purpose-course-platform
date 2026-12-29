@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LearnerLink } from "@/components/mentor/learner-link";
 import { ArrowRight, FolderOpen, Paperclip, UsersRound } from "lucide-react";
 import { getAcademyTree } from "@/db/courses";
 import { getGroupsForReview, getCohortPerformance } from "@/db/assessments";
@@ -69,7 +70,8 @@ export default async function MentorGroupsPage() {
                       className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[12px] font-medium shadow-[0_1px_1px_rgba(70,48,12,0.15)] ${member.role === "lead" ? "bg-navy text-paper" : "bg-[#fffaf0] text-[#4a3b18]"}`}
                     >
                       {member.role === "lead" ? <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-gold">Lead</span> : null}
-                      {member.fullName}
+                      {/* groupReviewable only shows a mentor groups whose members they can all read, so every record opens. */}
+                      <LearnerLink id={member.profileId} name={member.fullName} />
                     </li>
                   ))}
                 </ul>

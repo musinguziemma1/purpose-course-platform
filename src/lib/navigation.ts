@@ -11,7 +11,8 @@ export type NavIcon =
   | "notebook" | "award" | "user" | "users" | "message" | "bell" | "settings" | "pen" | "image" | "megaphone"
   | "inbox" | "chart" | "activity" | "shield" | "database" | "cart" | "graduation" | "check" | "flag" | "video";
 
-export type NavItem = { href: string; label: string; icon: NavIcon; badge?: number };
+/** `also` lists other route prefixes that belong under this item, such as detail pages with no entry of their own. */
+export type NavItem = { href: string; label: string; icon: NavIcon; badge?: number; also?: string[] };
 export type NavSection = { label: string; items: NavItem[] };
 export type WorkspaceLink = { href: string; label: string; hint: string };
 
@@ -160,9 +161,15 @@ export function adminNavigation(actor: Actor, counts: { reviews?: number; admiss
       ],
     },
   ];
-  return sections
+  const visible = sections
     .map((section) => ({ ...section, items: section.items.filter((item) => canAccessAdminPath(actor, item.href)) }))
     .filter((section) => section.items.length > 0);
+  // A learner record has no entry of its own: it sits under People, or under
+  // Enrolments for staff who cannot open People, matching its back link.
+  const items = visible.flatMap((section) => section.items);
+  const learnerHome = items.find((item) => item.href === "/admin/people") ?? items.find((item) => item.href === "/admin/enrollments");
+  if (learnerHome) learnerHome.also = ["/admin/learners"];
+  return visible;
 }
 
 /** Workspaces this person can open, for the switcher in every shell. */
@@ -175,13 +182,22 @@ export function workspacesFor(actor: Actor): WorkspaceLink[] {
   return links;
 }
 
+function routeMatches(pathname: string, prefix: string) {
+  return pathname === prefix || (pathname.startsWith(`${prefix}/`) && prefix.split("/").length > 2);
+}
+
 /** Longest matching nav entry wins, so nested routes highlight their own item. */
 export function activeNavHref(sections: NavSection[], pathname: string) {
   let best: string | null = null;
+  let bestLength = 0;
   for (const section of sections) {
     for (const item of section.items) {
-      const matches = pathname === item.href || (pathname.startsWith(`${item.href}/`) && item.href.split("/").length > 2);
-      if (matches && (!best || item.href.length > best.length)) best = item.href;
+      for (const prefix of [item.href, ...(item.also ?? [])]) {
+        if (routeMatches(pathname, prefix) && prefix.length > bestLength) {
+          best = item.href;
+          bestLength = prefix.length;
+        }
+      }
     }
   }
   return best;

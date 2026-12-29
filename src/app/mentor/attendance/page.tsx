@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LearnerLink } from "@/components/mentor/learner-link";
 import { BookOpenCheck, ClipboardPen, NotebookTabs } from "lucide-react";
 import { db } from "@/db";
 import { profiles, roles } from "@/db/schema";
@@ -113,7 +114,7 @@ export default async function MentorAttendancePage() {
                       <span aria-hidden className={`desk-tick w-5 text-center ${mark?.className ?? "text-stone-400"}`}>
                         {mark?.mark ?? "–"}
                       </span>
-                      <p className="min-w-0 flex-1 truncate text-[13.5px] text-navy">{row.fullName}</p>
+                      <p className="min-w-0 flex-1 truncate text-[13.5px] text-navy"><LearnerLink id={row.attendance.profileId} name={row.fullName} /></p>
                       <span className="text-[11.5px] font-semibold uppercase tracking-[0.08em] text-stone-500">{row.attendance.status}</span>
                       <span className="numeric w-12 text-right font-serif text-[13px] italic text-stone-600">{row.attendance.minutesAttended}m</span>
                     </li>

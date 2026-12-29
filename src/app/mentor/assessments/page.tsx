@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LearnerLink, learnerRecordHref } from "@/components/mentor/learner-link";
 import { AlertTriangle, ArrowRight, ArrowUpRight, ClipboardList, TrendingDown, TrendingUp, Users } from "lucide-react";
 import { getAssessmentResults, getCohortPerformance } from "@/db/assessments";
 import { getSessionUser } from "@/lib/auth";
@@ -72,9 +73,9 @@ export default async function MentorAssessmentsPage() {
           <ul className="mt-3 space-y-2">
             {attention.map((student) => (
               <li key={student.profileId} className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg bg-white/55 px-3 py-2.5 text-[13.5px] leading-relaxed shadow-[inset_0_1px_0_#fff]">
-                <strong className="text-navy">{student.fullName}</strong>
+                <strong className="text-navy"><LearnerLink id={student.profileId} name={student.fullName} /></strong>
                 <span className="min-w-0 flex-1">{student.attention.slice(0, 2).join("; ")}.</span>
-                <Link href="/mentor/learners" className="inline-flex min-h-10 items-center gap-1 font-semibold text-[#7c3a0b] underline decoration-amber-400 decoration-2 underline-offset-4">
+                <Link href={`/mentor/learners#learner-${student.profileId}`} className="inline-flex min-h-10 items-center gap-1 font-semibold text-[#7c3a0b] underline decoration-amber-400 decoration-2 underline-offset-4">
                   Open a coaching conversation <ArrowRight aria-hidden className="h-3.5 w-3.5" />
                 </Link>
               </li>
@@ -109,7 +110,7 @@ export default async function MentorAssessmentsPage() {
               {performance.map((student) => (
                 <tr key={student.profileId}>
                   <th scope="row" className="px-4 py-3 text-left font-normal">
-                    <p className="font-medium text-navy">{student.fullName}</p>
+                    <p className="font-medium text-navy"><LearnerLink id={student.profileId} name={student.fullName} /></p>
                     <p className="text-[12px] text-stone-500">{student.levelName}</p>
                   </th>
                   <td className="px-4 py-3">
@@ -166,13 +167,13 @@ export default async function MentorAssessmentsPage() {
               <li key={row.attempt.id} className="flex items-center gap-4 border-b border-navy/8 px-5 py-3.5">
                 <GradeStamp score={row.attempt.score} passed={row.attempt.passed} caption={row.attempt.passed ? "Pass" : "Retry"} size="sm" delay={300 + index * 35} />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[13.5px] font-medium text-navy">{row.studentName}</p>
+                  <p className="truncate text-[13.5px] font-medium text-navy"><LearnerLink id={row.attempt.profileId} name={row.studentName} /></p>
                   <p className="truncate text-[12.5px] text-stone-600">{row.assessmentTitle}</p>
                   <p className="numeric text-[11.5px] uppercase tracking-[0.08em] text-stone-500">
                     {row.attempt.correctCount}/{row.attempt.totalCount} · {formatDateTime(row.attempt.submittedAt)}
                   </p>
                 </div>
-                <Link href="/mentor/learners" aria-label={`Open ${row.studentName} in learners`} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-stone-400 transition-colors hover:bg-cream hover:text-gold-dark">
+                <Link href={learnerRecordHref(row.attempt.profileId)} aria-label={`Open ${row.studentName}'s learner record`} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-stone-400 transition-colors hover:bg-cream hover:text-gold-dark">
                   <ArrowUpRight aria-hidden className="h-4 w-4" />
                 </Link>
               </li>

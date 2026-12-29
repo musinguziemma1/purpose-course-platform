@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LearnerLink } from "@/components/mentor/learner-link";
 import { AlertTriangle, ArrowRight, Award, CheckCircle2, Flag, Gauge, Target, Users } from "lucide-react";
 import { getLearnerFlags, getMentorRoster, getMentors, getSessionsForAttendance } from "@/db/learning";
 import { getCohortPerformance, getAssessmentResults } from "@/db/assessments";
@@ -82,7 +83,7 @@ export default async function MentorLearnersPage() {
               <li key={row.flag.id} className="flex flex-wrap items-center gap-3 rounded-lg bg-white/55 px-3 py-2.5 text-[13.5px] shadow-[inset_0_1px_0_#fff]">
                 <Seal name={row.studentName} photo={photos.get(row.flag.studentId)} />
                 <div className="min-w-0 flex-1">
-                  <p className="font-semibold text-navy">{row.studentName}</p>
+                  <p className="font-semibold text-navy"><LearnerLink id={row.flag.studentId} name={row.studentName} /></p>
                   <p className="text-[13px] text-[#6b2f0a]">{row.flag.reason}</p>
                 </div>
                 <form action={resolveLearnerFlag} className="flex flex-wrap items-center gap-2">
@@ -114,8 +115,8 @@ export default async function MentorLearnersPage() {
                 <div className="flex min-w-0 items-start gap-4">
                   <Seal name={student.fullName} photo={photos.get(student.studentId)} size="lg" />
                   <div className="min-w-0">
-                    <h2 id={`learner-${student.studentId}`} className="desk-letterpress font-serif text-[1.3rem] leading-tight">
-                      {student.fullName}
+                    <h2 id={`learner-${student.studentId}`} className="desk-letterpress scroll-mt-24 font-serif text-[1.3rem] leading-tight">
+                      <LearnerLink id={student.studentId} name={student.fullName} />
                     </h2>
                     <p className="mt-0.5 text-[12px] font-semibold uppercase tracking-[0.1em] text-stone-500">{student.title ?? "Learner"}</p>
                     {student.focus ? <p className="mt-1 text-[13.5px] text-stone-600">Focus: {student.focus}</p> : null}
@@ -189,7 +190,7 @@ export default async function MentorLearnersPage() {
                   <li key={row.attempt.id} className="flex items-center gap-4 px-5 py-3">
                     <GradeStamp score={row.attempt.score} passed={row.attempt.passed} caption={row.attempt.passed ? "Pass" : "Retry"} size="sm" delay={260 + index * 40} />
                     <p className="min-w-0 flex-1 truncate text-[13.5px] text-navy">
-                      <span className="font-medium">{row.studentName}</span> · {row.assessmentTitle}
+                      <LearnerLink id={row.attempt.profileId} name={row.studentName} className="font-medium" /> · {row.assessmentTitle}
                     </p>
                   </li>
                 ))}
@@ -226,7 +227,7 @@ export default async function MentorLearnersPage() {
                   <li key={row.result.id} className="flex items-center gap-3 px-5 py-3">
                     <Seal name={row.studentName} photo={photos.get(row.result.profileId)} />
                     <div className="min-w-0 flex-1">
-                      <p className="text-[13.5px] font-medium text-navy">{row.studentName}</p>
+                      <p className="text-[13.5px] font-medium text-navy"><LearnerLink id={row.result.profileId} name={row.studentName} /></p>
                       <p className="text-[12.5px] text-stone-600">
                         {row.instrumentTitle} · {row.result.bandLabel} · v{row.version}
                       </p>

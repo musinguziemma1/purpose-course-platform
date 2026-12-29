@@ -1,4 +1,5 @@
 import { CalendarClock, CalendarPlus, CheckCircle2, Clock, XCircle, type LucideIcon } from "lucide-react";
+import { LearnerLink } from "@/components/mentor/learner-link";
 import { CompleteSessionForm, ScheduleSessionForm } from "@/components/mentor/forms";
 import { getMentorWorkspace } from "@/db/academy";
 import { getSessionUser } from "@/lib/auth";
@@ -98,7 +99,7 @@ export default async function MentorSessionsPage() {
                     <div className="desk-index-head flex items-start gap-3.5 px-4 pb-3 pt-4">
                       <DeskCalendar date={row.session.scheduledAt} tone="gold" />
                       <div className="min-w-0">
-                        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-500">{row.studentName}</p>
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-500"><LearnerLink id={row.session.studentId} name={row.studentName} /></p>
                         <p className="mt-0.5 font-serif text-[16.5px] leading-snug text-navy">{row.session.title}</p>
                         <p className="mt-0.5 text-[13px] text-stone-600">
                           {timeOfDay(row.session.scheduledAt)} · {row.session.durationMinutes} min
@@ -160,7 +161,7 @@ export default async function MentorSessionsPage() {
                             <DeskTag tone={ledger.key === "completed" ? "green" : ledger.key === "scheduled" ? "teal" : undefined}>{row.session.status}</DeskTag>
                           </div>
                           <p className="mt-0.5 text-[13px] text-stone-600">
-                            {row.studentName} · {formatDateTime(row.session.scheduledAt)} · {row.session.durationMinutes} min
+                            <LearnerLink id={row.session.studentId} name={row.studentName} /> · {formatDateTime(row.session.scheduledAt)} · {row.session.durationMinutes} min
                           </p>
                           {row.session.focus ? (
                             <p className="mt-2 rounded-lg bg-cream/70 px-3 py-2 text-[13px] leading-relaxed text-stone-700">

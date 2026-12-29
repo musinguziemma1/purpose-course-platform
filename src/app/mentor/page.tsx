@@ -1,4 +1,5 @@
 import { UpcomingEvents } from "@/components/academy/upcoming-events";
+import { LearnerLink } from "@/components/mentor/learner-link";
 import { AnnouncementsStrip } from "@/components/site/announcements-strip";
 import { CoverImage } from "@/components/site/cover-image";
 import { ArrowRight, CalendarClock, CheckCircle2, ClipboardCheck, Inbox, MessageSquareQuote, Users } from "lucide-react";
@@ -119,7 +120,7 @@ export default async function MentorOverviewPage() {
                       <div className="min-w-0 flex-1">
                         <p className="font-serif text-[16.5px] leading-snug text-navy">{row.session.title}</p>
                         <p className="mt-0.5 text-[13px] text-stone-600">
-                          {row.studentName} · {timeOfDay(row.session.scheduledAt)} · {row.session.durationMinutes} min
+                          <LearnerLink id={row.session.studentId} name={row.studentName} /> · {timeOfDay(row.session.scheduledAt)} · {row.session.durationMinutes} min
                         </p>
                       </div>
                       <DeskTag tone={pending ? "amber" : "teal"} className="hidden sm:inline-flex">
@@ -156,7 +157,7 @@ export default async function MentorOverviewPage() {
                   <li key={row.session.id} className="desk-index" style={tilt(index)}>
                     <span aria-hidden className="desk-clip" />
                     <div className="desk-index-head px-4 pb-2 pt-3.5">
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-500">{row.studentName}</p>
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-500"><LearnerLink id={row.session.studentId} name={row.studentName} /></p>
                       <p className="mt-0.5 font-serif text-[16.5px] leading-snug text-navy">{row.session.title}</p>
                     </div>
                     <div className="px-4 pb-4 pt-2">
@@ -211,7 +212,7 @@ export default async function MentorOverviewPage() {
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-[14px] font-medium text-navy">{row.assignment.title}</p>
                         <p className="text-[12.5px] text-stone-600">
-                          {row.studentName} · submitted {row.submission.submittedAt ? relativeTime(row.submission.submittedAt) : "—"}
+                          <LearnerLink id={row.submission.profileId} name={row.studentName} /> · submitted {row.submission.submittedAt ? relativeTime(row.submission.submittedAt) : "—"}
                         </p>
                       </div>
                     </li>
@@ -246,7 +247,7 @@ export default async function MentorOverviewPage() {
                       <Seal name={mentee.studentName} photo={photos.get(mentee.studentId)} />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-baseline justify-between gap-2">
-                          <p className="truncate text-[14px] font-medium text-navy">{mentee.studentName}</p>
+                          <p className="truncate text-[14px] font-medium text-navy"><LearnerLink id={mentee.studentId} name={mentee.studentName} /></p>
                           <span className="numeric text-[12.5px] font-semibold text-destiny">{percent}%</span>
                         </div>
                         <GrooveMeter value={percent} label={`${mentee.studentName}: ${percent}% of sessions complete`} className="mt-1.5" delay={220 + index * 40} />

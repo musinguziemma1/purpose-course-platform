@@ -1,4 +1,5 @@
 import { CheckCircle2, ClipboardCheck, Paperclip } from "lucide-react";
+import { LearnerLink } from "@/components/mentor/learner-link";
 import { ReviewSubmissionForm } from "@/components/mentor/forms";
 import { getMentorWorkspace } from "@/db/academy";
 import { getSessionUser } from "@/lib/auth";
@@ -68,7 +69,7 @@ export default async function MentorSubmissionsPage() {
                               {row.assignment.title}
                             </h3>
                             <p className="text-[13px] text-stone-600">
-                              {row.studentName} · submitted {row.submission.submittedAt ? relativeTime(row.submission.submittedAt) : "—"}
+                              <LearnerLink id={row.submission.profileId} name={row.studentName} /> · submitted {row.submission.submittedAt ? relativeTime(row.submission.submittedAt) : "—"}
                               {row.assignment.isCollaborative ? " · collaborative" : ""}
                             </p>
                           </div>
@@ -107,7 +108,7 @@ export default async function MentorSubmissionsPage() {
                 <div className="min-w-0 flex-1">
                   <p className="text-[14px] font-medium text-navy">{row.assignment.title}</p>
                   <p className="text-[12.5px] text-stone-600">
-                    {row.studentName} · reviewed {row.submission.reviewedAt ? relativeTime(row.submission.reviewedAt) : "—"}
+                    <LearnerLink id={row.submission.profileId} name={row.studentName} /> · reviewed {row.submission.reviewedAt ? relativeTime(row.submission.reviewedAt) : "—"}
                   </p>
                   {row.submission.feedback ? (
                     <p className="mt-2 border-l-2 border-destiny/30 pl-3 font-serif text-[14.5px] italic leading-relaxed text-[#1d4f53]">{row.submission.feedback}</p>

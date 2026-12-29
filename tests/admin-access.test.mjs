@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { canAccessAdminPath, canAssignRole } from "../src/lib/admin-access.ts";
-import { adminNavigation } from "../src/lib/navigation.ts";
+import { activeNavHref, adminNavigation } from "../src/lib/navigation.ts";
 import { can } from "../src/lib/rbac.ts";
 
 const actor = (roleSlug) => ({ roleSlug, permissions: [] });
@@ -55,4 +55,16 @@ test("the System menu gives each page one job and lists nothing twice", () => {
   const links = sections.flatMap((section) => section.items.map((item) => item.href));
   assert.equal(new Set(links).size, links.length);
   assert.equal(adminNavigation(actor("editor")).some((section) => section.label === "System"), false);
+});
+
+test("a learner record highlights People, or Enrolments for staff who cannot open People", () => {
+  const admin = adminNavigation(actor("super_admin"));
+  assert.equal(activeNavHref(admin, "/admin/learners/3f2a"), "/admin/people");
+  assert.equal(activeNavHref(admin, "/admin/people"), "/admin/people");
+  assert.equal(activeNavHref(admin, "/admin/enrollments"), "/admin/enrollments");
+  assert.equal(activeNavHref(admin, "/admin/learnersx"), null);
+
+  const manager = adminNavigation(actor("program_manager"));
+  assert.equal(canAccessAdminPath(actor("program_manager"), "/admin/people"), false);
+  assert.equal(activeNavHref(manager, "/admin/learners/3f2a"), "/admin/enrollments");
 });
