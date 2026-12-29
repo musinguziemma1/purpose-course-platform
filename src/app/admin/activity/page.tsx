@@ -17,7 +17,7 @@ export default async function AdminActivityPage() {
       <ConsoleHeader
         eyebrow="Audit trail"
         title="Activity log"
-        description="An append-only record of editorial, community and audience events. Useful for handovers and accountability."
+        description="Who did what, and when. This is a record to look back on; anything that needs fixing appears in System health."
       />
 
       {logs.length === 0 ? (

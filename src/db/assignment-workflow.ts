@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { and, eq, inArray, isNull, or } from "drizzle-orm";
 import { db } from "@/db";
 import {
@@ -16,6 +17,7 @@ import { levelEnrolled } from "@/db/learning-access";
 import { can } from "@/lib/rbac";
 import type { SessionUser } from "@/lib/auth";
 import { isUuid } from "@/lib/contact";
+import { formatDate } from "@/lib/utils";
 
 export function assignmentReadable(viewer: SessionUser | null) {
   if (!viewer || viewer.roleSlug !== "student") return undefined;
@@ -353,5 +355,212 @@ export async function gradeAssignment(
         description: `Recorded assignment feedback and score ${input.score}/100.`,
       });
     return { ok: true, message: "Comments and score shared with the student." };
+  });
+}
+
+/**
+ * A version token for the fields an edit can change. The assignments table
+ * has no updated_at column, so an edit proves it started from the current
+ * row by echoing a digest of that row.
+ */
+export function assignmentVersion(row: {
+  title: string;
+  brief: string;
+  dueAt: Date | null;
+  attachmentId: string | null;
+}) {
+  return createHash("sha256")
+    .update(
+      JSON.stringify([
+        row.title,
+        row.brief,
+        row.dueAt?.toISOString() ?? null,
+        row.attachmentId ?? null,
+      ]),
+    )
+    .digest("hex")
+    .slice(0, 32);
+}
+
+function joinClauses(parts: string[]) {
+  return parts.length < 2
+    ? (parts[0] ?? "")
+    : `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`;
+}
+
+/**
+ * Edit a published assignment. Administrators can edit any assignment;
+ * mentors only the ones they set. The curriculum sync owns the title and
+ * instructions of curriculum assignments, so those stay fixed here, while
+ * their due date and material, which the sync never touches, can change.
+ */
+export async function updateLearningAssignment(
+  input: {
+    assignmentId: number;
+    version: string;
+    title: string;
+    brief: string;
+    dueAt: string;
+    attachmentId: string;
+    notify: boolean;
+  },
+  viewer: SessionUser | null,
+) {
+  if (
+    !Number.isSafeInteger(input.assignmentId) ||
+    input.assignmentId < 1 ||
+    (input.attachmentId && !isUuid(input.attachmentId))
+  )
+    return { error: "Choose a valid assignment and attachment." };
+  const dueAt = input.dueAt ? new Date(input.dueAt) : null;
+  if (dueAt && !Number.isFinite(dueAt.getTime()))
+    return { error: "Choose a valid due date, including its time zone." };
+  return db.transaction(async (tx) => {
+    const actor = await currentActor(tx, viewer);
+    if (
+      !actor ||
+      !(canOverseeLearners(actor) || can(actor, "mentorship.coach"))
+    )
+      return { error: "Assignment editing access required." };
+    const [assignment] = await tx
+      .select()
+      .from(assignments)
+      .where(eq(assignments.id, input.assignmentId))
+      .for("update")
+      .limit(1);
+    if (
+      !assignment ||
+      (!canOverseeLearners(actor) && assignment.createdById !== actor.profileId)
+    )
+      return { error: "This assignment is not available for you to edit." };
+    if (assignmentVersion(assignment) !== input.version)
+      return {
+        error:
+          "This assignment changed in another window. Refresh before saving.",
+      };
+    const curriculum = assignment.curriculumKey !== null;
+    const sentTitle = input.title.trim(),
+      sentBrief = input.brief.trim();
+    if (
+      curriculum &&
+      ((sentTitle && sentTitle !== assignment.title.trim()) ||
+        (sentBrief && sentBrief !== assignment.brief.trim()))
+    )
+      return {
+        error:
+          "A curriculum assignment's title and instructions come from the programme content. Change them there and run the curriculum sync.",
+      };
+    const title = curriculum ? assignment.title : sentTitle,
+      brief = curriculum ? assignment.brief : sentBrief;
+    if (
+      title.length < 6 ||
+      title.length > 220 ||
+      brief.length < 30 ||
+      brief.length > 10000
+    )
+      return {
+        error:
+          "Use a title of 6–220 characters and instructions of 30–10,000 characters.",
+      };
+    const dueChanged =
+      (dueAt?.getTime() ?? null) !== (assignment.dueAt?.getTime() ?? null);
+    if (dueChanged && dueAt && dueAt.getTime() <= Date.now())
+      return { error: "Choose a future due date, or clear it." };
+    const attachmentId = input.attachmentId || null;
+    const attachmentChanged = attachmentId !== assignment.attachmentId;
+    if (attachmentChanged && attachmentId) {
+      const [attachment] = await tx
+        .select({ id: mediaAssets.id })
+        .from(mediaAssets)
+        .where(
+          and(
+            eq(mediaAssets.id, attachmentId),
+            eq(mediaAssets.state, "ready"),
+            eq(mediaAssets.purpose, "library"),
+          ),
+        )
+        .limit(1);
+      if (!attachment)
+        return { error: "Choose an uploaded library attachment." };
+    }
+    const changed = [
+      title !== assignment.title ? "title" : "",
+      brief !== assignment.brief ? "instructions" : "",
+      dueChanged ? "due date" : "",
+      attachmentChanged ? "material" : "",
+    ].filter(Boolean);
+    if (!changed.length)
+      return { ok: true, message: "Nothing had changed, so nothing was saved." };
+    await tx
+      .update(assignments)
+      .set({ title, brief, dueAt, attachmentId })
+      .where(eq(assignments.id, assignment.id));
+
+    let notified = 0;
+    if (input.notify && assignment.levelId !== null) {
+      const learners = await tx
+        .selectDistinct({ id: profiles.id })
+        .from(enrollments)
+        .innerJoin(profiles, eq(enrollments.profileId, profiles.id))
+        .innerJoin(users, eq(profiles.userId, users.id))
+        .where(
+          and(
+            eq(enrollments.levelId, assignment.levelId),
+            eq(enrollments.status, "enrolled"),
+            eq(users.isActive, true),
+            assignment.assigneeId
+              ? eq(profiles.id, assignment.assigneeId)
+              : undefined,
+            learnerReadable(profiles.id, actor),
+          ),
+        );
+      const notes = [
+        title !== assignment.title ? `it was renamed from “${assignment.title}”` : "",
+        dueChanged
+          ? dueAt
+            ? `it is now due on ${formatDate(dueAt)}`
+            : "it no longer has a due date"
+          : "",
+        brief !== assignment.brief ? "its instructions were revised" : "",
+        attachmentChanged
+          ? attachmentId
+            ? assignment.attachmentId
+              ? "its material was replaced"
+              : "material was added to it"
+            : "its material was removed"
+          : "",
+      ].filter(Boolean);
+      const body = `${title}: ${joinClauses(notes)}.`;
+      for (let index = 0; index < learners.length; index += 200)
+        await tx.insert(notifications).values(
+          learners.slice(index, index + 200).map((row) => ({
+            recipientId: row.id,
+            type: "system" as const,
+            title: "Assignment updated",
+            body,
+            href: "/learn/assignments",
+          })),
+        );
+      notified = learners.length;
+    }
+    await tx.insert(activityLogs).values({
+      actorId: actor.profileId,
+      action: "assignment.updated",
+      entityType: "assignment",
+      entityId: String(assignment.id),
+      description: `Updated the assignment's ${joinClauses(changed)}.`,
+    });
+    return {
+      ok: true,
+      message: `Assignment updated.${
+        notified === 0
+          ? input.notify
+            ? " There were no enrolled learners to notify."
+            : ""
+          : notified === 1
+            ? " Its learner has been notified."
+            : ` ${notified} learners have been notified.`
+      }`,
+    };
   });
 }

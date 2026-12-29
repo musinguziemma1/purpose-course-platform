@@ -13,9 +13,9 @@ is pending and cleared from the request after approval or decline.
 Each person must complete their own profile before entering their dashboard.
 Required fields are full name, phone number, city/country, time zone and a short
 biography. Title and profile image are optional. Personal settings are available
-from `/account`, Student **Settings**, Mentor **Settings**, and the administrator
-settings page. Administrators see which active accounts still need to complete
-their profiles. Contact fields are not added to the public team listing.
+from `/account`, Student **Settings** and Mentor **Settings**; administrators use
+`/account`, linked from the account menu and **Website settings**. **People &
+access** marks the active accounts that still need to complete their profiles. Contact fields are not added to the public team listing.
 
 The redesigned sign-in and application pages include password visibility
 controls, accessible labels, clear errors and responsive layouts. Application

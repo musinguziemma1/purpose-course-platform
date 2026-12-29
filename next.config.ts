@@ -30,6 +30,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     const renamedCourses = ["understanding-purpose", "purpose-discovery-clarity", "purpose-leadership-impact"];
     return [
+      // Data architecture is now the Database section of System health.
+      { source: "/admin/architecture", destination: "/admin/operations#database", permanent: true },
       { source: "/learn/programmes/purpose-program-students", destination: "/learn/programmes/purpose-program-schools", permanent: true },
       ...renamedCourses.map((course) => ({
         source: `/learn/courses/students-${course}/:path*`,

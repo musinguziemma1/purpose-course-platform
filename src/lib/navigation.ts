@@ -111,7 +111,6 @@ export function adminNavigation(actor: Actor, counts: { reviews?: number; admiss
       items: [
         { href: "/admin", label: "Dashboard", icon: "home" },
         { href: "/admin/analytics", label: "Learning analytics", icon: "chart" },
-        { href: "/admin/activity", label: "Activity log", icon: "activity" },
       ],
     },
     {
@@ -155,9 +154,9 @@ export function adminNavigation(actor: Actor, counts: { reviews?: number; admiss
       label: "System",
       items: [
         { href: "/admin/people", label: "People & access", icon: "shield" },
-        { href: "/admin/settings", label: "Settings", icon: "settings" },
-        { href: "/admin/operations", label: "Operations", icon: "activity" },
-        { href: "/admin/architecture", label: "Data architecture", icon: "database" },
+        { href: "/admin/settings", label: "Website settings", icon: "settings" },
+        { href: "/admin/operations", label: "System health", icon: "activity" },
+        { href: "/admin/activity", label: "Activity log", icon: "notebook" },
       ],
     },
   ];

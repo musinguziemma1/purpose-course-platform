@@ -6,17 +6,16 @@ import { profileIsComplete } from "@/lib/profile";
 import { accountHasPassword, homePathForRole, type SessionUser } from "@/lib/auth";
 
 /**
- * headerless: the page supplies its own heading (the admin console does).
  * continueHref: where the person was going when sign-in sent them here to finish their profile.
  */
-export async function AccountSettings({ user, headerless = false, continueHref }: { user: SessionUser; headerless?: boolean; continueHref?: string }) {
+export async function AccountSettings({ user, continueHref }: { user: SessionUser; continueHref?: string }) {
   const complete = profileIsComplete(user);
   const hasPassword = await accountHasPassword(user.userId);
   const onwardHref = continueHref ?? homePathForRole(user.roleSlug);
   const onwardLabel = continueHref ? (continueHref.startsWith("/blog") ? "Back to the article" : "Continue where you left off") : "Continue to workspace";
   return (
     <div className="space-y-6">
-      {headerless ? null : <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="text-xs font-semibold uppercase tracking-widest text-gold-dark">
             Your account
@@ -34,7 +33,7 @@ export async function AccountSettings({ user, headerless = false, continueHref }
         >
           {onwardLabel} →
         </Link>
-      </div>}
+      </div>
       <div
         role="status"
         className={`flex items-start gap-3 rounded-xl border p-4 text-sm ${complete ? "border-source/20 bg-source/5 text-source" : "border-gold/30 bg-gold/10 text-navy"}`}

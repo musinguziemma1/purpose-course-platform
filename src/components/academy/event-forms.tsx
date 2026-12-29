@@ -103,7 +103,7 @@ export function EventForm({
             href="/admin/operations"
             className="mt-2 inline-block font-semibold underline"
           >
-            View operational readiness
+            Open System health
           </Link>
         </div>
       ) : null}

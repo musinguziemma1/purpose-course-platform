@@ -41,7 +41,7 @@ Events close after their planned duration plus a 15-minute overrun window. Calen
 
 ## Monitoring and maintenance
 
-**Settings → Service health and operational exceptions** opens `/admin/operations`, restricted to organization administrators. It shows aggregate enrolment inconsistencies, expired live states awaiting housekeeping, overdue publishing, old queued email and failed/uncertain/bounced delivery. It displays configuration readiness separately from evidence of successful delivery or recovery.
+**System → System health** in the admin menu opens `/admin/operations`, restricted to organization administrators. It shows aggregate enrolment inconsistencies, expired live states awaiting housekeeping, overdue publishing, old queued email and failed/uncertain/bounced delivery. It displays configuration readiness separately from evidence of successful delivery or recovery. Its Database section lists pending feature migrations and every table; `/admin/architecture`, which used to hold that list, redirects there.
 
 - `/api/health` returns uncached HTTP 200 and `{ "ok": true }` only when the database query succeeds; failure returns 503 without connection details.
 - `/api/health/operations` provides aggregate operational counts only to a caller with the configured `CRON_SECRET` bearer token.
