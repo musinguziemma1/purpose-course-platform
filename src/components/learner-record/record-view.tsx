@@ -976,7 +976,7 @@ export function LearnerRecordView({
   return (
     <div className="space-y-7">
       <RecordNav />
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-5 [&>*:last-child:nth-child(odd)]:col-span-2 xl:[&>*:last-child:nth-child(odd)]:col-span-1">
+      <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-5 sm:max-xl:[&>*:last-child:nth-child(odd)]:col-span-2">
         {stats.map((stat, index) => (
           <Stat key={stat.label} {...stat} index={index} />
         ))}

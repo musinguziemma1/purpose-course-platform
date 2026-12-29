@@ -33,7 +33,7 @@ function DeskFrame({ id, title, eyebrow, icon, tone = "teal", count, children, c
 }
 
 function DeskRecordStat({ label, value, hint, icon, tone, index }: RecordStatProps) {
-  return <DeskStat label={label} value={value} hint={hint} icon={icon} tone={DESK_TONE[tone]} style={rise(index + 1)} />;
+  return <DeskStat label={label} value={value} hint={hint} icon={icon} tone={DESK_TONE[tone]} style={rise(index + 1)} className="xl:flex-col xl:gap-3" />;
 }
 
 function DeskProfileCard({ color, index, children }: RecordCardProps) {

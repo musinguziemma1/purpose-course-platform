@@ -371,6 +371,7 @@ export function DeskStat({
   icon: Icon,
   tone = "teal",
   style,
+  className,
 }: {
   label: string;
   value: ReactNode;
@@ -378,9 +379,10 @@ export function DeskStat({
   icon: LucideIcon;
   tone?: Tone;
   style?: CSSProperties;
+  className?: string;
 }) {
   return (
-    <div className="desk-sheet desk-rise flex items-start gap-4 p-5" style={style}>
+    <div className={cn("desk-sheet desk-rise flex items-start gap-4 p-5", className)} style={style}>
       <span className="desk-enamel" data-tone={tone}>
         <Icon aria-hidden className="h-4 w-4" />
       </span>
