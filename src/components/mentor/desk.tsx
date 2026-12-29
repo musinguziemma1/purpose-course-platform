@@ -126,7 +126,7 @@ export function FlapBoard({ items, label }: { items: FlapItem[]; label: string }
                   </span>
                 ))}
               </span>
-              <span aria-hidden className="mt-2 block text-[11px] font-semibold uppercase leading-tight tracking-[0.12em] text-paper/75">
+              <span aria-hidden className="mt-2 block text-[11px] font-semibold uppercase leading-tight tracking-normal text-paper/75 sm:tracking-[0.12em]">
                 {item.label}
               </span>
               <span className="sr-only">
@@ -371,6 +371,7 @@ export function DeskStat({
   icon: Icon,
   tone = "teal",
   style,
+  className,
 }: {
   label: string;
   value: ReactNode;
@@ -378,9 +379,10 @@ export function DeskStat({
   icon: LucideIcon;
   tone?: Tone;
   style?: CSSProperties;
+  className?: string;
 }) {
   return (
-    <div className="desk-sheet desk-rise flex items-start gap-4 p-5" style={style}>
+    <div className={cn("desk-sheet desk-rise flex items-start gap-4 p-5", className)} style={style}>
       <span className="desk-enamel" data-tone={tone}>
         <Icon aria-hidden className="h-4 w-4" />
       </span>

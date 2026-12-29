@@ -56,14 +56,14 @@ export default async function AdminProgrammePage() {
         <MetricTile label="Outbox queued" value={queued} icon={Bell} tone="gold" led={queued ? { tone: "amber", pulse: true } : undefined} />
       </div>
 
-      <div className="grid gap-5 xl:grid-cols-[1.5fr_1fr] xl:items-start">
+      <div className="grid gap-5 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] xl:items-start">
         <div className="space-y-5">
           {cohorts.length ? (
             <ul className="k-stagger space-y-3.5" aria-label="Cohorts">
               {cohorts.map((row, index) => (
                 <li key={row.cohort.id} style={staggerStyle(index)}>
                   <Link href={`/admin/cohorts/${row.cohort.id}`} className="admin-card group flex flex-wrap items-center gap-4 p-5">
-                    <div className="min-w-0 flex-1">
+                    <div className="min-w-0 flex-1 basis-52">
                       <p className="flex items-center gap-2 text-[11.5px] font-bold uppercase tracking-[0.12em] text-gold-dark">
                         <Led tone={row.cohort.status === "active" ? "green" : row.cohort.status === "draft" ? "gold" : "off"} />
                         {row.cohort.status} · {row.levelName ?? "—"}

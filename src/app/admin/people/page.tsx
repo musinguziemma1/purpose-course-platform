@@ -115,11 +115,11 @@ export default async function AdminPeoplePage() {
                       <span className="ui-badge rounded-full border border-gold/40 bg-gold/10 px-2 py-0.5 text-[11.5px] font-medium text-stone-700">Profile not finished</span>
                     ) : null}
                   </p>
-                  <p className="flex items-center gap-1 break-all text-[12.5px] text-stone-600">
+                  <p className="flex items-center gap-1 text-[12.5px] text-stone-600 [overflow-wrap:anywhere]">
                     <Mail aria-hidden className="h-3 w-3 shrink-0" /> {member.email} · joined {formatDate(member.createdAt, "short")}
                   </p>
                 </div>
-                <div className="flex flex-col items-end gap-1">
+                <div className="flex w-full flex-col items-start gap-1 sm:w-auto sm:items-end">
                   <RoleForm
                     profileId={member.profileId}
                     currentRole={member.roleSlug}

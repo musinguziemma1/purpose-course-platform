@@ -181,7 +181,7 @@ export default async function AdminAnalyticsPage({
                   </td>
                   <td className="px-5 py-2.5">
                     <span className="flex items-center justify-end gap-3">
-                      <GlassMeter value={week.active} max={maxWeekly} tone="navy" size="sm" index={index} className="w-20" />
+                      <GlassMeter value={week.active} max={maxWeekly} tone="navy" size="sm" index={index} className="w-14 xl:w-20" />
                       <span className="numeric w-8 text-right font-semibold text-navy">{week.active}</span>
                     </span>
                   </td>

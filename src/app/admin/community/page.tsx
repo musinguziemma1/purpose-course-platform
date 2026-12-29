@@ -34,7 +34,7 @@ export default async function AdminCommunityPage() {
               <li key={thread.id} style={staggerStyle(index)} className="admin-card relative p-5">
                 {thread.isPinned ? <span aria-hidden className="k-pin" style={{ left: "1.75rem" }} /> : null}
                 <div className="flex flex-wrap items-start justify-between gap-4">
-                  <div className="min-w-0 flex-1">
+                  <div className="min-w-0 flex-1 basis-full sm:basis-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-gold-dark">{thread.groupName ?? "Purpose Lounge"}</span>
                       {thread.isPinned ? (
@@ -66,7 +66,7 @@ export default async function AdminCommunityPage() {
                   </div>
 
                   {canModerate ? (
-                    <div className="flex shrink-0 flex-wrap gap-2">
+                    <div className="flex flex-wrap gap-2 sm:shrink-0">
                       <form action={toggleThreadFlag}>
                         <input type="hidden" name="threadId" value={thread.id} />
                         <input type="hidden" name="flag" value="pin" />

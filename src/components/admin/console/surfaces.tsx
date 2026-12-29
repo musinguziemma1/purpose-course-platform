@@ -32,7 +32,7 @@ export function Plate({ children, className }: { children: ReactNode; className?
 
 export function BackLink({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <Link href={href} className={keyClass("paper", "sm", "mb-4")}>
+    <Link href={href} className={keyClass("paper", "sm", "mb-4 max-w-full whitespace-normal py-1.5 text-left leading-snug")}>
       <ArrowLeft aria-hidden /> {children}
     </Link>
   );
@@ -114,7 +114,7 @@ export function Panel({
             <IconComponent aria-hidden className="h-4 w-4" />
           </span>
         ) : null}
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 flex-1 basis-40">
           <h2 className="k-panel-title">{title}</h2>
           {description ? <p className="k-panel-sub">{description}</p> : null}
         </div>

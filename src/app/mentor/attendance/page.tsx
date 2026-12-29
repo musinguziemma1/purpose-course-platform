@@ -63,7 +63,7 @@ export default async function MentorAttendancePage() {
               {sessions.map((row) => (
                 <li key={row.session.id} className="flex flex-wrap items-center gap-4 py-3.5 pr-5">
                   <DeskCalendar date={row.session.startsAt} tone={row.session.status === "cancelled" ? "stone" : row.session.status === "ended" ? "green" : "navy"} />
-                  <div className="min-w-0 flex-1">
+                  <div className="min-w-0 flex-1 basis-44">
                     <p className="truncate font-serif text-[16px] text-navy">{row.session.title}</p>
                     <p className="text-[12px] uppercase tracking-[0.08em] text-stone-500">
                       {formatDateTime(row.session.startsAt)} · {row.session.status} · {row.cohortName ?? "no cohort"}

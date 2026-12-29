@@ -83,7 +83,7 @@ export function SiteFooter() {
             <ul className="mt-4 space-y-3 text-sm text-paper/70">
               <li className="flex items-start gap-2.5">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-                <span>
+                <span className="min-w-0 break-words">
                   ssenyondolex@gmail.com
                   <br />
                   schoolofpurposeandleadership@gmail.com

@@ -45,7 +45,7 @@ export default async function StudentGroupsPage() {
                 <ul aria-label="Group members" className="flex flex-wrap gap-2 border-b border-dashed border-[rgba(18,42,77,0.16)] px-5 py-3">
                   {group.members.map((member) => (
                     <li key={member.profileId}>
-                      <Chip tone={member.role === "lead" ? "navy" : "plain"}>
+                      <Chip tone={member.role === "lead" ? "navy" : "plain"} className="whitespace-normal">
                         {member.fullName}
                         {member.role === "lead" ? " · lead" : ""}
                       </Chip>

@@ -80,18 +80,18 @@ export default async function AdminOverviewPage() {
               ) : null}
             </div>
           </div>
-          <dl className="grid grid-cols-3 gap-2.5 sm:gap-3">
+          <dl className="grid gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-1 xl:grid-cols-3">
             {[
               { label: "In review", value: stats.reviewQueue.length, led: stats.reviewQueue.length > 0 },
               { label: "Subscribers", value: stats.subscribers, led: false },
               { label: "Published", value: published, led: false },
             ].map((counter) => (
-              <div key={counter.label} className="k-leather-tile flex flex-col items-center px-2 py-3.5 text-center">
+              <div key={counter.label} className="k-leather-tile flex items-center justify-between px-4 py-2.5 sm:flex-col sm:px-2 sm:py-3.5 sm:text-center lg:flex-row lg:px-4 lg:py-2.5 xl:flex-col xl:px-2 xl:py-3.5">
                 <dt className="flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-paper/65">
                   {counter.led ? <Led tone="amber" pulse /> : <Led tone="green" />}
                   {counter.label}
                 </dt>
-                <dd className="mt-2.5 text-[1.45rem] sm:text-[1.7rem]">
+                <dd className="text-[1.45rem] sm:mt-2.5 sm:text-[1.7rem] lg:mt-0 xl:mt-2.5">
                   <Odometer value={counter.value} wheels />
                 </dd>
               </div>

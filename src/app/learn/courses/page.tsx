@@ -104,8 +104,8 @@ export default async function StudentCoursesPage() {
                     </span>
                   </div>
                   <div className="flex flex-1 flex-col py-5 pl-8 pr-6">
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="min-w-0">
+                    <div className="flex flex-wrap items-start justify-between gap-3">
+                      <div className="min-w-0 flex-1 basis-44">
                         <p className="lk-kicker">{course.levelName} level</p>
                         <h2 className="mt-1 font-serif text-[1.35rem] leading-snug text-navy">{course.title}</h2>
                         {course.subtitle ? <p className="text-[13px] text-stone-600">{course.subtitle}</p> : null}
@@ -192,7 +192,7 @@ export default async function StudentCoursesPage() {
                       className="group flex flex-wrap items-center gap-3 rounded-lg px-2 py-3.5 transition-colors duration-150 hover:bg-[rgba(201,162,39,0.07)]"
                     >
                       <span className="lk-coin h-9 w-9 text-[14px]">{levelIndex + 1}</span>
-                      <div className="min-w-0 flex-1">
+                      <div className="min-w-0 flex-1 basis-44">
                         <p className="text-[14px] font-semibold text-navy">
                           Level {levelIndex + 1} · {level.name}
                         </p>

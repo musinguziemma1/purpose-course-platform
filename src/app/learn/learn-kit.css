@@ -14,6 +14,20 @@
  */
 @layer theme, base, components, utilities;
 
+/* A grid with no column rule gets one "auto" column, which grows to its longest
+   unbreakable content and pushes the page past a phone screen. Default to one
+   column that stays inside its container; any grid-cols-* utility still wins. */
+@layer base {
+  [data-learn-shell] .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Long links and email addresses wrap instead of running off the page. */
+[data-learn-shell] {
+  overflow-wrap: break-word;
+}
+
 @layer components {
   :root {
     --lk-ink: #0a1a30;

@@ -173,14 +173,14 @@ export async function StaffAssignmentsPage({
           </div>
           {oversee ? (
             <form method="get" className="flex flex-wrap items-end gap-2">
-              <label className="text-sm text-stone-700">
+              <label className="min-w-0 text-sm text-stone-700">
                 <span className="mb-1 block font-semibold text-navy">
                   Programme level
                 </span>
                 <select
                   name="level"
                   defaultValue={levelFilter ? String(levelFilter) : ""}
-                  className="h-10 max-w-[22rem] rounded-lg border border-navy/15 bg-paper px-3 text-sm"
+                  className="h-10 w-full max-w-[22rem] rounded-lg border border-navy/15 bg-paper px-3 text-sm"
                 >
                   <option value="">All levels</option>
                   {levels.map((level) => (

@@ -56,7 +56,7 @@ export function LearnHero({
           <h1
             className={cn(
               "lk-foil mt-3 font-serif leading-[1.06] tracking-tight",
-              size === "lg" ? "text-[2.1rem] sm:text-[2.65rem]" : "text-[1.8rem] sm:text-[2.15rem]",
+              size === "lg" ? "text-[2.1rem] sm:text-[2.65rem] lg:text-[2.1rem] xl:text-[2.65rem]" : "text-[1.8rem] sm:text-[2.15rem]",
             )}
           >
             {title}
@@ -439,7 +439,7 @@ export function Ticket({ date, stub, children, className }: { date?: Date | stri
               </>
             ) : null)}
         </div>
-        <div className="min-w-0 flex-1 py-3.5 pl-4 pr-6">{children}</div>
+        <div className="min-w-0 flex-1 py-3.5 pl-3 pr-4 sm:pl-4 sm:pr-6">{children}</div>
       </div>
     </div>
   );
@@ -464,9 +464,9 @@ export function StatPlaque({
   const body = (
     <>
       <div className="flex items-start justify-between gap-2">
-        <p className="text-[12px] font-semibold uppercase leading-tight tracking-[0.1em] text-stone-600">{label}</p>
+        <p className="text-[12px] font-semibold uppercase leading-tight tracking-normal text-stone-600 sm:tracking-[0.1em]">{label}</p>
         {Icon ? (
-          <span className="lk-coin h-8 w-8">
+          <span className="lk-coin h-8 w-8 max-[399px]:hidden">
             <Icon aria-hidden className="h-3.5 w-3.5" />
           </span>
         ) : null}
@@ -487,10 +487,10 @@ export function StatPlaque({
 /** Small figures set into the leather plate (hero aside). */
 export function LeatherFigures({ items }: { items: { label: string; value: ReactNode }[] }) {
   return (
-    <dl className="grid grid-cols-[repeat(auto-fit,minmax(6.5rem,1fr))] gap-2.5 lg:w-[22rem]">
+    <dl className="grid grid-cols-[repeat(auto-fit,minmax(6.5rem,1fr))] gap-2.5 lg:w-[22rem] xl:w-[24rem]">
       {items.map((item) => (
-        <div key={item.label} className="lk-chip-leather flex-col items-start gap-1 rounded-xl px-3.5 py-3">
-          <dt className="text-[12px] font-semibold uppercase tracking-[0.1em] text-paper/65">{item.label}</dt>
+        <div key={item.label} className="lk-chip-leather flex-col items-start gap-1 rounded-xl px-2.5 py-3">
+          <dt className="text-[12px] font-semibold uppercase tracking-[0.03em] text-paper/65">{item.label}</dt>
           <dd className="font-serif text-[1.6rem] leading-none tabular-nums text-[#f3dc8e]">{item.value}</dd>
         </div>
       ))}
