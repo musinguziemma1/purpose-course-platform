@@ -96,7 +96,14 @@ export default async function AdminPeoplePage() {
                 <span aria-hidden className="k-coin relative"><PersonPhoto name={member.fullName} src={photos.get(member.profileId)} size={40} /></span>
                 <div className="min-w-0 flex-1">
                   <p className="flex flex-wrap items-center gap-2 text-[14px] font-medium text-navy">
-                    {member.fullName}
+                    {member.roleSlug === "student" ? (
+                      <Link href={`/admin/learners/${member.profileId}`} className="underline decoration-navy/30 underline-offset-4 transition-colors hover:decoration-navy">
+                        {member.fullName}
+                        <span className="sr-only">: learner record</span>
+                      </Link>
+                    ) : (
+                      member.fullName
+                    )}
                     {member.profileId === user.profileId ? (
                       <span className="text-[11px] font-normal uppercase tracking-[0.08em] text-stone-500">(you)</span>
                     ) : null}

@@ -17,6 +17,7 @@ const ROUTES: [string, Permission[]][] = [
   ["/admin/students", ["audience.view"]],
   ["/admin/contact", ["contact.manage"]],
   ["/admin/people", ["people.manage"]],
+  ["/admin/learners", ["academy.oversee", "people.manage"]],
   ["/admin/programme", ["cohort.manage"]],
   ["/admin/cohorts", ["cohort.manage"]],
   ["/admin/enrollments", ["cohort.manage"]],

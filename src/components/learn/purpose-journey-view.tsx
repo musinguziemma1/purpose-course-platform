@@ -22,7 +22,7 @@ function evidenceSummary(principle: Principle) {
   const { learning, assessments, reflections, checks } = principle;
   const taken = assessments.filter((item) => item.result).length;
   return [
-    { icon: BookOpen, label: "Learning", value: learning.total ? `${learning.done}/${learning.total} lessons` : "No lessons in your levels yet" },
+    { icon: BookOpen, label: "Learning", value: learning.total ? `${learning.done}/${learning.total} lessons` : "No lessons in the enrolled levels yet" },
     { icon: Gauge, label: "Assessments", value: assessments.length ? `${taken} of ${assessments.length} taken` : "No assessment for this principle" },
     { icon: NotebookPen, label: "Reflections", value: reflections ? `${reflections} written` : "None yet" },
     { icon: Fingerprint, label: "Profile", value: `${checks.filter((check) => check.done).length} of ${checks.length} complete` },
@@ -67,13 +67,14 @@ export function PrincipleProgress({ principles, detailed = false, variant = "def
   );
 }
 
-export function OverallDevelopment({ value, variant = "default" }: { value: number; variant?: Variant }) {
+/** `whose` lets a staff view say "their" where the learner's own page says "your". */
+export function OverallDevelopment({ value, variant = "default", whose = "your" }: { value: number; variant?: Variant; whose?: "your" | "their" }) {
   return (
     <div>
       <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-stone-600">Overall development</p>
       <p className={cn("mt-1 font-serif text-5xl leading-none tabular-nums text-navy", variant === "learn" && "lk-emboss")}>{value}%</p>
       <div className="mt-3"><Bar value={value} color="#c9a227" label="Overall development" variant={variant} /></div>
-      <p className="mt-2 text-[13px] text-stone-600">The average of your five principles.</p>
+      <p className="mt-2 text-[13px] text-stone-600">The average of {whose} five principles.</p>
     </div>
   );
 }
@@ -134,7 +135,7 @@ export function JourneyStages({ stages, variant = "default" }: { stages: Purpose
               <span className="sr-only">{stage.done ? "(done)" : isNext ? "(next)" : "(not started)"}</span>
             </p>
             <p className="mt-1.5 text-[13px] leading-relaxed text-stone-600">{stage.done ? "Done." : stage.hint}</p>
-            {isNext ? <p className="mt-2 text-[12px] font-semibold uppercase tracking-[0.1em] text-gold-dark">Your next step</p> : null}
+            {isNext ? <p className="mt-2 text-[12px] font-semibold uppercase tracking-[0.1em] text-gold-dark">Next step</p> : null}
           </li>
         );
       })}

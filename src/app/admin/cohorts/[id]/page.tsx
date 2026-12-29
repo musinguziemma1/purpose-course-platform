@@ -21,6 +21,7 @@ import {
 } from "@/components/academy/cohort-forms";
 import { getProgrammeLevelOptions } from "@/db/programme-options";
 import { can } from "@/lib/rbac";
+import { canAccessAdminPath } from "@/lib/admin-access";
 import { ArrowRight, CalendarDays, Settings2, UserPlus, UsersRound } from "lucide-react";
 import { formatDate } from "@/lib/utils";
 import { GlassMeter, Led } from "@/components/admin/console/instruments";
@@ -121,6 +122,7 @@ export default async function CohortDetail({
   ).length;
   const open = Math.max(0, cohort.capacity - size);
   const editable = ["draft", "active"].includes(cohort.status);
+  const learnerRecords = canAccessAdminPath(viewer, "/admin/learners");
   // eslint-disable-next-line react-hooks/purity -- This dynamic Server Component reads the current request time.
   const startsLater = cohort.startsAt.getTime() > Date.now();
   return (
@@ -169,7 +171,16 @@ export default async function CohortDetail({
                     <div className="flex min-w-0 items-center gap-3.5">
                       <span aria-hidden className="k-coin relative"><PersonPhoto name={name} src={photos.get(member.profileId)} size={40} /></span>
                       <div className="min-w-0">
-                        <p className="font-semibold text-navy">{name}</p>
+                        <p className="font-semibold text-navy">
+                          {learnerRecords && member.role === "learner" ? (
+                            <Link href={`/admin/learners/${member.profileId}`} className="underline decoration-navy/30 underline-offset-4 transition-colors hover:decoration-navy">
+                              {name}
+                              <span className="sr-only">: learner record</span>
+                            </Link>
+                          ) : (
+                            name
+                          )}
+                        </p>
                         <p className="break-all text-[12.5px] text-stone-600">{email}</p>
                         <p className="mt-1 flex items-center gap-1.5 text-[12px] uppercase tracking-[0.08em] text-stone-600">
                           <Led tone={member.status === "active" ? "green" : "off"} /> {member.role} · {member.status}

@@ -156,7 +156,7 @@ export default async function MentorLearnersPage() {
 
               <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
                 <Link href={`/mentor/learners/${student.studentId}`} className="desk-btn" data-variant="teal" data-size="sm">
-                  Purpose Journey &amp; profile <ArrowRight aria-hidden />
+                  Learner record <ArrowRight aria-hidden />
                 </Link>
               </div>
 
