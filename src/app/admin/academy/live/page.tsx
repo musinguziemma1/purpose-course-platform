@@ -78,7 +78,7 @@ export default async function AdminLivePage({
             available, but approval waits for relay readiness.
           </p>
           <Link href="/admin/operations" className={keyClass("paper", "sm", "mt-3")}>
-            View operational readiness <ArrowRight aria-hidden />
+            Open System health <ArrowRight aria-hidden />
           </Link>
         </section>
       ) : null}

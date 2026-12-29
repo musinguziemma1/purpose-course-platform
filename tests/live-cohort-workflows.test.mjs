@@ -934,6 +934,11 @@ test("maintenance ends expired live sessions once, preserves future sessions and
   assert.equal(typeof status.counts.invalid_enrolments,"number");
   assert.equal(typeof status.counts.overdue_publications,"number");
   assert.equal(typeof status.emailConfigured,"boolean");
+  const {getTableCatalogue}=await import("../src/db/table-catalogue.ts");
+  const catalogue=await getTableCatalogue();
+  assert.deepEqual(catalogue.missing,[],"every table described on System health exists");
+  assert.ok(catalogue.others.includes("cohorts"),"tables without a description are still listed");
+  assert.equal(catalogue.total,catalogue.others.length+catalogue.groups.reduce((sum,group)=>sum+group.tables.length,0));
 });
 
 
