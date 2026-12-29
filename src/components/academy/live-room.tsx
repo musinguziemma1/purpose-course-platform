@@ -4,10 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Loader2, MessageCircle, Radio, Send, Video } from "lucide-react";
 import { relativeTime } from "@/lib/utils";
+import { PersonPhoto } from "@/components/ui/person-photo";
 
 type Message = {
   id: number;
   authorName: string;
+  photo?: string | null;
   authorRole: string;
   kind: string;
   body: string;
@@ -147,12 +149,8 @@ export function LiveRoom({
                   </p>
                 ) : (
                   <>
-                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-navy text-[10px] font-semibold text-paper">
-                      {message.authorName
-                        .split(" ")
-                        .slice(0, 2)
-                        .map((part) => part[0])
-                        .join("")}
+                    <span className="relative mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-navy text-[10px] font-semibold text-paper">
+                      <PersonPhoto name={message.authorName} src={message.photo} size={28} />
                     </span>
                     <div className="min-w-0 flex-1 rounded-lg border border-navy/8 bg-white px-3 py-2">
                       <div className="flex flex-wrap items-center gap-2">

@@ -72,6 +72,7 @@ export default async function VideoRoomPage({ params }: Params) {
           <VideoRoom
             roomCode={code}
             selfName={user.fullName}
+            selfPhoto={user.avatarUrl}
             isHostRole={isRoomHost(record.hostProfileId, user)}
             onLeaveHref={backHref}
           />

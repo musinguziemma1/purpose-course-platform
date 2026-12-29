@@ -8,6 +8,7 @@ import { can } from "@/lib/rbac";
 import type { SessionUser } from "@/lib/auth";
 import { nativeConferenceAvailable, participantIceServers, type ClientIceServer } from "@/lib/conference-config";
 import { sessionOpen } from "@/db/live-lifecycle";
+import { photosFor } from "@/db/photos";
 
 const configuredSeats = Number(process.env.CONFERENCE_MAX_SEATS ?? 8);
 export const MESH_SEAT_LIMIT = Number.isInteger(configuredSeats) && configuredSeats >= 2 && configuredSeats <= 12 ? configuredSeats : 8;
@@ -78,7 +79,7 @@ export async function joinRoom(input: { code: string; peerId: string; viewer: Se
     if (await removedFromRoom(input.code, input.viewer, tx)) return { removed: true as const };
     const [existing] = await tx.select().from(conferenceParticipants).where(eq(conferenceParticipants.peerId, input.peerId)).limit(1);
     if (existing && (existing.profileId !== input.viewer.profileId || existing.roomCode !== input.code)) return null;
-    const peers = await listPeers(input.code, input.peerId, tx);
+    const peers = await listPeers(input.code, input.peerId, input.viewer, tx);
     const isHost = isRoomHost(session.hostId, input.viewer);
     const activeMesh = peers.filter((peer) => peer.mode === "mesh").length;
     const seatLimit = isHost || peers.some((peer) => peer.role === "host") ? MESH_SEAT_LIMIT : MESH_SEAT_LIMIT - 1;
@@ -99,14 +100,16 @@ export async function joinRoom(input: { code: string; peerId: string; viewer: Se
   });
 }
 
-async function listPeers(code: string, selfPeerId: string, database: Database) {
-  return database.select({
-    peerId: conferenceParticipants.peerId, displayName: conferenceParticipants.displayName,
+async function listPeers(code: string, selfPeerId: string, viewer: SessionUser, database: Database) {
+  const rows = await database.select({
+    profileId: conferenceParticipants.profileId, peerId: conferenceParticipants.peerId, displayName: conferenceParticipants.displayName,
     role: conferenceParticipants.role, mode: conferenceParticipants.mode,
     audioEnabled: conferenceParticipants.audioEnabled, videoEnabled: conferenceParticipants.videoEnabled,
     sharingScreen: conferenceParticipants.sharingScreen, handRaised: conferenceParticipants.handRaised,
   }).from(conferenceParticipants).where(and(eq(conferenceParticipants.roomCode, code), ne(conferenceParticipants.peerId, selfPeerId), activeParticipant(), sql`${conferenceParticipants.lastSeenAt} >= now() - make_interval(secs => ${PRESENCE_TIMEOUT_SECONDS})`))
     .orderBy(conferenceParticipants.joinedAt);
+  const photos = await photosFor(rows.map((row) => row.profileId), viewer, database);
+  return rows.map(({ profileId, ...peer }) => ({ ...peer, photo: photos.get(profileId ?? "") ?? null }));
 }
 
 export async function heartbeatRoom(input: { code: string; peerId: string; viewer: SessionUser; audioEnabled: boolean; videoEnabled: boolean; sharingScreen: boolean; handRaised: boolean }) {
@@ -121,7 +124,7 @@ export async function heartbeatRoom(input: { code: string; peerId: string; viewe
       .returning({ id: conferenceSignals.id, fromPeer: conferenceSignals.fromPeer, kind: conferenceSignals.kind, payload: conferenceSignals.payload });
     // UPDATE ... RETURNING has no defined order; offers must be applied before their ICE candidates.
     const signals = consumed.sort((first, second) => first.id - second.id);
-    const peers = await listPeers(input.code, input.peerId, tx);
+    const peers = await listPeers(input.code, input.peerId, input.viewer, tx);
     return { self, peers, signals, hostPeerId: peers.find((peer) => peer.role === "host")?.peerId ?? null,
       capacity: { meshSeats: MESH_SEAT_LIMIT, meshUsed: peers.filter((peer) => peer.mode === "mesh").length + (self.mode === "mesh" ? 1 : 0) } };
   });
@@ -184,7 +187,7 @@ export async function hostControl(input: { code: string; actorPeerId: string; vi
     await prune(input.code, tx);
     const [actor] = await tx.select().from(conferenceParticipants).where(and(ownsPeer(input.code, input.actorPeerId, input.viewer), activeParticipant())).limit(1);
     if (!actor) return false;
-    const peers = await listPeers(input.code, input.actorPeerId, tx);
+    const peers = await listPeers(input.code, input.actorPeerId, input.viewer, tx);
     if (input.action === "mute-all" || input.action === "lower-hands") {
       if (peers.length) await tx.insert(conferenceSignals).values(peers.map((peer) => ({ roomCode: input.code, fromPeer: input.actorPeerId, toPeer: peer.peerId, kind: "control", payload: { action: input.action } })));
       await tx.update(conferenceParticipants).set(input.action === "mute-all" ? { audioEnabled: false } : { handRaised: false })

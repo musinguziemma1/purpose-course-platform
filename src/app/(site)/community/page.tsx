@@ -56,6 +56,7 @@ export default async function CommunityPage() {
     title: thread.title,
     prompt: thread.prompt,
     authorName: thread.authorName,
+    photo: thread.photo,
     replyCount: thread.replyCount,
     lastActivityAt: thread.lastActivityAt,
     groupName: thread.groupName,
@@ -65,13 +66,15 @@ export default async function CommunityPage() {
     posts: thread.posts.map((post) => ({
       id: post.id,
       authorName: post.authorName,
+      photo: post.photo,
       body: post.body,
       createdAt: post.createdAt,
     })),
   }));
 
   // The people who spoke most recently, once each: they take the seats at the table.
-  const voices = [...new Set(threads.flatMap((thread) => [...thread.posts.map((post) => post.authorName).reverse(), thread.authorName]))];
+  const spoken = threads.flatMap((thread) => [...[...thread.posts].reverse(), thread]);
+  const voices = [...new Set(spoken.map((entry) => entry.authorName))].map((name) => ({ name, photo: spoken.find((entry) => entry.authorName === name && entry.photo)?.photo ?? null }));
   const replies = threads.reduce((sum, thread) => sum + Number(thread.replyCount), 0);
 
   return (

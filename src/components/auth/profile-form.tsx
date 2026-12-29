@@ -4,6 +4,7 @@ import { useActionState } from "react";
 import { updateOwnProfile, type ProfileState } from "@/app/actions/account";
 import { Field, Input, Textarea } from "@/components/ui/field";
 import type { ProfileInput } from "@/lib/profile";
+import { isGooglePhoto } from "@/lib/photos";
 
 export function ProfileForm({ profile }: { profile: ProfileInput }) {
   const [state, action, pending] = useActionState<ProfileState, FormData>(
@@ -82,7 +83,10 @@ export function ProfileForm({ profile }: { profile: ProfileInput }) {
             ))}
           </datalist>
         </Field>
-        <Field label="Profile photo URL" hint="optional HTTPS image">
+        <Field
+          label="Profile photo URL"
+          hint={isGooglePhoto(profile.avatarUrl) ? "from your Google account; clear it to show your initials" : "optional HTTPS image"}
+        >
           <Input
             name="avatarUrl"
             maxLength={2000}

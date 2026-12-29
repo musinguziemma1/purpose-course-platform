@@ -16,6 +16,7 @@ import {
   SheetHead,
   rise,
 } from "@/components/mentor/desk";
+import { photosFor } from "@/db/photos";
 
 export const dynamic = "force-dynamic";
 
@@ -28,6 +29,7 @@ export default async function MentorSubmissionsPage() {
 
   const awaiting = workspace.pendingSubmissions.filter((row) => row.submission.status === "submitted");
   const reviewed = workspace.pendingSubmissions.filter((row) => row.submission.status === "reviewed");
+  const photos = await photosFor(awaiting.map((row) => row.submission.profileId), user);
 
   return (
     <div className="space-y-7">
@@ -60,7 +62,7 @@ export default async function MentorSubmissionsPage() {
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div className="flex min-w-0 items-center gap-3">
-                          <Seal name={row.studentName} />
+                          <Seal name={row.studentName} photo={photos.get(row.submission.profileId)} />
                           <div className="min-w-0">
                             <h3 id={`submission-${row.submission.id}`} className="font-serif text-[17px] leading-snug text-navy">
                               {row.assignment.title}

@@ -14,9 +14,12 @@ import { NewsletterForm } from "@/components/site/newsletter-form";
 import { accentClasses } from "@/components/site/principle-icon";
 import { renderRichText } from "@/lib/markdown";
 import { ROLE_DEFINITIONS } from "@/lib/rbac";
-import { initials, cn } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import { getArticleBySlug, publishDueArticles } from "@/db/queries";
+import { getSessionUser } from "@/lib/auth";
 import { serializeStructuredData } from "@/lib/structured-data";
+import { PersonPhoto } from "@/components/ui/person-photo";
+import { photosFor } from "@/db/photos";
 
 export const dynamic = "force-dynamic";
 
@@ -63,6 +66,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const shareUrl = publicUrl(`/blog/${article.slug}`);
   const shareText = encodeURIComponent(article.title);
   const coverSrc = article.coverImageUrl || editorialImage(article.categorySlug);
+  const authorPhoto = (await photosFor([article.authorId], await getSessionUser())).get(article.authorId);
   const authorRole = bylineTitle(article.authorTitle, article.authorHeadline);
   const published = article.publishedAt ? longDate.format(article.publishedAt) : null;
 
@@ -180,8 +184,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
               <div className="mt-12 border-y-2 border-double border-[rgba(26,29,36,0.4)] py-6">
                 <div className="flex items-start gap-4">
-                  <span aria-hidden className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-navy font-serif text-base text-paper">
-                    {initials(article.authorName)}
+                  <span aria-hidden className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-navy font-serif text-base text-paper">
+                    <PersonPhoto name={article.authorName} src={authorPhoto} size={48} />
                   </span>
                   <div>
                     <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-gold-dark">About the author</p>

@@ -24,6 +24,7 @@ import {
   tilt,
   timeOfDay,
 } from "@/components/mentor/desk";
+import { photosFor } from "@/db/photos";
 
 export const dynamic = "force-dynamic";
 
@@ -43,7 +44,10 @@ export default async function MentorOverviewPage() {
     );
   }
 
-  const progress = await getProgressForStudents(workspace.mentees.map((mentee) => mentee.studentId));
+  const [progress, photos] = await Promise.all([
+    getProgressForStudents(workspace.mentees.map((mentee) => mentee.studentId)),
+    photosFor([...workspace.mentees.map((mentee) => mentee.studentId), ...workspace.awaitingReview.map((row) => row.submission.profileId)], user),
+  ]);
   const firstName = user?.fullName.split(" ")[0];
 
   return (
@@ -203,7 +207,7 @@ export default async function MentorOverviewPage() {
                 <ul className="divide-y divide-navy/8">
                   {workspace.awaitingReview.slice(0, 4).map((row) => (
                     <li key={row.submission.id} className="flex items-center gap-3.5 px-5 py-3.5">
-                      <Seal name={row.studentName} />
+                      <Seal name={row.studentName} photo={photos.get(row.submission.profileId)} />
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-[14px] font-medium text-navy">{row.assignment.title}</p>
                         <p className="text-[12.5px] text-stone-600">
@@ -239,7 +243,7 @@ export default async function MentorOverviewPage() {
                   const percent = stats && stats.total ? Math.round((stats.completed / stats.total) * 100) : 0;
                   return (
                     <li key={mentee.studentId} className="flex items-center gap-3.5 px-5 py-3.5">
-                      <Seal name={mentee.studentName} />
+                      <Seal name={mentee.studentName} photo={photos.get(mentee.studentId)} />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-baseline justify-between gap-2">
                           <p className="truncate text-[14px] font-medium text-navy">{mentee.studentName}</p>

@@ -1,7 +1,8 @@
-import { eq } from "drizzle-orm";
+import { and, eq, isNull, ne, or, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { activityLogs, profiles, roles, users } from "@/db/schema";
 import { homePathForRole } from "@/lib/roles";
+import { googlePhotoUrl } from "@/lib/photos";
 import { profileIsComplete } from "@/lib/profile";
 
 export type GoogleAccountMatch = { status: "ok"; userId: string } | { status: "no-account" } | { status: "inactive" };
@@ -17,6 +18,20 @@ export async function accountForGoogleEmail(email: string): Promise<GoogleAccoun
 export async function recordGoogleSignIn(userId: string) {
   const [profile] = await db.select({ id: profiles.id }).from(profiles).where(eq(profiles.userId, userId)).limit(1);
   await db.insert(activityLogs).values({ actorId: profile?.id ?? null, action: "auth.google_sign_in", entityType: "user", entityId: userId, description: "Signed in with Google." });
+}
+
+/**
+ * Keeps an account's photo in step with its Google picture. A photo the person
+ * chose themselves is never replaced, and one they removed stays removed.
+ */
+export async function syncGooglePhoto(userId: string, picture: string | undefined) {
+  const photo = googlePhotoUrl(picture);
+  if (!photo) return;
+  const fromGoogle = sql`${profiles.avatarUrl} ~ '^https://lh[3-6][.]googleusercontent[.]com/'`;
+  await db
+    .update(profiles)
+    .set({ avatarUrl: photo })
+    .where(and(eq(profiles.userId, userId), or(isNull(profiles.avatarUrl), and(fromGoogle, ne(profiles.avatarUrl, photo)))));
 }
 
 /** Where a person lands after signing in: their workspace, or profile completion first. */

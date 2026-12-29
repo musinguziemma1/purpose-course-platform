@@ -18,6 +18,21 @@ signature against Google's published keys, and checks its issuer, audience,
 expiry, nonce and `email_verified` before matching the email. Sign-ins are
 recorded in the activity log as `auth.google_sign_in`.
 
+## Profile photos
+
+The verified ID token also carries the person's Google picture. Each Google
+sign-in copies its address to `profiles.avatar_url`, so existing accounts get a
+photo the next time they use **Continue with Google**; Google offers no way to
+look one up from an email address alone. People without a picture get the
+lettered image Google makes for them.
+
+- A photo the person chose on `/account` is never replaced.
+- A photo they removed is stored as an empty string (not `null`) and stays removed.
+- `photosFor()` in `src/db/photos.ts` decides who sees a photo: active accounts
+  only, and visitors who are not signed in receive staff photos only, because
+  learners may be children. Everyone else is shown by their initials.
+- Browsers load the pictures through `/_next/image`, not from Google.
+
 ## 1. Create the Google OAuth client
 
 1. Open <https://console.cloud.google.com/> and create or select a project.

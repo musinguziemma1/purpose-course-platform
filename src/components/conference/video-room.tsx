@@ -26,13 +26,14 @@ import {
   WifiOff,
   X,
 } from "lucide-react";
-import { cn, initials } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import type { ConferencePeer } from "@/lib/conference-client";
 import { useConference, type LinkQuality, type RemoteMedia } from "@/components/conference/use-conference";
+import { PersonPhoto } from "@/components/ui/person-photo";
 
-type Props = { roomCode: string; selfName: string; isHostRole: boolean; onLeaveHref: string };
+type Props = { roomCode: string; selfName: string; selfPhoto?: string | null; isHostRole: boolean; onLeaveHref: string };
 
-export function VideoRoom({ roomCode, selfName, isHostRole, onLeaveHref }: Props) {
+export function VideoRoom({ roomCode, selfName, selfPhoto, isHostRole, onLeaveHref }: Props) {
   const room = useConference({ roomCode });
   const [panel, setPanel] = useState<"none" | "people" | "settings">("none");
   const [pinned, setPinned] = useState<string | null>(null);
@@ -50,7 +51,7 @@ export function VideoRoom({ roomCode, selfName, isHostRole, onLeaveHref }: Props
   }
 
   if (room.phase === "lobby" || room.phase === "joining") {
-    return <Lobby room={room} selfName={selfName} isHostRole={isHostRole} onLeaveHref={onLeaveHref} />;
+    return <Lobby room={room} selfName={selfName} selfPhoto={selfPhoto} isHostRole={isHostRole} onLeaveHref={onLeaveHref} />;
   }
 
   if (room.phase === "ended" || room.phase === "removed") {
@@ -74,8 +75,8 @@ export function VideoRoom({ roomCode, selfName, isHostRole, onLeaveHref }: Props
 
   const isHost = room.self.isHost;
   const everyone: TileModel[] = [
-    { id: "self", name: `${selfName} (you)`, isSelf: true, isHost, peer: null },
-    ...room.peers.map((peer) => ({ id: peer.peerId, name: peer.displayName, isSelf: false, isHost: peer.role === "host", peer })),
+    { id: "self", name: `${selfName} (you)`, photo: selfPhoto, isSelf: true, isHost, peer: null },
+    ...room.peers.map((peer) => ({ id: peer.peerId, name: peer.displayName, photo: peer.photo, isSelf: false, isHost: peer.role === "host", peer })),
   ];
   const sharer = room.sharing ? "self" : room.peers.find((peer) => peer.sharingScreen)?.peerId ?? null;
   const spotlightId = pinned && everyone.some((tile) => tile.id === pinned) ? pinned : sharer;
@@ -189,7 +190,7 @@ export function VideoRoom({ roomCode, selfName, isHostRole, onLeaveHref }: Props
                 <X className="h-4 w-4" />
               </button>
             </div>
-            {panel === "people" ? <PeoplePanel room={room} selfName={selfName} /> : <DeviceSettings room={room} />}
+            {panel === "people" ? <PeoplePanel room={room} selfName={selfName} selfPhoto={selfPhoto} /> : <DeviceSettings room={room} />}
           </aside>
         ) : null}
       </div>
@@ -255,7 +256,7 @@ export function VideoRoom({ roomCode, selfName, isHostRole, onLeaveHref }: Props
 }
 
 type Room = ReturnType<typeof useConference>;
-type TileModel = { id: string; name: string; isSelf: boolean; isHost: boolean; peer: ConferencePeer | null };
+type TileModel = { id: string; name: string; photo?: string | null; isSelf: boolean; isHost: boolean; peer: ConferencePeer | null };
 
 function gridColumns(count: number) {
   if (count <= 1) return "grid-cols-1";
@@ -264,7 +265,7 @@ function gridColumns(count: number) {
   return "grid-cols-2 md:grid-cols-3 xl:grid-cols-4";
 }
 
-function Lobby({ room, selfName, isHostRole, onLeaveHref }: { room: Room; selfName: string; isHostRole: boolean; onLeaveHref: string }) {
+function Lobby({ room, selfName, selfPhoto, isHostRole, onLeaveHref }: { room: Room; selfName: string; selfPhoto?: string | null; isHostRole: boolean; onLeaveHref: string }) {
   const presence = room.presence;
   const joining = room.phase === "joining";
   return (
@@ -275,7 +276,7 @@ function Lobby({ room, selfName, isHostRole, onLeaveHref }: { room: Room; selfNa
             <LocalVideo stream={room.previewStream} mirrored={!room.sharing} className={cn("aspect-video w-full object-cover", room.camOn ? "" : "opacity-0")} />
             {!room.camOn ? (
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#162f52] to-[#0a1a30]">
-                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/10 font-serif text-xl">{initials(selfName)}</span>
+                <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-white/10 font-serif text-xl"><PersonPhoto name={selfName} src={selfPhoto} size={64} /></span>
                 <p className="text-[12px] text-paper/60">{room.mediaReady ? "Camera is off" : "Starting your camera…"}</p>
               </div>
             ) : null}
@@ -362,7 +363,7 @@ function DeviceSettings({ room, compact = false }: { room: Room; compact?: boole
   );
 }
 
-function PeoplePanel({ room, selfName }: { room: Room; selfName: string }) {
+function PeoplePanel({ room, selfName, selfPhoto }: { room: Room; selfName: string; selfPhoto?: string | null }) {
   const isHost = room.self.isHost;
   const seatsFree = room.capacity.meshUsed < room.capacity.meshSeats;
   return (
@@ -379,7 +380,7 @@ function PeoplePanel({ room, selfName }: { room: Room; selfName: string }) {
       ) : null}
       <ul className="divide-y divide-white/5">
         <li className="flex items-center gap-2.5 px-4 py-2.5">
-          <Avatar name={selfName} speaking={Boolean(room.speaking.self)} />
+          <Avatar name={selfName} photo={selfPhoto} speaking={Boolean(room.speaking.self)} />
           <div className="min-w-0 flex-1">
             <p className="truncate text-[12.5px] font-medium">{selfName} (you)</p>
             <p className="text-[10.5px] text-paper/50">{isHost ? "Host" : room.self.mode === "viewer" ? "Audience" : "On stage"}</p>
@@ -389,7 +390,7 @@ function PeoplePanel({ room, selfName }: { room: Room; selfName: string }) {
         {room.peers.map((peer) => (
           <li key={peer.peerId} className="px-4 py-2.5">
             <div className="flex items-center gap-2.5">
-              <Avatar name={peer.displayName} speaking={Boolean(room.speaking[peer.peerId])} />
+              <Avatar name={peer.displayName} photo={peer.photo} speaking={Boolean(room.speaking[peer.peerId])} />
               <div className="min-w-0 flex-1">
                 <p className="truncate text-[12.5px] font-medium">{peer.displayName}</p>
                 <p className="text-[10.5px] text-paper/50">
@@ -460,7 +461,7 @@ function Tile({ tile, size, room, pinned, onPin, onAutoplayBlocked }: {
       )}
       {!showVideo ? (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 bg-gradient-to-br from-[#162f52] to-[#0a1a30]">
-          <span className={cn("flex items-center justify-center rounded-full bg-white/10 font-serif", size === "strip" ? "h-10 w-10 text-sm" : "h-14 w-14 text-lg")}>{initials(tile.name)}</span>
+          <span className={cn("relative flex items-center justify-center rounded-full bg-white/10 font-serif", size === "strip" ? "h-10 w-10 text-sm" : "h-14 w-14 text-lg")}><PersonPhoto name={tile.name} src={tile.photo} size={56} /></span>
           <p className="text-[11px] text-paper/60">{status ?? "Camera off"}</p>
         </div>
       ) : status ? (
@@ -560,10 +561,10 @@ function MicLevel({ stream, active }: { stream: MediaStream | null; active: bool
   );
 }
 
-function Avatar({ name, speaking }: { name: string; speaking: boolean }) {
+function Avatar({ name, photo, speaking }: { name: string; photo?: string | null; speaking: boolean }) {
   return (
-    <span className={cn("flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/10 font-serif text-[11px]", speaking ? "ring-2 ring-gold" : "")}>
-      {initials(name)}
+    <span className={cn("relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/10 font-serif text-[11px]", speaking ? "ring-2 ring-gold" : "")}>
+      <PersonPhoto name={name} src={photo} size={28} />
     </span>
   );
 }

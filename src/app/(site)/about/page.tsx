@@ -14,10 +14,11 @@ import { TiltCard } from "@/components/about/tilt-card";
 import { Envelope } from "@/components/about/envelope";
 import { PRINCIPLES } from "@/lib/media";
 import { renderRichText } from "@/lib/markdown";
-import { initials } from "@/lib/utils";
 import { db } from "@/db";
 import { courseLevels, courseSessions } from "@/db/schema";
 import { getSitePage, getSiteSettings, getTeam } from "@/db/queries";
+import { PersonPhoto } from "@/components/ui/person-photo";
+import { photosFor } from "@/db/photos";
 import "../salon.css";
 
 export const dynamic = "force-dynamic";
@@ -53,6 +54,7 @@ export default async function AboutPage() {
     tableCount(courseSessions),
   ]);
   const faculty = team.filter((member) => !NOT_FACULTY.has(member.roleSlug));
+  const photos = await photosFor(faculty.map((member) => member.id), null);
 
   const glance = [
     { label: "Purpose principles", value: PRINCIPLES.length },
@@ -213,7 +215,7 @@ export default async function AboutPage() {
                     <TiltCard className="sl-card flex h-full flex-col items-center px-6 pb-6 pt-7 text-center">
                       <span className="sl-cameo-frame">
                         <span className="sl-cameo">
-                          {member.avatarUrl ? <CoverImage src={member.avatarUrl} sizes="88px" /> : initials(member.fullName)}
+                          <PersonPhoto name={member.fullName} src={photos.get(member.id)} size={108} />
                         </span>
                       </span>
                       <h3 className="mt-5 font-serif text-[1.3rem] leading-snug text-navy">{member.fullName}</h3>

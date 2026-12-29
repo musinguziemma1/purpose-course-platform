@@ -4,13 +4,14 @@ import { CalendarClock, Info, ListOrdered, Users, Video } from "lucide-react";
 import { LiveRoom } from "@/components/academy/live-room";
 import { getLiveSessionRoom } from "@/db/courses";
 import { getSessionUser } from "@/lib/auth";
-import { cn, formatDateTime, initials } from "@/lib/utils";
+import { cn, formatDateTime } from "@/lib/utils";
 import { toggleRsvp } from "@/app/actions/academy";
 import { ensureRoomCode } from "@/db/conference";
 import { nativeConferenceAvailable } from "@/lib/conference-config";
 import { sessionStillOpen } from "@/db/live-lifecycle";
 import { BackLink, Chip, Coin, LeatherChip, LearnHero, OnAirSign, Panel, Ticket, btn } from "@/components/learn/kit";
 import { SubmitButton } from "@/components/learn/forms";
+import { PersonPhoto } from "@/components/ui/person-photo";
 
 export const dynamic = "force-dynamic";
 
@@ -88,6 +89,7 @@ export default async function StudentLiveRoomPage({ params }: Params) {
             initialMessages={room.messages.map((message) => ({
               id: message.id,
               authorName: message.authorName,
+              photo: message.photo,
               authorRole: message.authorRole,
               kind: message.kind,
               body: message.body,
@@ -123,8 +125,8 @@ export default async function StudentLiveRoomPage({ params }: Params) {
               ) : (
                 room.attendees.map((attendee, index) => (
                   <li key={`${attendee.name}-${index}`} className="flex items-center gap-3 px-2 py-2.5">
-                    <Coin tone="navy" className="h-9 w-9 text-[12px]">
-                      {initials(attendee.name)}
+                    <Coin tone="navy" className="relative h-9 w-9 text-[12px]">
+                      <PersonPhoto name={attendee.name} src={attendee.photo} size={36} />
                     </Coin>
                     <div>
                       <p className="text-[14px] font-medium text-navy">{attendee.name}</p>

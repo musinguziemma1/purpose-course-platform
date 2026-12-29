@@ -38,7 +38,9 @@ import {
   statusTone,
 } from "@/components/learn/kit";
 import { getSessionUser } from "@/lib/auth";
-import { cn, formatDate, formatDateTime, initials, relativeTime } from "@/lib/utils";
+import { cn, formatDate, formatDateTime, relativeTime } from "@/lib/utils";
+import { PersonPhoto } from "@/components/ui/person-photo";
+import { photosFor } from "@/db/photos";
 
 export const dynamic = "force-dynamic";
 
@@ -48,7 +50,7 @@ export default async function StudentDashboardPage() {
   const user = await getSessionUser();
   const workspace = user ? await getStudentWorkspace(user.profileId) : null;
   if (!workspace || !user) return null;
-  const [analytics, journey] = await Promise.all([getLearnerAnalytics(user.profileId), getPurposeJourney(user.profileId, user)]);
+  const [analytics, journey, photos] = await Promise.all([getLearnerAnalytics(user.profileId), getPurposeJourney(user.profileId, user), photosFor([workspace.mentor?.id], user)]);
 
   const {
     enrollment,
@@ -198,8 +200,8 @@ export default async function StudentDashboardPage() {
           </div>
           <div className="p-5 sm:p-6">
             <div className="flex items-start gap-3.5">
-              <Coin tone="navy" className="h-12 w-12 text-[15px]">
-                {mentor ? initials(mentor.fullName) : "PC"}
+              <Coin tone="navy" className="relative h-12 w-12 text-[15px]">
+                {mentor ? <PersonPhoto name={mentor.fullName} src={photos.get(mentor.id)} size={48} /> : "PC"}
               </Coin>
               <div className="min-w-0">
                 <h2 id="coach-heading" className="font-serif text-[1.25rem] leading-snug text-navy">

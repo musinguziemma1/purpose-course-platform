@@ -5,7 +5,7 @@ import { currentActor } from "@/db/actor";
 import { whenSchemaReady } from "@/db/schema-readiness";
 import type { SessionUser } from "@/lib/auth";
 import { notify } from "@/lib/notifications";
-import { can, normalizeRole } from "@/lib/rbac";
+import { can, isStaffRole, normalizeRole } from "@/lib/rbac";
 
 /**
  * Reader comments on published Journal articles (README section 8: comments, replies,
@@ -18,7 +18,6 @@ export const COMMENT_MAX = 2000;
 const RATE_WINDOW_MINUTES = 10;
 const RATE_LIMIT = 6;
 const PENDING_ERROR = "Comments are still being set up on this site. Please try again later.";
-const STAFF_ROLES = new Set(["super_admin", "platform_admin", "program_manager", "editor", "author", "moderator", "instructor", "mentor"]);
 
 export type CommentState = { ok?: boolean; error?: string; message?: string };
 type Actor = { roleSlug: string; permissions?: string[] } | null | undefined;
@@ -94,7 +93,7 @@ export async function getArticleComments(
           authorId: row.authorId,
           authorName: row.authorName,
           authorRole: role,
-          isStaff: Boolean(role && STAFF_ROLES.has(role)),
+          isStaff: isStaffRole(role),
           isArticleAuthor: Boolean(row.authorId && row.authorId === row.articleAuthorId),
           body: row.isRemoved && !includeRemoved ? "" : row.body,
           isRemoved: row.isRemoved,

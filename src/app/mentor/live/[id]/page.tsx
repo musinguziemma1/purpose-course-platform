@@ -69,6 +69,7 @@ export default async function MentorLiveRoomPage({ params }: Params) {
             initialMessages={room.messages.map((message) => ({
               id: message.id,
               authorName: message.authorName,
+              photo: message.photo,
               authorRole: message.authorRole,
               kind: message.kind,
               body: message.body,

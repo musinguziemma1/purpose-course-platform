@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createSession } from "@/lib/auth";
 import { APPLICANT_SECONDS, GOOGLE_APPLICANT_COOKIE, GOOGLE_STATE_COOKIE, exchangeCode, googleConfiguration, googleSigningKeys, openFlow, redirectUriFor, sealApplicant, signInDestination, statesMatch, verifyIdToken } from "@/lib/google-auth";
-import { accountForGoogleEmail, recordGoogleSignIn, workspaceHomeForUser } from "@/db/google-sign-in";
+import { accountForGoogleEmail, recordGoogleSignIn, syncGooglePhoto, workspaceHomeForUser } from "@/db/google-sign-in";
 import { canonicalOrigin } from "@/lib/site-origin";
 
 export const dynamic = "force-dynamic";
@@ -39,6 +39,8 @@ export async function GET(request: NextRequest) {
     if (account.status === "inactive") return finish("/login?error=google-inactive");
     await createSession(account.userId);
     await recordGoogleSignIn(account.userId);
+    // A photo is a nicety: failing to store it must not stop anyone signing in.
+    await syncGooglePhoto(account.userId, claims.picture).catch((error) => console.warn("[google] photo could not be saved:", error instanceof Error ? error.message : "unknown error"));
     return finish(signInDestination(await workspaceHomeForUser(account.userId), flow.next));
   } catch (error) {
     console.warn("[google] sign-in could not be completed:", error instanceof Error ? error.message : "unknown error");

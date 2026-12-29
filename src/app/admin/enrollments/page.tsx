@@ -6,9 +6,10 @@ import { cohorts, enrollments, profiles, roles, users } from "@/db/schema";
 import { requireAdminPage } from "@/lib/page-access";
 import { EnrolmentForm, NewEnrolmentForm } from "@/components/academy/cohort-forms";
 import { getProgrammeLevelOptions } from "@/db/programme-options";
-import { initials } from "@/lib/utils";
 import { Led, type LedTone } from "@/components/admin/console/instruments";
 import { ConsoleEmpty, ConsoleHeader, keyClass, staggerStyle } from "@/components/admin/console/surfaces";
+import { PersonPhoto } from "@/components/ui/person-photo";
+import { photosFor } from "@/db/photos";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Enrolment management" };
 
@@ -19,7 +20,7 @@ export default async function EnrolmentPage({
 }: {
   searchParams: Promise<{ q?: string; status?: string; offset?: string }>;
 }) {
-  await requireAdminPage("/admin/enrollments");
+  const viewer = await requireAdminPage("/admin/enrollments");
   const params = await searchParams,
     q = (params.q ?? "").trim().slice(0, 160),
     status = ["waitlist", "enrolled", "paused", "completed"].includes(
@@ -59,6 +60,7 @@ export default async function EnrolmentPage({
     db.select({ id: profiles.id, name: profiles.fullName, email: users.email }).from(profiles).innerJoin(users, eq(users.id, profiles.userId)).innerJoin(roles, eq(roles.id, profiles.roleId)).where(and(eq(users.isActive, true), eq(roles.slug, "student"))).orderBy(profiles.fullName).limit(250),
     getProgrammeLevelOptions(),
   ]);
+  const photos = await photosFor(rows.map(({ record }) => record.profileId), viewer);
   const page = (next: number) =>
     "/admin/enrollments?" +
     new URLSearchParams({ q, status: status ?? "", offset: String(next) });
@@ -117,7 +119,7 @@ export default async function EnrolmentPage({
                 {levelLabels.get(record.levelId ?? -1) ?? "Level needs review"}
               </span>
               <div className="flex flex-wrap items-start gap-3.5">
-                <span aria-hidden className="k-coin">{initials(record.fullName)}</span>
+                <span aria-hidden className="k-coin relative"><PersonPhoto name={record.fullName} src={photos.get(record.profileId ?? "")} size={40} /></span>
                 <div className="min-w-0 flex-1">
                   <h2 className="font-serif text-[1.3rem] text-navy">{record.fullName}</h2>
                   <p className="mt-0.5 break-all text-[13.5px] text-stone-600">{record.email}</p>

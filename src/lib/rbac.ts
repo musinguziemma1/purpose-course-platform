@@ -157,6 +157,11 @@ export function normalizeRole(roleSlug: string | null | undefined) {
   return LEGACY_ALIASES[roleSlug] ?? roleSlug;
 }
 
+const STAFF_ROLES = new Set(["super_admin", "platform_admin", "program_manager", "editor", "author", "moderator", "instructor", "mentor"]);
+
+/** Staff and faculty, as opposed to learners and guests. */
+export const isStaffRole = (roleSlug: string | null | undefined) => STAFF_ROLES.has(normalizeRole(roleSlug));
+
 export function can(user: { roleSlug: string; permissions?: string[] } | null | undefined, permission: Permission) {
   if (!user) return false;
   const role = normalizeRole(user.roleSlug);

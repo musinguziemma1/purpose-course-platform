@@ -4,11 +4,12 @@ import { CommentActions, CommentForm } from "@/components/blog/comment-controls"
 import { FeaturePending } from "@/components/ui/feature-pending";
 import { canComment, canModerateComments, getArticleComments, type ArticleComment } from "@/db/article-comments";
 import { getSessionUser, type SessionUser } from "@/lib/auth";
-import { initials } from "@/lib/utils";
+import { PersonPhoto } from "@/components/ui/person-photo";
+import { photosFor } from "@/db/photos";
 
 const when = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Africa/Kampala" });
 
-type Context = { articleId: string; slug: string; viewer: SessionUser | null; moderator: boolean; mayComment: boolean };
+type Context = { articleId: string; slug: string; viewer: SessionUser | null; moderator: boolean; mayComment: boolean; photos: Map<string, string> };
 
 function CommentItem({ comment, context, reply = false }: { comment: ArticleComment; context: Context; reply?: boolean }) {
   const own = Boolean(context.viewer && comment.authorId === context.viewer.profileId);
@@ -19,11 +20,11 @@ function CommentItem({ comment, context, reply = false }: { comment: ArticleComm
           aria-hidden
           className={
             reply
-              ? "flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-cream font-serif text-[13px] text-navy ring-1 ring-navy/10"
-              : "flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-navy font-serif text-sm text-paper"
+              ? "relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-cream font-serif text-[13px] text-navy ring-1 ring-navy/10"
+              : "relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-navy font-serif text-sm text-paper"
           }
         >
-          {initials(comment.authorName)}
+          <PersonPhoto name={comment.authorName} src={context.photos.get(comment.authorId ?? "")} size={reply ? 36 : 44} />
         </span>
         <div className="min-w-0 flex-1">
           <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
@@ -86,7 +87,8 @@ export async function ArticleComments({ articleId, slug }: { articleId: string; 
     ) : null;
   }
   const mayComment = canComment(viewer);
-  const context: Context = { articleId, slug, viewer, moderator, mayComment };
+  const photos = await photosFor(data.comments.flatMap((comment) => [comment.authorId, ...comment.replies.map((reply) => reply.authorId)]), viewer);
+  const context: Context = { articleId, slug, viewer, moderator, mayComment, photos };
   const next = encodeURIComponent(`/blog/${slug}#comments`);
 
   return (

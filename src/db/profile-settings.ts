@@ -25,12 +25,13 @@ export async function saveOwnProfile(
   const error = profileError(clean);
   if (error) return { error };
   return db.transaction(async (tx) => {
-    if (viewer)
-      await tx
-        .select({ id: profiles.id })
-        .from(profiles)
-        .where(eq(profiles.id, viewer.profileId))
-        .for("update");
+    const [current] = viewer
+      ? await tx
+          .select({ avatarUrl: profiles.avatarUrl })
+          .from(profiles)
+          .where(eq(profiles.id, viewer.profileId))
+          .for("update")
+      : [];
     const actor = await currentActor(tx, viewer);
     if (!actor)
       return {
@@ -59,7 +60,8 @@ export async function saveOwnProfile(
       .update(profiles)
       .set({
         ...clean,
-        avatarUrl: clean.avatarUrl || null,
+        // An emptied photo is remembered as "" so the next Google sign-in does not bring it back.
+        avatarUrl: clean.avatarUrl || (current?.avatarUrl == null ? null : ""),
         title: clean.title || null,
         profileCompletedAt: new Date(),
         updatedAt: new Date(),

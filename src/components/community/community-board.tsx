@@ -4,15 +4,17 @@ import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { ChevronDown, Loader2, MessageCircle, Pin, Plus, Radio, Send, Star, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { cn, initials, relativeTime } from "@/lib/utils";
+import { cn, relativeTime } from "@/lib/utils";
 import { Led } from "@/components/admin/console/instruments";
+import { PersonPhoto } from "@/components/ui/person-photo";
 
-type Post = { id: number; authorName: string; body: string; createdAt: string | Date };
+type Post = { id: number; authorName: string; photo?: string | null; body: string; createdAt: string | Date };
 type Thread = {
   id: number;
   title: string;
   prompt: string | null;
   authorName: string;
+  photo?: string | null;
   replyCount: number;
   lastActivityAt: string | Date;
   groupName: string | null;
@@ -226,8 +228,8 @@ export function CommunityBoard({
                   aria-expanded={expanded}
                   className="sl-board-row flex w-full items-start gap-3.5 px-5 py-4 text-left sm:px-6"
                 >
-                  <span aria-hidden className="sl-coin mt-0.5">
-                    {initials(thread.authorName)}
+                  <span aria-hidden className="sl-coin relative mt-0.5">
+                    <PersonPhoto name={thread.authorName} src={thread.photo} size={40} />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="flex flex-wrap items-center gap-2">
@@ -283,8 +285,8 @@ export function CommunityBoard({
                                 transition={{ duration: 0.3, ease: EASE }}
                                 className="relative flex gap-3"
                               >
-                                <span aria-hidden className="sl-coin sl-coin-sm mt-1">
-                                  {initials(post.authorName)}
+                                <span aria-hidden className="sl-coin sl-coin-sm relative mt-1">
+                                  <PersonPhoto name={post.authorName} src={post.photo} size={32} />
                                 </span>
                                 <div className="sl-note min-w-0 flex-1 px-4 py-3">
                                   <div className="flex flex-wrap items-center justify-between gap-2">

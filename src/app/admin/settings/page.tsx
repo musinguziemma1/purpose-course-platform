@@ -9,9 +9,10 @@ import { AccountSettings } from "@/components/auth/account-settings";
 import { db } from "@/db";
 import { profiles, users } from "@/db/schema";
 import { eq } from "drizzle-orm";
-import { initials } from "@/lib/utils";
 import { GlassMeter } from "@/components/admin/console/instruments";
 import { Caption, ConsoleHeader, Panel, keyClass } from "@/components/admin/console/surfaces";
+import { PersonPhoto } from "@/components/ui/person-photo";
+import { photosFor } from "@/db/photos";
 
 export const dynamic = "force-dynamic";
 
@@ -55,6 +56,7 @@ const SETTING_GROUPS: { title: string; fields: { key: string; label: string; hin
 export default async function AdminSettingsPage() {
   await requireAdminPage("/admin/settings");
   const [settings, user, team] = await Promise.all([getSiteSettings(), getSessionUser(), getTeam()]);
+  const photos = await photosFor(team.map((member) => member.id), user);
   const canEdit = canManageSettings(user);
   const activeProfiles = await db.select({ id: profiles.id, completedAt: profiles.profileCompletedAt }).from(profiles).innerJoin(users, eq(profiles.userId, users.id)).where(eq(users.isActive, true));
   const incompleteIds = new Set(activeProfiles.filter(row => !row.completedAt).map(row => row.id));
@@ -153,7 +155,7 @@ export default async function AdminSettingsPage() {
         <ul className="divide-y divide-navy/8">
           {team.map((member) => (
             <li key={member.id} className="flex flex-wrap items-center gap-3 px-5 py-3">
-              <span aria-hidden className="k-coin">{initials(member.fullName)}</span>
+              <span aria-hidden className="k-coin relative"><PersonPhoto name={member.fullName} src={photos.get(member.id)} size={40} /></span>
               <div className="min-w-0 flex-1">
                 <p className="text-[14px] font-medium text-navy">{member.fullName}</p>
                 <p className="text-[12.5px] text-stone-600">{member.title}</p>
