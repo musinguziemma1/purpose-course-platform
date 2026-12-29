@@ -16,6 +16,7 @@ import {
 import { getSessionUser } from "@/lib/auth";
 import { lessonAccessible, liveReadable } from "@/db/learning-access";
 import { can } from "@/lib/rbac";
+import { photosFor } from "@/db/photos";
 
 export type LessonRow = typeof lessons.$inferSelect;
 export type ModuleRow = typeof courseModules.$inferSelect & { lessons: LessonRow[] };
@@ -273,14 +274,19 @@ export async function getLiveSessionRoom(id: number) {
   const [messages, attendees] = await Promise.all([
     db.select().from(liveMessages).where(eq(liveMessages.liveSessionId, id)).orderBy(asc(liveMessages.createdAt)).limit(200),
     db
-      .select({ name: profiles.fullName, title: profiles.title, status: liveRsvps.status })
+      .select({ profileId: liveRsvps.profileId, name: profiles.fullName, title: profiles.title, status: liveRsvps.status })
       .from(liveRsvps)
       .innerJoin(profiles, eq(liveRsvps.profileId, profiles.id))
       .where(eq(liveRsvps.liveSessionId, id)),
   ]);
 
   if (["scheduled", "live"].includes(record.session.status) && !sessionStillOpen(record.session)) record.session.status = "ended";
-  return { ...record, messages, attendees };
+  const photos = await photosFor([...messages.map((message) => message.authorId), ...attendees.map((attendee) => attendee.profileId)], viewer);
+  return {
+    ...record,
+    messages: messages.map((message) => ({ ...message, photo: photos.get(message.authorId ?? "") ?? null })),
+    attendees: attendees.map((attendee) => ({ ...attendee, photo: photos.get(attendee.profileId) ?? null })),
+  };
 }
 
 export async function getMentorLiveSessions(mentorId: string) {

@@ -6,6 +6,7 @@ import { getSessionUser } from "@/lib/auth";
 import { liveReadable } from "@/db/learning-access";
 import { canOverseeLearners } from "@/db/learner-access";
 import { sessionStillOpen } from "@/db/live-lifecycle";
+import { photosFor } from "@/db/photos";
 
 export const dynamic = "force-dynamic";
 
@@ -19,10 +20,11 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
   const sessionRows = await db.select().from(liveSessions).where(and(eq(liveSessions.id, sessionId), liveReadable(user))).limit(1);
   if (!sessionRows[0]) return NextResponse.json({ error: "Not found" }, { status: 404 });
   const messages = await db.select().from(liveMessages).where(eq(liveMessages.liveSessionId, sessionId)).orderBy(asc(liveMessages.createdAt)).limit(200);
+  const photos = await photosFor(messages.map((message) => message.authorId), user);
   return NextResponse.json({
     status: ["scheduled", "live"].includes(sessionRows[0].status) && !sessionStillOpen(sessionRows[0]) ? "ended" : sessionRows[0].status,
     recordingUrl: sessionRows[0].recordingUrl,
-    messages,
+    messages: messages.map((message) => ({ ...message, photo: photos.get(message.authorId ?? "") ?? null })),
     serverTime: new Date().toISOString(),
   });
 }

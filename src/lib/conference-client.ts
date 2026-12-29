@@ -3,6 +3,7 @@
 export type ConferencePeer = {
   peerId: string;
   displayName: string;
+  photo?: string | null;
   role: string;
   mode: string;
   audioEnabled: boolean;

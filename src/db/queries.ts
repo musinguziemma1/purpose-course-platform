@@ -33,6 +33,7 @@ import { getSessionUser } from "@/lib/auth";
 import { groupReadable, threadReadable } from "@/db/community-access";
 import { can } from "@/lib/rbac";
 import { publishScheduledArticles } from "@/db/publishing";
+import { photosFor } from "@/db/photos";
 
 /* ------------------------------------------------------------------ *
  * Publishing automation — promotes scheduled articles when due
@@ -274,6 +275,7 @@ export type ThreadSummary = {
   title: string;
   prompt: string | null;
   authorName: string;
+  authorId: string | null;
   isPinned: boolean;
   isLocked: boolean;
   replyCount: number;
@@ -295,6 +297,7 @@ export async function getThreads(limit = 8): Promise<ThreadSummary[]> {
       title: discussionThreads.title,
       prompt: discussionThreads.prompt,
       authorName: discussionThreads.authorName,
+      authorId: discussionThreads.authorId,
       isPinned: discussionThreads.isPinned,
       isLocked: discussionThreads.isLocked,
       replyCount: discussionThreads.replyCount,
@@ -343,9 +346,12 @@ export async function getThreadsWithPosts(limit = 6) {
       ),
     ))
     .orderBy(asc(discussionPosts.createdAt));
-  return threads.map((thread) => ({
+  const visible = threads.map((thread) => ({ thread, posts: posts.filter((post) => post.threadId === thread.id).slice(-4) }));
+  const photos = await photosFor(visible.flatMap((row) => [row.thread.authorId, ...row.posts.map((post) => post.authorId)]), await getSessionUser());
+  return visible.map(({ thread: { authorId, ...thread }, ...row }) => ({
     ...thread,
-    posts: posts.filter((post) => post.threadId === thread.id).slice(-4),
+    photo: photos.get(authorId ?? "") ?? null,
+    posts: row.posts.map((post) => ({ ...post, photo: photos.get(post.authorId ?? "") ?? null })),
   }));
 }
 

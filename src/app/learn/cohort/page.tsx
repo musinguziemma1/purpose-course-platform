@@ -3,8 +3,10 @@ import { ArrowRight, CalendarDays, ClipboardCheck, GraduationCap, Radio, Users, 
 import { getAttendanceForProfile, getCohortForProfile } from "@/db/learning";
 import { getDraftCohortPlacement } from "@/db/cohort-placement";
 import { getSessionUser } from "@/lib/auth";
-import { cn, formatDate, formatDateTime, initials } from "@/lib/utils";
+import { cn, formatDate, formatDateTime } from "@/lib/utils";
 import { Chip, Coin, EmptyDesk, LeatherChip, LearnHero, Panel, PinnedPhoto, StatPlaque, btn, statusTone } from "@/components/learn/kit";
+import { PersonPhoto } from "@/components/ui/person-photo";
+import { photosFor } from "@/db/photos";
 
 export const dynamic = "force-dynamic";
 
@@ -59,6 +61,7 @@ export default async function LearnerCohortPage() {
     );
   }
 
+  const photos = await photosFor(cohort.members.map((member) => member.profileId), user);
   const currentWeek =
     cohort.weeks.find((week) => week.startsAt && week.endsAt && week.startsAt.getTime() <= now && week.endsAt.getTime() >= now) ?? cohort.weeks[0];
   const learners = cohort.members.filter((member) => member.member.role === "learner");
@@ -161,8 +164,8 @@ export default async function LearnerCohortPage() {
             <ul className="lk-ledger">
               {cohort.members.map((member) => (
                 <li key={member.member.id} className="flex items-center gap-3 px-2 py-2.5">
-                  <Coin tone={member.member.role === "learner" ? "brass" : "navy"} className="h-9 w-9 text-[12px]">
-                    {initials(member.fullName)}
+                  <Coin tone={member.member.role === "learner" ? "brass" : "navy"} className="relative h-9 w-9 text-[12px]">
+                    <PersonPhoto name={member.fullName} src={photos.get(member.profileId)} size={36} />
                   </Coin>
                   <div className="min-w-0 flex-1">
                     <p className="text-[14px] font-medium text-navy">{member.fullName}</p>

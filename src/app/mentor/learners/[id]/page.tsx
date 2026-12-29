@@ -12,6 +12,7 @@ import { PRINCIPLE_INFO } from "@/lib/purpose-journey";
 import { formatDate } from "@/lib/utils";
 import { FeaturePending } from "@/components/ui/feature-pending";
 import { DeskHero, DeskSheet, LeatherChip, Seal, SheetHead, rise, tilt } from "@/components/mentor/desk";
+import { photosFor } from "@/db/photos";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Learner journey" };
@@ -34,10 +35,11 @@ export default async function MentorLearnerJourneyPage({ params }: Params) {
   const { id } = await params;
   const user = await getSessionUser();
   if (!user || !(await canReadLearner(id, user))) notFound();
-  const [[learner], journey, shared] = await Promise.all([
+  const [[learner], journey, shared, photos] = await Promise.all([
     db.select({ fullName: profiles.fullName, title: profiles.title }).from(profiles).where(eq(profiles.id, id)).limit(1),
     getPurposeJourney(id, user),
     getSharedPurposeProfile(id, user),
+    photosFor([id], user),
   ]);
   if (!learner) notFound();
   if (!journey) return <FeaturePending feature="The learner Purpose Journey" staff />;
@@ -48,7 +50,7 @@ export default async function MentorLearnerJourneyPage({ params }: Params) {
       <DeskHero
         compact
         back={{ href: "/mentor/learners", label: "All learners" }}
-        lead={<Seal name={learner.fullName} size="xl" />}
+        lead={<Seal name={learner.fullName} photo={photos.get(id)} size="xl" />}
         eyebrow="Learner development"
         title={learner.fullName}
         description={learner.title ?? "Learner"}

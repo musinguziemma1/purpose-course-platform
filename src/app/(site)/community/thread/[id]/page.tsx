@@ -6,6 +6,8 @@ import { getSessionUser } from "@/lib/auth";
 import { formatDateTime, relativeTime } from "@/lib/utils";
 import { ReplyForm, ReportForm } from "@/components/platform/forms";
 import { moderateThread, toggleReaction } from "@/app/actions/platform";
+import { PersonPhoto } from "@/components/ui/person-photo";
+import { photosFor } from "@/db/photos";
 
 export const dynamic = "force-dynamic";
 
@@ -21,6 +23,7 @@ export default async function ThreadPage({ params }: Params) {
   if (!record) notFound();
 
   const { thread, posts, communityName, communitySlug, reactionCount, reacted } = record;
+  const photos = await photosFor(posts.map(({ post }) => post.authorId), user);
   const canModerate = Boolean(user && ["editor", "moderator", "platform_admin", "super_admin", "program_manager"].includes(user.roleSlug));
   const path = `/community/thread/${thread.id}`;
 
@@ -109,12 +112,8 @@ export default async function ThreadPage({ params }: Params) {
           {posts.map(({ post, reactionCount: postReactions }) => (
             <div key={post.id} className="rounded-xl border border-navy/10 bg-paper p-4">
               <div className="flex items-center gap-2">
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-navy text-[10px] font-semibold text-paper">
-                  {post.authorName
-                    .split(" ")
-                    .slice(0, 2)
-                    .map((part) => part[0])
-                    .join("")}
+                <span className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-navy text-[10px] font-semibold text-paper">
+                  <PersonPhoto name={post.authorName} src={photos.get(post.authorId ?? "")} size={28} />
                 </span>
                 <div>
                   <p className="text-[11.5px] font-medium text-navy">{post.authorName}</p>

@@ -2,19 +2,17 @@
 
 import * as React from "react";
 import { User } from "lucide-react";
+import { PersonPhoto } from "@/components/ui/person-photo";
 import { cn } from "@/lib/utils";
 
 interface AvatarProps {
   src?: string | null;
-  alt?: string;
   fallback?: string;
   size?: "xs" | "sm" | "md" | "lg" | "xl";
   className?: string;
 }
 
-export function Avatar({ src, alt = "", fallback, size = "md", className }: AvatarProps) {
-  const [imageError, setImageError] = React.useState(false);
-
+export function Avatar({ src, fallback, size = "md", className }: AvatarProps) {
   const sizeClasses = {
     xs: "h-6 w-6 text-xs",
     sm: "h-8 w-8 text-sm",
@@ -22,6 +20,8 @@ export function Avatar({ src, alt = "", fallback, size = "md", className }: Avat
     lg: "h-12 w-12 text-lg",
     xl: "h-16 w-16 text-xl",
   };
+
+  const pixels = { xs: 24, sm: 32, md: 40, lg: 48, xl: 80 };
 
   const iconSizes = {
     xs: "h-3 w-3",
@@ -31,16 +31,6 @@ export function Avatar({ src, alt = "", fallback, size = "md", className }: Avat
     xl: "h-8 w-8",
   };
 
-  const showImage = src && !imageError;
-  const initials = fallback
-    ? fallback
-        .split(" ")
-        .map((n) => n[0])
-        .join("")
-        .toUpperCase()
-        .slice(0, 2)
-    : "";
-
   return (
     <div
       className={cn(
@@ -49,16 +39,8 @@ export function Avatar({ src, alt = "", fallback, size = "md", className }: Avat
         className
       )}
     >
-      {showImage ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={src}
-          alt={alt}
-          onError={() => setImageError(true)}
-          className="h-full w-full object-cover"
-        />
-      ) : initials ? (
-        <span>{initials}</span>
+      {src || fallback ? (
+        <PersonPhoto name={fallback ?? ""} src={src} size={pixels[size]} />
       ) : (
         <User className={cn("text-white", iconSizes[size])} />
       )}

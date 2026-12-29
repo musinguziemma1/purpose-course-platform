@@ -53,7 +53,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
         admissions: Number(admissions[0]?.value ?? 0),
         enquiries: Number(enquiries[0]?.value ?? 0),
       })}
-      user={{ profileId: user.profileId, fullName: user.fullName, roleName: user.roleName, title: user.title }}
+      user={{ profileId: user.profileId, fullName: user.fullName, roleName: user.roleName, title: user.title, photo: user.avatarUrl }}
       workspaceName="Admin console"
       workspaceHome="/admin"
       workspaces={workspacesFor(user)}

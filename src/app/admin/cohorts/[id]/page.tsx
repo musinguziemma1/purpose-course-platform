@@ -22,9 +22,11 @@ import {
 import { getProgrammeLevelOptions } from "@/db/programme-options";
 import { can } from "@/lib/rbac";
 import { ArrowRight, CalendarDays, Settings2, UserPlus, UsersRound } from "lucide-react";
-import { formatDate, initials } from "@/lib/utils";
+import { formatDate } from "@/lib/utils";
 import { GlassMeter, Led } from "@/components/admin/console/instruments";
 import { ConsoleHeader, Panel, keyClass } from "@/components/admin/console/surfaces";
+import { PersonPhoto } from "@/components/ui/person-photo";
+import { photosFor } from "@/db/photos";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Manage cohort" };
 export default async function CohortDetail({
@@ -32,7 +34,7 @@ export default async function CohortDetail({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  await requireAdminPage("/admin/cohorts");
+  const viewer = await requireAdminPage("/admin/cohorts");
   const id = Number((await params).id);
   if (!Number.isSafeInteger(id) || id < 1) notFound();
   const [cohort] = await db
@@ -94,6 +96,7 @@ export default async function CohortDetail({
       .where(eq(cohortWeeks.cohortId, id))
       .orderBy(cohortWeeks.weekNumber),
   ]);
+  const photos = await photosFor(members.map((row) => row.member.profileId), viewer);
   const eligibleLearnerIds = new Set(
     eligibleLearners.flatMap((row) => (row.id ? [row.id] : [])),
   );
@@ -164,7 +167,7 @@ export default async function CohortDetail({
                 {members.map(({ member, name, email }) => (
                   <li key={member.id} className="flex flex-wrap items-center justify-between gap-4 px-5 py-4">
                     <div className="flex min-w-0 items-center gap-3.5">
-                      <span aria-hidden className="k-coin">{initials(name)}</span>
+                      <span aria-hidden className="k-coin relative"><PersonPhoto name={name} src={photos.get(member.profileId)} size={40} /></span>
                       <div className="min-w-0">
                         <p className="font-semibold text-navy">{name}</p>
                         <p className="break-all text-[12.5px] text-stone-600">{email}</p>

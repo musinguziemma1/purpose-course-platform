@@ -12,9 +12,11 @@ import { canManagePeople, getSessionUser, homePathForRole } from "@/lib/auth";
 import { ROLE_CATALOG } from "@/lib/roles";
 import { getOrganizations } from "@/db/learning";
 import { InviteForm, RoleForm } from "@/components/admin/people-forms";
-import { formatDate, initials } from "@/lib/utils";
+import { formatDate } from "@/lib/utils";
 import { Led, Odometer, type LedTone } from "@/components/admin/console/instruments";
 import { ConsoleHeader, Panel, staggerStyle } from "@/components/admin/console/surfaces";
+import { PersonPhoto } from "@/components/ui/person-photo";
+import { photosFor } from "@/db/photos";
 
 export const dynamic = "force-dynamic";
 
@@ -48,6 +50,7 @@ export default async function AdminPeoplePage() {
     db.select().from(roles).orderBy(asc(roles.level)),
   ]);
 
+  const photos = await photosFor(directory.map((member) => member.profileId), user);
   const roleOptions = roleRows.filter((role) => canAssignRole(user, "guest", role.slug)).map((role) => ({ slug: role.slug, name: role.name }));
   const invitations = await db.select().from(accountInvitations).orderBy(asc(accountInvitations.createdAt)).limit(50);
 
@@ -90,7 +93,7 @@ export default async function AdminPeoplePage() {
           <ul className="divide-y divide-navy/8">
             {directory.map((member) => (
               <li key={member.profileId} className="flex flex-wrap items-center gap-3.5 px-5 py-3.5">
-                <span aria-hidden className="k-coin">{initials(member.fullName)}</span>
+                <span aria-hidden className="k-coin relative"><PersonPhoto name={member.fullName} src={photos.get(member.profileId)} size={40} /></span>
                 <div className="min-w-0 flex-1">
                   <p className="flex flex-wrap items-center gap-2 text-[14px] font-medium text-navy">
                     {member.fullName}

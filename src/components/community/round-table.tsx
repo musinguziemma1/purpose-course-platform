@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { initials } from "@/lib/utils";
+import { PersonPhoto } from "@/components/ui/person-photo";
 
 type Vars = CSSProperties & Record<`--${string}`, string | number>;
 
@@ -10,15 +10,15 @@ const SEATING_ORDER = [0, 4, 2, 6, 1, 5, 3, 7];
 /**
  * The community as a round table seen from above: navy felt, a polished brass
  * rim, leather chairs pulled in around it and the people who spoke most
- * recently seated as monogram coins. Empty chairs get an "open" place card.
+ * recently seated as photo or monogram coins. Empty chairs get an "open" place card.
  * Decorative; the caption beneath names the voices for everyone.
  * Styles: src/app/(site)/salon.css (sl-table-*, sl-chair, sl-seat-coin).
  */
-export function RoundTable({ voices }: { voices: string[] }) {
+export function RoundTable({ voices }: { voices: { name: string; photo: string | null }[] }) {
   const seated = voices.slice(0, SEATS);
-  const occupant = new Map(seated.map((name, index) => [SEATING_ORDER[index], name]));
+  const occupant = new Map(seated.map((voice, index) => [SEATING_ORDER[index], voice]));
   const open = SEATS - seated.length;
-  const named = seated.map((name) => name.split(" ")[0]);
+  const named = seated.map((voice) => voice.name.split(" ")[0]);
   const caption =
     named.length === 0
       ? "Every seat is open. Pull up a chair."
@@ -35,8 +35,8 @@ export function RoundTable({ voices }: { voices: string[] }) {
       >
         {Array.from({ length: SEATS }, (_, seat) => {
           const angle = `${22.5 + seat * (360 / SEATS)}deg`;
-          const name = occupant.get(seat);
-          return <span key={`chair-${seat}`} aria-hidden className="sl-chair" data-open={name ? undefined : ""} style={{ "--a": angle, "--i": seat } as Vars} />;
+          const voice = occupant.get(seat);
+          return <span key={`chair-${seat}`} aria-hidden className="sl-chair" data-open={voice ? undefined : ""} style={{ "--a": angle, "--i": seat } as Vars} />;
         })}
         <div aria-hidden className="sl-table-rim">
           <div className="sl-table-felt">
@@ -49,11 +49,11 @@ export function RoundTable({ voices }: { voices: string[] }) {
         </div>
         {Array.from({ length: SEATS }, (_, seat) => {
           const angle = `${22.5 + seat * (360 / SEATS)}deg`;
-          const name = occupant.get(seat);
+          const voice = occupant.get(seat);
           const style = { "--a": angle, "--i": seat } as Vars;
-          return name ? (
-            <span key={`seat-${seat}`} aria-hidden className="sl-coin sl-seat-coin" style={style} title={name}>
-              {initials(name)}
+          return voice ? (
+            <span key={`seat-${seat}`} aria-hidden className="sl-coin sl-seat-coin" style={style} title={voice.name}>
+              <PersonPhoto name={voice.name} src={voice.photo} size={48} />
             </span>
           ) : (
             <span key={`seat-${seat}`} aria-hidden className="sl-placecard" style={style}>

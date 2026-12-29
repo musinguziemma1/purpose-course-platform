@@ -39,7 +39,7 @@ export default async function LearnLayout({ children }: { children: ReactNode })
         openAssignments: Number(openAssignments[0]?.value ?? 0),
         coaching: Number(openSessions[0]?.value ?? 0),
       })}
-      user={{ profileId: user.profileId, fullName: user.fullName, roleName: user.roleName, title: user.title }}
+      user={{ profileId: user.profileId, fullName: user.fullName, roleName: user.roleName, title: user.title, photo: user.avatarUrl }}
       workspaceName="My learning"
       workspaceHome="/learn"
       workspaces={workspacesFor(user)}
