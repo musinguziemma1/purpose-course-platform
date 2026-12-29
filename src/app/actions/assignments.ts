@@ -5,6 +5,7 @@ import {
   createLearningAssignment,
   gradeAssignment,
   saveAssignmentResponse,
+  updateLearningAssignment,
 } from "@/db/assignment-workflow";
 export type AssignmentState = {
   ok?: boolean;
@@ -29,6 +30,26 @@ export async function publishAssignment(
       assigneeId: text("assigneeId"),
       dueAt: text("dueAt"),
       attachmentId: text("attachmentId"),
+    },
+    await getSessionUser(),
+  );
+  if ("ok" in result && result.ok) refresh();
+  return result;
+}
+export async function editAssignment(
+  _previous: AssignmentState,
+  form: FormData,
+): Promise<AssignmentState> {
+  const text = (key: string) => String(form.get(key) ?? "");
+  const result = await updateLearningAssignment(
+    {
+      assignmentId: Number(form.get("assignmentId")),
+      version: text("version"),
+      title: text("title"),
+      brief: text("brief"),
+      dueAt: text("dueAt"),
+      attachmentId: text("attachmentId"),
+      notify: form.get("notify") === "on",
     },
     await getSessionUser(),
   );
