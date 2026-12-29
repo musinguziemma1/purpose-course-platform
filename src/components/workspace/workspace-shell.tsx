@@ -47,7 +47,8 @@ import { BrandLogo } from "@/components/site/brand-logo";
 import { NotificationBell } from "@/components/site/notification-bell";
 import { CommandPalette } from "@/components/platform/command-palette";
 import { activeNavHref, type NavIcon, type NavSection, type WorkspaceLink } from "@/lib/navigation";
-import { cn, initials } from "@/lib/utils";
+import { cn } from "@/lib/utils";
+import { PersonPhoto } from "@/components/ui/person-photo";
 
 const ICONS: Record<NavIcon, LucideIcon> = {
   home: Home, compass: Compass, fingerprint: Fingerprint, layers: Layers, book: BookOpen, calendar: CalendarDays,
@@ -67,7 +68,7 @@ const ACCENTS: Record<Accent, { text: string; eyebrow: string }> = {
 /* Press feedback that never changes layout bounds, on a strong ease-out so the press registers at once. */
 const PRESS = "transition-[transform,background-color,color,border-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97]";
 
-export type ShellUser = { profileId: string; fullName: string; roleName: string; title: string | null };
+export type ShellUser = { profileId: string; fullName: string; roleName: string; title: string | null; photo: string | null };
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -346,7 +347,7 @@ function AccountMenu({ user, workspaces, currentHome, skinned = false }: { user:
         aria-controls="workspace-account-panel"
         className={cn("flex h-11 items-center gap-1 rounded-full border border-navy/15 pl-1 pr-2 text-navy hover:bg-cream lg:h-10", PRESS)}
       >
-        <span aria-hidden className="flex h-9 w-9 items-center justify-center rounded-full bg-navy font-serif text-[12px] font-semibold text-paper lg:h-8 lg:w-8">{initials(user.fullName)}</span>
+        <span aria-hidden className="relative flex h-9 w-9 items-center justify-center rounded-full bg-navy font-serif text-[12px] font-semibold text-paper lg:h-8 lg:w-8"><PersonPhoto name={user.fullName} src={user.photo} size={36} /></span>
         <span className="sr-only">Account: {user.fullName}</span>
         <ChevronDown aria-hidden className={cn("h-4 w-4 transition-transform duration-200 ease-out", open ? "rotate-180" : "")} />
       </button>

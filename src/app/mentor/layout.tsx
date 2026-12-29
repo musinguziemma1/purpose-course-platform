@@ -31,7 +31,7 @@ export default async function MentorLayout({ children }: { children: ReactNode }
   return (
     <WorkspaceShell
       sections={mentorNavigation({ requests: Number(requests[0]?.value ?? 0), submissions: Number(reviews[0]?.value ?? 0) })}
-      user={{ profileId: user.profileId, fullName: user.fullName, roleName: user.roleName, title: user.title }}
+      user={{ profileId: user.profileId, fullName: user.fullName, roleName: user.roleName, title: user.title, photo: user.avatarUrl }}
       workspaceName="Mentor desk"
       workspaceHome="/mentor"
       workspaces={workspacesFor(user)}

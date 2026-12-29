@@ -22,6 +22,7 @@ import {
   SheetLink,
   rise,
 } from "@/components/mentor/desk";
+import { photosFor } from "@/db/photos";
 
 export const dynamic = "force-dynamic";
 
@@ -39,6 +40,11 @@ export default async function MentorLearnersPage() {
     getSessionsForAttendance(),
     getInstrumentResultsOverview(),
   ]);
+
+  const photos = await photosFor(
+    [...flags.map((row) => row.flag.studentId), ...roster.map((student) => student.studentId), ...instrumentResults.map((row) => row.result.profileId)],
+    user,
+  );
 
   const learners = performance
     .filter((student) => student.risk !== "excellent" || roster.some((row) => row.studentId === student.profileId))
@@ -74,7 +80,7 @@ export default async function MentorLearnersPage() {
           <ul className="mt-3 space-y-2.5">
             {flags.map((row) => (
               <li key={row.flag.id} className="flex flex-wrap items-center gap-3 rounded-lg bg-white/55 px-3 py-2.5 text-[13.5px] shadow-[inset_0_1px_0_#fff]">
-                <Seal name={row.studentName} />
+                <Seal name={row.studentName} photo={photos.get(row.flag.studentId)} />
                 <div className="min-w-0 flex-1">
                   <p className="font-semibold text-navy">{row.studentName}</p>
                   <p className="text-[13px] text-[#6b2f0a]">{row.flag.reason}</p>
@@ -106,7 +112,7 @@ export default async function MentorLearnersPage() {
             <DeskSheet key={student.studentId} as="article" className="desk-rise p-5 sm:p-6" style={rise(index + 2)} labelledBy={`learner-${student.studentId}`}>
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="flex min-w-0 items-start gap-4">
-                  <Seal name={student.fullName} size="lg" />
+                  <Seal name={student.fullName} photo={photos.get(student.studentId)} size="lg" />
                   <div className="min-w-0">
                     <h2 id={`learner-${student.studentId}`} className="desk-letterpress font-serif text-[1.3rem] leading-tight">
                       {student.fullName}
@@ -218,7 +224,7 @@ export default async function MentorLearnersPage() {
               <ul className="divide-y divide-navy/8">
                 {instrumentResults.slice(0, 6).map((row) => (
                   <li key={row.result.id} className="flex items-center gap-3 px-5 py-3">
-                    <Seal name={row.studentName} />
+                    <Seal name={row.studentName} photo={photos.get(row.result.profileId)} />
                     <div className="min-w-0 flex-1">
                       <p className="text-[13.5px] font-medium text-navy">{row.studentName}</p>
                       <p className="text-[12.5px] text-stone-600">

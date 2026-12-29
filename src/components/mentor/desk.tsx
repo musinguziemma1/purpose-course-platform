@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { ChevronDown, type LucideIcon } from "lucide-react";
-import { cn, initials } from "@/lib/utils";
+import { cn } from "@/lib/utils";
+import { PersonPhoto } from "@/components/ui/person-photo";
 
 /*
  * Mentor desk building blocks. Server components only: every effect is CSS
@@ -311,11 +312,11 @@ export function DecisionStamp({ children, ink = "teal", delay }: { children: Rea
   );
 }
 
-/** Enamel monogram for a person. The colour is stable per name. */
-export function Seal({ name, size = "md" }: { name: string; size?: "md" | "lg" | "xl" }) {
+/** A person's photo, or their enamel monogram. The colour is stable per name. */
+export function Seal({ name, photo, size = "md" }: { name: string; photo?: string; size?: "md" | "lg" | "xl" }) {
   return (
-    <span aria-hidden className="desk-seal" data-tone={toneForName(name)} data-size={size}>
-      {initials(name) || "·"}
+    <span aria-hidden className="desk-seal relative" data-tone={toneForName(name)} data-size={size}>
+      <PersonPhoto name={name} src={photo} size={{ md: 40, lg: 56, xl: 76 }[size]} />
     </span>
   );
 }

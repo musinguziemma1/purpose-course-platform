@@ -123,6 +123,7 @@ export const profiles = pgTable(
     slug: varchar("slug", { length: 160 }).notNull(),
     title: varchar("title", { length: 160 }),
     bio: text("bio"),
+    // null: never set, so a Google sign-in may fill it. "": the person removed their photo.
     avatarUrl: text("avatar_url"),
     organizationId: integer("organization_id"),
     headline: varchar("headline", { length: 200 }),

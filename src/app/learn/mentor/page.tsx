@@ -2,8 +2,10 @@ import { CalendarCheck2, CalendarPlus, CheckCircle2, History, UserRound } from "
 import { CoachingRequestForm } from "@/components/learn/forms";
 import { getStudentWorkspace } from "@/db/academy";
 import { getSessionUser } from "@/lib/auth";
-import { formatDateTime, initials } from "@/lib/utils";
+import { formatDateTime } from "@/lib/utils";
 import { Chip, Coin, LearnHero, Panel, StickyNote, Ticket, statusTone } from "@/components/learn/kit";
+import { PersonPhoto } from "@/components/ui/person-photo";
+import { photosFor } from "@/db/photos";
 
 export const dynamic = "force-dynamic";
 
@@ -15,6 +17,7 @@ export default async function StudentMentorPage() {
   if (!workspace) return null;
 
   const { mentor, coaching, upcomingCoaching } = workspace;
+  const photos = await photosFor([mentor?.id], user);
   const next = upcomingCoaching[0];
 
   return (
@@ -27,8 +30,8 @@ export default async function StudentMentorPage() {
           // The coach's card, resting on the leather.
           <div className="lk-paper w-full max-w-sm -rotate-1 p-5 text-ink sm:w-80">
             <div className="flex items-start gap-3.5">
-              <Coin tone="navy" className="h-14 w-14 text-lg">
-                {mentor ? initials(mentor.fullName) : "PC"}
+              <Coin tone="navy" className="relative h-14 w-14 text-lg">
+                {mentor ? <PersonPhoto name={mentor.fullName} src={photos.get(mentor.id)} size={56} /> : "PC"}
               </Coin>
               <div className="min-w-0">
                 <p className="inline-flex items-center gap-1.5 lk-kicker">
